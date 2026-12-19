@@ -58,7 +58,7 @@ TOPICS = [
     ("job", r"고용|일자리|취업|근로|임금|채용|직업"),
     ("sport", r"패럴림픽|장애인 ?체육|장애인 ?스포츠|선수"),
     ("right", r"차별|인권|권리|탈시설|소송|판결|법원|시위"),
-    ("care", r"복지|활동 ?지원|돌봄|연금|수당|의료|재활|병원|건강"),
+    ("care", r"세금|증여|지원금|복지|활동 ?지원|돌봄|연금|수당|의료|재활|병원|건강"),
 ]
 TOPIC_RE = [(k, re.compile(p)) for k, p in TOPICS]
 
@@ -143,9 +143,13 @@ def main():
                 host = (p.hostname or "").lower()
                 if not any(host == h or host.endswith("." + h) for h in hosts):
                     continue
-                link = "https://" + host + (p.path or "/") + (("?" + p.query) if p.query else "")
+                q = "&".join(x for x in p.query.split("&") if x and not x.startswith("utm_"))
+                link = "https://" + host + (p.path or "/") + (("?" + q) if q else "")
                 text = title + " " + desc
-                if not title or not INCLUDE.search(text) or EXCLUDE.search(title):
+                # 제목에 장애 낱말이 있거나, 요약에 서로 다른 장애 낱말이 2개 이상일 때만 (곁가지 기사 빼기)
+                if not title or EXCLUDE.search(title):
+                    continue
+                if not INCLUDE.search(title) and len({m.group(0).replace(" ", "") for m in INCLUDE.finditer(desc)}) < 2:
                     continue
                 d = when(f) or now
                 if link not in items:
