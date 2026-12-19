@@ -91,5 +91,19 @@ service cloud.firestore {
         && request.resource.data.acc is int && request.resource.data.acc >= 0 && request.resource.data.acc <= 100;
       allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
+
+    // 정답 손 위치: 만든 사람(소유자) 계정만 쓰고, 로그인한 사람은 읽기만
+    match /refs/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1'
+        && request.resource.data.keys().hasOnly(['j', 'by', 'word', 'at', 'v'])
+        && request.resource.data.j is string && request.resource.data.j.size() < 200000;
+      allow delete: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1';
+    }
+
+    match /refindex/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1';
+    }
   }
 }
