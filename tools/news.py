@@ -40,13 +40,13 @@ SOURCES = [
         "https://www.mk.co.kr/rss/40300001/", "https://www.mk.co.kr/rss/30000001/"], False),
     # 장애 전문 언론과 공공기관
     ("에이블뉴스", ("ablenews.co.kr",), [
-        "https://www.ablenews.co.kr/rss/allArticle.xml",
-        "https://www.ablenews.co.kr/rss/S1N4.xml", "https://www.ablenews.co.kr/rss/S1N8.xml",
-        "https://www.ablenews.co.kr/rss/S1N9.xml", "https://www.ablenews.co.kr/rss/S1N11.xml",
-        "https://www.ablenews.co.kr/rss/S1N1.xml"], True),
-    ("비마이너", ("beminor.com",), ["https://www.beminor.com/rss/allArticle.xml"], True),
+        "https://www.ablenews.co.kr/rss/allArticle.xml"]
+        + [f"https://www.ablenews.co.kr/rss/S1N{n}.xml" for n in range(1, 16)], True),
+    ("비마이너", ("beminor.com",), ["https://www.beminor.com/rss/allArticle.xml"]
+        + [f"https://www.beminor.com/rss/S1N{n}.xml" for n in range(1, 16)], True),
     ("더인디고", ("theindigo.co.kr",), ["https://www.theindigo.co.kr/rss/allArticle.xml"], True),
-    ("웰페어뉴스", ("welfarenews.net",), ["https://www.welfarenews.net/rss/allArticle.xml"], False),
+    ("웰페어뉴스", ("welfarenews.net",), ["https://www.welfarenews.net/rss/allArticle.xml"]
+        + [f"https://www.welfarenews.net/rss/S1N{n}.xml" for n in range(1, 11)], False),
     ("서울시 복지", ("news.seoul.go.kr",), [
         "https://news.seoul.go.kr/welfare/archives/tag/%ec%9e%a5%ec%95%a0%ec%9d%b8/feed"], True),
 ]
@@ -59,7 +59,7 @@ INCLUDE = re.compile(
     r"수어|수화 ?통역|농인|농아|난청|인공와우|휠체어|이동권|저상버스|특별교통수단|점자|안내견|"
     r"특수 ?교육|특수 ?학교|통합 ?교육|탈시설|활동 ?지원|보조 ?기기|배리어 ?프리|무장애|장애차별|"
     r"장애인차별금지|패럴림픽|장애 ?당사자")
-EXCLUDE = re.compile(r"귀농인|귀농")
+EXCLUDE = re.compile(r"귀농인|귀농|무연고자 장례|화면해설방송 (주간 )?편성|화면해설방송 이용 안내")
 
 # 주제: (번호, 낱말)  — 화면에서 번호마다 그림을 붙임. 위에서부터 먼저 맞는 것
 TOPICS = [
@@ -67,8 +67,8 @@ TOPICS = [
     ("move", r"이동권|휠체어|저상버스|특별교통수단|장애인 ?콜택시|엘리베이터|전장연|지하철"),
     ("see", r"시각 ?장애|점자|안내견|저시력"),
     ("dev", r"발달 ?장애|자폐|지적 ?장애|느린 ?학습"),
-    ("edu", r"특수 ?교육|특수 ?학교|통합 ?교육|장애 ?학생|교실|학교"),
     ("job", r"고용|일자리|취업|근로|임금|채용|직업"),
+    ("edu", r"특수 ?교육|특수 ?학교|통합 ?교육|장애 ?학생|교실|학교"),
     ("sport", r"패럴림픽|장애인 ?체육|장애인 ?스포츠|선수"),
     ("right", r"차별|인권|권리|탈시설|소송|판결|법원|시위"),
     ("care", r"세금|증여|지원금|복지|활동 ?지원|돌봄|연금|수당|의료|재활|병원|건강"),
@@ -135,7 +135,7 @@ def main():
         old = json.load(open(OUT, encoding="utf-8"))
     except Exception:
         old = {"items": []}
-    items = {i["u"]: i for i in old.get("items", []) if isinstance(i, dict) and i.get("u")}
+    items = {i["u"]: i for i in old.get("items", []) if isinstance(i, dict) and i.get("u") and not EXCLUDE.search(i.get("t", ""))}
     status = {}
     for name, hosts, urls, special in SOURCES:
         got, ok = 0, False
