@@ -1,0 +1,95 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // 대전 점수 한 칸 확인: 점수 0~150, 정확도 0~100, 걸린 시간 -1~60000
+    function okSc(l, i) {
+      return l.size() <= i || (l[i] is map
+        && l[i].p is int && l[i].p >= 0 && l[i].p <= 150
+        && l[i].a is int && l[i].a >= 0 && l[i].a <= 100
+        && l[i].t is int && l[i].t >= -1 && l[i].t <= 60000);
+    }
+    // 대전 점수는 뒤에 붙이기만: 앞의 점수는 그대로, 개수는 늘기만, 최대 3개
+    function appendOnly(f) {
+      let n = request.resource.data[f];
+      let o = resource.data[f];
+      return n is list && n.size() > o.size() && n.size() <= 3
+        && n[0:o.size()] == o
+        && okSc(n, 0) && okSc(n, 1) && okSc(n, 2);
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['app', 'v', 'rec', 'ex', 'name', 'updatedAt', 'consent'])
+        && request.resource.data.get('name', '') is string
+        && request.resource.data.get('name', '').size() <= 30;
+    }
+
+    match /leaderboard/{uid} {
+      function lb() { return request.resource.data; }
+      function shapeOk() {
+        return lb().keys().hasOnly(['name', 'xp', 'lv', 'w', 'rr', 'updatedAt'])
+          && lb().name is string && lb().name.size() >= 2 && lb().name.size() <= 12
+          && lb().xp is int && lb().xp >= 0 && lb().xp < 100000000
+          && lb().lv is int && lb().lv >= 1 && lb().lv <= lb().xp / 100 + 1
+          && lb().w is int && lb().w >= 0
+          && lb().rr is int && lb().rr >= 0 && lb().rr <= 100000
+          && lb().updatedAt == request.time;
+      }
+      allow read: if signedIn();
+      // 처음 참가: 너무 큰 점수로 시작할 수 없음
+      allow create: if isMe(uid) && verified() && shapeOk()
+        && lb().xp <= 30000 && lb().w <= 20 && lb().rr <= 300;
+      // 갱신: 30초에 한 번, 한 번에 경험치 +2000, 승 +1, SP +30 까지만
+      allow update: if isMe(uid) && verified() && shapeOk()
+        && request.time > resource.data.updatedAt + duration.value(30, 's')
+        && lb().xp <= resource.data.xp + 2000
+        && lb().w <= resource.data.get('w', 0) + 1
+        && lb().rr <= resource.data.get('rr', 0) + 30;
+      allow delete: if isMe(uid);
+    }
+
+    match /matches/{id} {
+      // 방 코드를 아는 사람은 열어 볼 수 있음, 목록은 공개 방과 내 방만
+      allow get: if signedIn();
+      allow list: if signedIn() && (resource.data.status == 'open'
+        || resource.data.a == request.auth.uid || resource.data.b == request.auth.uid);
+      allow create: if verified()
+        && request.resource.data.a == request.auth.uid
+        && request.resource.data.b == null
+        && request.resource.data.status in ['open', 'private']
+        && request.resource.data.aName is string && request.resource.data.aName.size() <= 12
+        && request.resource.data.words is list && request.resource.data.words.size() == 3
+        && request.resource.data.aScores.size() == 0
+        && request.resource.data.bScores.size() == 0;
+      allow update: if verified() && (
+        (resource.data.b == null && resource.data.a != request.auth.uid
+          && request.resource.data.b == request.auth.uid
+          && request.resource.data.bName is string && request.resource.data.bName.size() <= 12
+          && request.resource.data.status == 'playing'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['b', 'bName', 'status']))
+        || (resource.data.a == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['aScores'])
+          && appendOnly('aScores'))
+        || (resource.data.b == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bScores'])
+          && appendOnly('bScores')));
+      allow delete: if signedIn()
+        && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid);
+    }
+
+    match /samples/{id} {
+      allow create: if verified()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'v', 'kind', 'mov', 'word', 'acc', 'f', 'createdMs'])
+        && request.resource.data.f is string && request.resource.data.f.size() < 3000
+        && request.resource.data.word is string && request.resource.data.word.size() <= 40
+        && request.resource.data.acc is int && request.resource.data.acc >= 0 && request.resource.data.acc <= 100;
+      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+  }
+}
