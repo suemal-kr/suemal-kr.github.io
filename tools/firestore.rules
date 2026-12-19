@@ -143,13 +143,25 @@ service cloud.firestore {
       allow create: if verified() && notBanned()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid', 'v', 'kind', 'mov', 'word', 'acc', 'f', 'createdMs'])
-        && request.resource.data.kind in ['follow', 'test', 'pvp', 'translate']
+        && request.resource.data.v in [1, 2]
+        && request.resource.data.kind in ['follow', 'test', 'pvp', 'translate', 'teach']
         && request.resource.data.mov is string && request.resource.data.mov.size() <= 20
         && request.resource.data.createdMs is int
         && request.resource.data.f is string && request.resource.data.f.size() < 3000
         && request.resource.data.word is string && request.resource.data.word.size() <= 40
         && request.resource.data.acc is int && request.resource.data.acc >= 0 && request.resource.data.acc <= 100;
-      allow read, delete: if signedIn() && resource.data.uid == request.auth.uid;
+      // 본인은 읽고 지울 수 있음. 만든 사람은 번역 자료를 만들려고 읽기만 (동의한 숫자 자료)
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isOwner());
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // 수어→글 번역 기준 자료: 'AI 가르치기' 자료에서 만든 사람이 낱말별 대표 동작만 골라 올림 (누가 했는지 없음)
+    match /trref/{id} {
+      allow read: if signedIn();
+      allow write: if isOwner() && id.matches('p[0-7]')
+        && request.resource.data.keys().hasOnly(['m', 'at'])
+        && request.resource.data.m is map
+        && request.resource.data.at == request.time;
     }
 
     // 정답 손 위치: 만든 사람(소유자) 계정만 쓰고, 로그인한 사람은 읽기만
@@ -175,6 +187,15 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() <= 30
         && request.resource.data.at == request.time;
       allow delete: if isOwner();
+    }
+
+    // 점검 모드 스위치: 누구나 읽고(점검 화면을 보여 주려고), 만든 사람만 켜고 끔
+    match /cfg/{id} {
+      allow read: if true;
+      allow write: if isOwner() && id == 'site'
+        && request.resource.data.keys().hasOnly(['maint', 'at'])
+        && request.resource.data.maint is bool
+        && request.resource.data.at == request.time;
     }
 
     match /refindex/{id} {
