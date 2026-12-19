@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Iuj9sCrp01fgjRF2oQJvKjgA/9dLksXCnB9ogg458BI=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hWT1i5dPLFBE2jMgy79OwQTerQ4cT1/5nbFaith9VOY=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <title>한국 수어 배우기</title>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://sldict.korean.go.kr">
@@ -736,7 +736,7 @@ footer .sigC{font-size:12px;color:var(--mute);margin:0 0 14px}
 #fParts .pt small{display:block;color:var(--mute,#86868b);font-size:12px}
 #fParts .pt b{font-size:20px}
 #fParts .bar{height:6px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}
-#fParts .bar i{display:block;height:100%;background:var(--teal,#0a84ff)}
+#fParts .bar i{display:block;height:100%;background:var(--teal,#0a84ff);transition:width .9s cubic-bezier(.2,.8,.2,1) .15s}
 #fParts .pt.low b{color:#d70015}
 .w .rf{position:absolute;bottom:8px;right:8px;font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(0,113,227,.12);color:var(--acc,#0071e3)}
 #units button.moreU{border-style:dashed!important;color:var(--acc)!important}
@@ -749,7 +749,18 @@ footer .sigC{font-size:12px;color:var(--mute);margin:0 0 14px}
 #mirrorMsg{top:auto!important;bottom:8px}
 #follow{color:var(--ink);margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 #fScoreRow{display:flex;gap:14px;align-items:center}
-#fScore{font-size:44px;font-weight:700;min-width:84px;text-align:center;letter-spacing:-0.02em}
+#fScore{font-size:44px;font-weight:700;min-width:84px;text-align:center;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;transition:color .4s}
+#fScoreRow.great #fScore{color:#30d158;text-shadow:0 0 18px rgba(48,209,88,.45)}
+#fScoreRow.good #fScore{color:#0a84ff}
+#fScoreRow.ok #fScore{color:#ff9f0a}
+#fScoreRow.pop #fScore{animation:fpop .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes fpop{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+#follow:not([hidden]),#fParts:not([hidden]),#practice:not([hidden]){animation:fin .35s ease-out}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{transition:transform .12s ease,background-color .2s,opacity .2s}
+button:active:not(:disabled){transform:scale(.96)}
+#ov{will-change:contents}
 #fTitle{font-weight:600;font-size:17px}
 #fSide{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 #lvCard{margin:14px 0 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,#0071e3,#7a5af8);color:#fff}
@@ -1285,17 +1296,27 @@ function loop(){
   lastT=v.currentTime;
   let r;try{r=hand.detectForVideo(v,performance.now())}catch(e){return}
   if(recF){const f=feat(r,v.videoWidth/v.videoHeight);recF.push({t:performance.now(),f});if(liveRef)liveAcc(f)}
-  const c=$("ov"),x=c.getContext("2d"),W=c.width,H=c.height;
-  x.clearRect(0,0,W,H);
   const hs=r.landmarks||[];
-  for(const lm of hs){
-    x.strokeStyle="#45d0d6";x.lineWidth=3;x.beginPath();
-    for(const k of hand.CONN){x.moveTo(lm[k.start].x*W,lm[k.start].y*H);x.lineTo(lm[k.end].x*W,lm[k.end].y*H)}
-    x.stroke();x.fillStyle="#ff7a52";
-    for(const p of lm){x.beginPath();x.arc(p.x*W,p.y*H,3.5,0,7);x.fill()}
-  }
+  drawHands(hs);
   const edge=hs.some(lm=>lm.some(p=>p.x<0.02||p.x>0.98||p.y<0.02||p.y>0.98));
-  $("mirrorMsg").textContent=!hs.length?"손이 안 보여요":edge?"손이 화면 끝에 걸려요":hs.length===2?"양손이 잘 보여요":"한 손이 보여요";
+  const m=!hs.length?"손이 안 보여요":edge?"손이 화면 끝에 걸려요":hs.length===2?"양손이 잘 보여요":"한 손이 보여요";
+  const mm=$("mirrorMsg");if(mm.textContent!==m)mm.textContent=m;
+}
+/* 화면에 보이는 손 그림만 부드럽게 (채점에는 원래 값을 씀) */
+let smHands=[];
+function drawHands(hs){
+  const c=$("ov"),x=c.getContext("2d"),W=c.width,H=c.height;
+  if(hs.length!==smHands.length)smHands=hs.map(lm=>lm.map(p=>({x:p.x,y:p.y})));
+  else hs.forEach((lm,i)=>{const sm=smHands[i],far=Math.hypot(lm[0].x-sm[0].x,lm[0].y-sm[0].y)>0.15;
+    lm.forEach((p,j)=>{if(far){sm[j].x=p.x;sm[j].y=p.y}else{sm[j].x+=(p.x-sm[j].x)*0.55;sm[j].y+=(p.y-sm[j].y)*0.55}})});
+  x.clearRect(0,0,W,H);x.lineCap="round";x.lineJoin="round";
+  for(const lm of smHands){
+    x.strokeStyle="rgba(69,208,214,.35)";x.lineWidth=9;x.beginPath();
+    for(const k of hand.CONN){x.moveTo(lm[k.start].x*W,lm[k.start].y*H);x.lineTo(lm[k.end].x*W,lm[k.end].y*H)}
+    x.stroke();x.strokeStyle="#45d0d6";x.lineWidth=3.5;x.stroke();
+    x.fillStyle="#fff";for(const p of lm){x.beginPath();x.arc(p.x*W,p.y*H,4.5,0,7);x.fill()}
+    x.fillStyle="#ff7a52";for(const p of lm){x.beginPath();x.arc(p.x*W,p.y*H,3,0,7);x.fill()}
+  }
 }
 
 
@@ -1458,7 +1479,32 @@ function liveAcc(f){
   if(firstHit==null&&accEMA>=PASS&&fT0)firstHit=performance.now()-fT0; // 75%에 처음 닿은 시간 (빠르기)
 }
 function showAcc(v,final){const e=$("acc");e.hidden=false;e.className=final?"final":"";e.textContent=v==null?"정확도 –  (손이 안 보여요)":(final?"최종 정확도 ":"정확도 ")+v+"%"}
-function setF(score,title,tips){$("fScore").textContent=score;$("fTitle").textContent=title;$("fTips").textContent=tips||""}
+let celT=0;
+/* 결과 효과: 점수가 0부터 올라가고, 점수에 따라 색이 바뀌며, 85점 이상이면 폭죽 */
+function celebrate(score){
+  const el=$("fScore"),row=$("fScoreRow");cancelAnimationFrame(celT);
+  row.classList.remove("good","great","ok");row.classList.add(score>=85?"great":score>=PASS?"good":"ok");
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(calm){el.textContent=score+"%";}else{
+    const t0=performance.now(),D=900;
+    const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(score*e)+"%";if(k<1)celT=requestAnimationFrame(step)};
+    celT=requestAnimationFrame(step);
+    row.classList.remove("pop");void row.offsetWidth;row.classList.add("pop");
+  }
+  if(score>=85&&!calm)confetti(score>=95?140:80);
+}
+function confetti(n){
+  const c=document.createElement("canvas");c.className="confetti";c.setAttribute("aria-hidden","true");
+  const W=c.width=innerWidth,H=c.height=innerHeight;document.body.append(c);
+  const g=c.getContext("2d"),cols=["#ff375f","#ff9f0a","#ffd60a","#30d158","#0a84ff","#bf5af2"];
+  const ps=Array.from({length:n},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*12,vy:-Math.random()*14-6,r:Math.random()*6+4,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now();
+  const f=t=>{g.clearRect(0,0,W,H);const age=t-t0;
+    for(const p of ps){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.globalAlpha=Math.max(0,1-age/2200);g.fillStyle=p.c;g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);g.restore()}
+    if(age<2200)requestAnimationFrame(f);else c.remove()};
+  requestAnimationFrame(f);
+}
+function setF(score,title,tips){cancelAnimationFrame(celT);$("fScoreRow").classList.remove("good","great","ok","pop");$("fScore").textContent=score;$("fTitle").textContent=title;$("fTips").textContent=tips||""}
 function resetFollow(){
   if(pvpPlay&&pvpPlay.started&&!pvpPlay.done){pvpScore({p:0,a:0,t:-1})}
   fRun++;recF=null;liveRef=null;accEMA=null;$("acc").hidden=true;$("rsAsk").hidden=true;$("ownBox").hidden=true;$("fParts").hidden=true;
@@ -1577,12 +1623,15 @@ async function startFollow0(test){
   if(accInfo&&accInfo.total)tips.push(accInfo.rank?`비슷한 순위: ${accInfo.total}개 낱말 중 ${accInfo.rank}위`:`비슷한 순위: ${accInfo.total}개 낱말 중 80위 밖`);
   if(prev)tips.push(score>prev?`최고 정확도 경신! (전에는 ${prev}%)`:`이 단어 최고 정확도: ${prev}%`);
   setF(score+"%",title,tips.join(" ")||"좋아요! 아래에서 나란히 보며 확인해 보세요.");
+  celebrate(score);
 }
 function showParts(shapeS,moveS,handsOk,rTwo){
   const box=$("fParts"),it=(name,v,txt)=>`<div class="pt${v!=null&&v<60?" low":""}"><small>${name}</small><b>${v==null?"–":v+"점"}</b>${v==null?`<small>${txt}</small>`:`<div class="bar"><i style="width:${v}%"></i></div>`}</div>`;
   box.innerHTML=it("✋ 손 모양",shapeS)+it("↗️ 움직임",moveS,"계산할 수 없었어요")+
     `<div class="pt${handsOk?"":" low"}"><small>🙌 손 개수</small><b>${handsOk?"맞아요":"달라요"}</b><small>${rTwo?"양손 수어":"한 손 수어"}</small></div>`;
   box.hidden=false;
+  const bars=[...box.querySelectorAll(".bar i")],ws=bars.map(b=>b.style.width);
+  bars.forEach(b=>b.style.width="0");requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach((b,i)=>b.style.width=ws[i])));
 }
 let ownPend=null;
 function ownShow(w,me,has){
