@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v3psMdJQ2j82sILIaVVNBDxMIB7SCiS6JZSAtwPueV0=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ifdAIZg4TuYrPdHxXpN5CJb5u2NuafeSwoYqqjJyQE0=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <title>한국 수어 배우기</title>
+<meta name="description" content="기초 수어부터 1000여 개 낱말까지, 카메라로 따라 하며 배우는 한국 수어">
+<meta name="theme-color" content="#0071e3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://sldict.korean.go.kr">
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
@@ -28,38 +33,9 @@ h2{font-size:18px;margin:0 0 8px}
 .small{font-size:13px;color:var(--mute)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
-</style>
-</head>
-<body>
-<main>
-
-<style>
 header{padding:6px 2px 4px}
 #prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 4px}
 #prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
-</style>
-<header>
-  <button id="acctBtn" aria-label="로그인">로그인</button>
-  <h1>한국 수어 배우기</h1>
-  <div class="small">기초 수어부터 1000여 개 낱말까지</div>
-  <div id="prog"><i id="progFill"></i></div>
-  <div class="small" id="progTxt"></div>
-  <div id="lvCard">
-    <div id="lvTop"><span id="lvBadge">Lv.1</span><span id="lvName">🌱 수어 새싹</span><span id="lvTier"></span><button id="lvHelp" class="linkbtn" aria-expanded="false">경험치 얻는 법</button></div>
-    <div id="xbar"><i id="xFill"></i></div>
-    <div class="small" id="lvTxt"></div>
-    <div class="small" id="lvRules" hidden>'할 수 있어요' 시험 통과(정확도 75% 이상) +7 · 단어 익힘 +20 · 단원 모두 익힘 +100 · 시험 통과한 날 +10 · 하루 10개 통과 +30 · 따라 하기 정확도 50% +2, 65% +4, 75% +8, 85% +12, 95% +16 (제한 없음) · 대전 승리 +60, 무승부 +30, 패배 +15 · 레벨이 오를수록 다음 레벨까지 필요한 경험치가 점점 많아져요 · 단어마다 처음 75% 넘기면 +15, 90% 넘기면 +25 · '헷갈려요'와 75% 미만은 점수 없음</div>
-  </div>
-  <div id="today" aria-live="polite">
-    <div id="todayTop"><span id="todayTxt">오늘 0 / 10</span><span id="streak"></span>
-      <label class="small">하루 목표 <select id="goalSel" aria-label="하루 목표 단어 수"><option>5</option><option selected>10</option><option>20</option><option>30</option><option>50</option></select></label></div>
-    <div id="tbar"><i id="tFill"></i></div>
-    <div class="small" id="todayMsg"></div>
-  </div>
-  <div class="small" id="syncState" aria-live="polite"></div>
-</header>
-
-<style>
 #practice{position:sticky;top:0;z-index:5;margin-top:12px;background:var(--card);border:2px solid var(--teal);border-radius:18px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 #practice[hidden]{display:none}
 #pWord{font-size:40px;font-weight:700;line-height:1.1;word-break:keep-all}
@@ -80,73 +56,6 @@ header{padding:6px 2px 4px}
 #vidWrap.novid{display:none}
 #grade button{flex:1 1 140px}
 .ok{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
-</style>
-<section id="practice" hidden aria-live="polite">
-  <div id="pTop">
-    <div>
-      <div class="small" id="pLabel">연습</div>
-      <div id="pWord"></div>
-      <div class="small" id="pHint"></div>
-    </div>
-    <div class="row" style="gap:6px;flex-wrap:nowrap"><button id="pFav" aria-pressed="false" aria-label="즐겨찾기에 추가">☆</button><button id="pClose" aria-label="연습 닫기">닫기</button></div>
-  </div>
-  <div id="vidWrap">
-    <video id="sv" playsinline muted autoplay preload="auto"></video>
-    <button id="hideV" class="pri" hidden>영상 가리기</button>
-    <button id="reveal" class="pri" hidden>정답 영상 보기</button>
-    <div id="vErr" hidden>영상을 불러오지 못했어요. 아래 '사전에서 자세히'를 눌러 주세요.</div>
-  </div>
-  <div class="row" style="margin-top:8px">
-    <button id="spd" aria-label="재생 속도">느리게 0.5배</button>
-    <button id="replay">처음부터</button>
-    <button id="mirrorBtn">📷 카메라 켜기</button>
-    <button id="followBtn" class="pri">따라 하기 (정확도)</button>
-    <a class="btn" id="pDict" target="_blank" rel="noopener">사전에서 자세히</a>
-  </div>
-  <div class="small" style="margin-top:4px">영상 출처: 국립국어원 한국수어사전</div>
-  <details class="howto">
-    <summary>📖 따라 하기 · 시험 잘 보는 법</summary>
-    <ol>
-      <li><b>정답 영상 먼저 보기</b> — '느리게 0.5배'로 두세 번 보고 손 모양, 움직이는 방향을 기억해요.</li>
-      <li><b>자리 잡기</b> — 휴대폰을 세워 두고 한 걸음 물러나요. <b>머리부터 배까지</b> 화면에 나오고, 두 손이 화면 밖으로 안 나가게 해요.</li>
-      <li><b>밝게</b> — 얼굴과 손이 밝게 보이는 곳에서 해요. 창문을 등지면 손이 어두워져서 잘 못 알아봐요.</li>
-      <li><b>시작</b> — '따라 하기'(연습) 또는 '할 수 있어요 · 시험'을 누르면 숫자를 센 뒤 녹화가 시작돼요. 손을 가슴 앞에 두고 기다리세요.</li>
-      <li><b>한 번만, 또박또박</b> — 영상처럼 수어를 <b>한 번</b> 하고, 끝나면 손을 내려요. 너무 빨리 하지 말고 영상 속도에 맞춰요.</li>
-      <li><b>손가락 끝까지 보이게</b> — 손바닥이나 손등이 카메라 쪽을 향하게 하고, 손이 얼굴이나 옷과 겹치지 않게 해요. 오른손·왼손은 거울처럼 반대로 해도 괜찮아요.</li>
-      <li><b>점수 보기</b> — 화면 위에 지금 정확도(%)가 떠요. 끝나면 <b>손 모양·움직임·손 개수</b> 점수가 따로 나와서 어디를 고치면 되는지 알 수 있어요. 시험은 <b>75% 이상</b>이면 통과예요. 안 되면 '나란히 다시 보기'로 영상과 내 동작을 비교하고 다시 해 봐요.</li>
-      <li><b>🎯 표시</b> — 단어 카드에 🎯가 있는 낱말만 점수와 시험이 돼요. 정답 자료는 만든 사람이 낱말마다 차례로 만들고 있어요. 🎯가 없으면 나란히 보기로 스스로 비교해 봐요.</li>
-    </ol>
-  </details>
-  <div id="mirrorBox"><video id="vid" playsinline muted></video><canvas id="ov"></canvas><span id="mirrorMsg">손을 화면 안에</span><span id="cd" hidden></span><span id="acc" hidden></span><button id="camOff" aria-label="카메라 끄기">카메라 끄기</button></div>
-  <div id="xpToast" role="status" aria-live="polite" hidden></div>
-  <div id="follow" hidden>
-    <div id="fScoreRow"><b id="fScore"></b><div><div id="fTitle"></div><div class="small" id="fTips"></div></div></div>
-    <div id="fParts" hidden></div>
-    <div id="ownBox" hidden style="margin-top:10px;padding:10px 12px;border:2px dashed var(--acc,#0071e3);border-radius:14px">
-      <div><b>🛠 정답 만들기 (만든 사람만 보여요)</b></div>
-      <div class="small" id="ownTxt" style="margin:4px 0 8px"></div>
-      <div class="row"><button id="ownSave" class="pri" type="button">방금 동작을 정답으로 저장</button><span class="small" id="ownMsg"></span></div>
-    </div>
-    <div id="rsAsk" hidden style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)">
-      <div><b>🔬 이번 동작으로 채점을 더 정확하게 만들어 주실래요?</b></div>
-      <div class="small" style="margin:4px 0 8px">방금 동작의 <b>손 관절 위치 숫자</b>와 낱말, 점수만 보태요. 영상·사진·얼굴은 보내지 않아요. 누르면 '정확도 개선 연구'에 참여하게 되고, 계정 창에서 언제든 끄거나 지울 수 있어요. (선택)</div>
-      <div class="row"><button id="rsYes" class="pri" type="button">보태기 (참여)</button><button id="rsNo" type="button">괜찮아요</button><span class="small" id="rsAskMsg"></span></div>
-    </div>
-    <div id="fSide" hidden>
-      <div><div class="small">정답 영상</div><video id="fRef" playsinline muted></video></div>
-      <div><div class="small">내 동작 (상대가 보는 방향)</div><video id="fMe" playsinline muted></video></div>
-    </div>
-    <div class="row" style="margin-top:8px"><button id="fPlay" hidden>나란히 다시 보기</button><button id="fNext" class="pri" hidden>다음 단어 →</button><button id="fAgain" class="pri">다시 해보기</button><button id="fClose">결과 닫기</button></div>
-    <div class="small" style="margin-top:6px">정확도는 손 모양·움직임·손 개수를 정답 자료(만든 사람이 사전 영상을 보고 직접 한 동작)와 비교한 대략적인 값이에요. 점수는 🎯 표시가 있는 낱말에서만 나와요. 조명, 카메라 각도에 따라 달라질 수 있어요. 카메라 영상은 기기 안에서만 쓰이고 어디에도 저장·전송되지 않아요.</div>
-  </div>
-  <div class="small" id="gradeNote">'할 수 있어요'를 누르면 카메라로 시험을 봐요. 정확도 <b>75% 이상</b>이어야 익힌 것으로 인정되고 점수를 받아요.</div>
-  <div class="row" id="grade">
-    <button class="ok" data-g="1">할 수 있어요 · 시험</button>
-    <button data-g="0">아직 헷갈려요</button>
-  </div>
-</section>
-
-<style>
 #tabs{display:flex;gap:6px;margin-top:16px;overflow-x:auto}
 #tabs button{flex:1 0 auto;border-radius:999px}
 #tabs button[aria-selected=true]{background:var(--teal2);border-color:var(--teal);color:var(--teal);font-weight:700}
@@ -162,48 +71,10 @@ header{padding:6px 2px 4px}
 .w .s.mid{background:#f6e3b4;color:#6b4c00}
 .w .m{font-size:13px;color:var(--mute);font-weight:400}
 .w img{width:100%;aspect-ratio:215/161;object-fit:cover;border-radius:8px;background:var(--teal2)}
-</style>
-<nav id="tabs" role="tablist">
-  <button role="tab" data-t="learn" aria-selected="true">배우기</button>
-  <button role="tab" data-t="quiz" aria-selected="false">퀴즈</button>
-  <button role="tab" data-t="name" aria-selected="false">내 이름</button>
-  <button role="tab" data-t="sent" aria-selected="false">💬 내 문장</button>
-  <button role="tab" data-t="talk" aria-selected="false">대화 연습</button>
-  <button role="tab" data-t="tips" aria-selected="false">만났을 때 예절</button>
-  <button role="tab" data-t="tr" aria-selected="false">🗣️ 실시간 번역</button>
-  <button role="tab" data-t="pvp" aria-selected="false">⚔️ 대전</button>
-  <button role="tab" data-t="rank" aria-selected="false">🏆 랭킹</button>
-</nav>
-
-<section class="panel" id="p-learn">
-  <input type="search" id="q" placeholder="단어 1000여 개에서 찾기 (예: 학교, 먹다)" autocomplete="off" aria-label="단어 찾기">
-  <div id="units"></div>
-  <div class="small" id="unitDesc"></div>
-  <div id="grid"></div>
-  <div class="row" style="justify-content:center;margin-top:20px"><button id="moreBtn" hidden>더 보기</button></div>
-  <p class="small" style="margin-top:14px">단어를 누르고 먼저 수어를 떠올려 해본 뒤, '정답 영상 보기'를 누르면 국립국어원 한국수어사전의 수어 영상이 나와요. 동작 설명과 예문은 '사전에서 자세히'에서 볼 수 있어요. 영상은 인터넷에 연결되어 있어야 나와요.</p>
-</section>
-
-<style>
 #quizBox{text-align:center;padding:20px 14px}
 #qWord{font-size:44px;font-weight:700;margin:6px 0 2px;word-break:keep-all}
 #qStep{margin-top:14px}
 #qScore{margin-top:10px}
-</style>
-<section class="panel card" id="p-quiz" hidden>
-  <div id="quizBox">
-    <div class="small">이 뜻을 수어로 해보세요</div>
-    <div id="qWord">—</div>
-    <div class="small" id="qInfo"></div>
-    <div class="row" id="qStep" style="justify-content:center">
-      <button class="pri" id="qStart">퀴즈 시작</button>
-    </div>
-    <div class="small" id="qScore"></div>
-  </div>
-  <div class="small">순서: 먼저 거울 앞에서 수어를 해보고 → '정답 영상 보기'로 확인한 뒤 → 맞았는지 스스로 골라요. 헷갈린 단어는 더 자주 나와요.</div>
-</section>
-
-<style>
 #nameIn{display:block;width:100%;height:52px;margin:12px 0;padding:0 20px;border-radius:9999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:21px;font-weight:600}
 #nameOut{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .syl{border:1px solid var(--line);border-radius:18px;padding:8px;background:var(--bg)}
@@ -228,135 +99,15 @@ header{padding:6px 2px 4px}
 .sw.on{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
 .sw.fsw .jm button{min-width:34px;min-height:38px;font-size:17px}
 .sArrow{align-self:center;color:#a1a1a6;font-size:18px}
-</style>
-<section class="panel card" id="p-sent" hidden>
-  <h2>하고 싶은 말을 수어로 보기</h2>
-  <div class="small">문장을 쓰면 낱말마다 국립국어원 사전의 수어 영상을 차례로 보여줘요. 사전에 없는 말(이름, 가게 이름 등)은 '내 이름'처럼 지문자로 보여줘요. '은·는·을·를' 같은 조사는 수어에서 보통 따로 하지 않아서 빼요.</div>
-  <input type="text" id="sentIn" placeholder="하고 싶은 말을 쓰세요 (예: 만나서 반가워요)" maxlength="100" autocomplete="off" aria-label="하고 싶은 말">
-  <div id="sentEx"></div>
-  <div id="sentOut"></div>
-  <div class="nameStageX" style="margin-top:14px"><video id="sentV" playsinline muted preload="auto"></video><span id="sentNow" style="position:absolute;left:12px;top:10px;padding:4px 14px;border-radius:9999px;background:rgba(210,210,215,.64);color:#1d1d1f;font-size:24px;font-weight:700" hidden></span><span class="hint" id="sentHint">문장을 쓰고 '처음부터 이어서 보기'를 누르세요</span></div>
-  <div class="row" style="margin-top:12px">
-    <button class="pri" id="sentPlay">처음부터 이어서 보기</button>
-    <button id="sentStop">멈추기</button>
-    <button id="sentSlow">느리게 0.5배</button>
-  </div>
-  <div class="small" style="margin-top:8px">카드를 누르면 그 부분만 볼 수 있어요. 사진이 있는 카드는 사전 수어, 글자 카드는 지문자예요. 수어는 한국어와 말 순서나 표현이 다를 수 있어요. 앱이 낱말을 이어 붙인 것이라 실제 수어 문장과 다를 수 있으니, 농인 친구나 수어 선생님께 확인해 보세요. 영상 출처: 국립국어원 한국수어사전</div>
-</section>
-<section class="panel card" id="p-name" hidden>
-  <h2>내 이름 지문자로 연습하기</h2>
-  <div class="small">이름을 쓰면 자음·모음으로 나눠서 지문자(손가락으로 쓰는 글자) 영상을 차례로 보여줘요. 처음 만났을 때 "제 이름은 ○○예요"라고 할 때 써요.</div>
-  <input type="text" id="nameIn" placeholder="이름을 한글로 쓰세요 (예: 김민수)" maxlength="10" autocomplete="off" aria-label="내 이름">
-  <label class="line small"><input type="checkbox" id="skipO"> 소리 없는 첫소리 'ㅇ'은 빼고 보기</label>
-  <div id="nameOut"></div>
-  <div id="nameStage"><video id="nv" playsinline muted preload="auto"></video><span id="nameNow" hidden></span><span class="hint" id="nameHint">이름을 쓰고 '처음부터 이어서 보기'를 누르세요</span></div>
-  <div class="row" style="margin-top:12px">
-    <button class="pri" id="namePlay">처음부터 이어서 보기</button>
-    <button id="nameStop">멈추기</button>
-    <button id="nameSlow">느리게 0.5배</button>
-    <button id="nameMark">이름 연습 완료</button>
-  </div>
-  <div class="small" style="margin-top:8px">글자 버튼을 누르면 그 글자만 볼 수 있어요. 첫소리 'ㅇ'을 지문자로 할지는 상황마다 다를 수 있으니, 농인 친구나 수어 선생님께 한 번 확인해 보세요. 영상 출처: 국립국어원 한국수어사전</div>
-</section>
-
-<style>
-.dlg{padding:12px 0;border-top:1px solid var(--line)}
+.dlg{padding:12px 0;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 140px}
 .dlg:first-of-type{border-top:0}
 .dlg .ko{font-size:20px;font-weight:700;word-break:keep-all}
 .dlg .seq{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
 .dlg .seq button{min-height:36px;padding:0 12px;border-radius:999px;font-size:15px}
 .dlg .seq span{color:var(--mute)}
-</style>
-<section class="panel card" id="p-tr" hidden>
-  <h2>🗣️ 실시간 번역</h2>
-  <div class="row" id="trMode" style="margin-bottom:8px"><button data-m="s2t" aria-pressed="true">🤟 수어 → 글</button><button data-m="t2s" aria-pressed="false">⌨️ 글 → 수어</button></div>
-  <div id="trS2T">
-    <p class="small">(지금은 수어 → 글 번역이 잠시 쉬고 있어요. ⌨️ 글 → 수어와 💬 내 문장은 쓸 수 있어요.) 카메라 앞에서 수어를 하면 사전 수어와 비교해 가장 비슷한 낱말을 보여줘요. 한 낱말이 끝나면 손을 잠깐 멈추거나 내려 주세요. <b>연습용 번역이라 틀릴 수 있어요.</b> 중요한 대화에는 수어 통역사를 이용해 주세요.</p>
-    <div class="row"><button id="trCam" class="pri">📷 번역 시작</button><button id="trOne">✋ 한 낱말 하기 (3초)</button>
-      <label class="small line" style="margin-left:auto"><input type="checkbox" id="trBasic"> 기본 낱말만 (더 정확)</label></div>
-    <div id="trBox" hidden><video id="tVid" playsinline muted></video><canvas id="tOv"></canvas><span id="trState">손을 보여 주세요</span><span id="trCd" hidden></span></div>
-    <div id="trCands" aria-live="polite"></div>
-    <div id="trSent" aria-label="번역된 문장"></div>
-    <div class="row" style="margin-top:8px"><button id="trSpeak">🔊 읽어 주기</button><button id="trBack">⌫ 한 낱말 지우기</button><button id="trClear">모두 지우기</button></div>
-    <div class="small" id="trMsg" aria-live="polite"></div>
-  </div>
-  <div id="trT2S" hidden>
-    <p class="small">한국어 문장을 쓰면 낱말마다 사전 수어 영상을 차례로 보여줘요. 사전에 없는 낱말은 지문자(손가락 글자)로 보여줘요. 수어는 한국어와 어순·문법이 달라서 낱말을 이어 붙인 것과 실제 수어 문장은 다를 수 있어요.</p>
-    <div class="row" style="flex-wrap:nowrap"><input id="t2In" maxlength="200" autocomplete="off" placeholder="예: 안녕하세요 만나서 반가워요" style="flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><button id="t2Go" class="pri">수어로 보기</button></div>
-    <div id="t2Chips"></div>
-    <div id="t2Stage"><video id="t2Vid" playsinline muted></video><span id="t2Now" hidden></span></div>
-    <div class="row" style="margin-top:8px"><button id="t2Play">처음부터</button><button id="t2Slow">느리게 0.5배</button></div>
-  </div>
-</section>
-<section class="panel card" id="p-pvp" hidden>
-  <h2>⚔️ 1:1 대전 (PvP)</h2>
-  <p class="small">같은 수어를 누가 더 <b>빨리, 정확하게</b> 하나 겨뤄요. 단어 3개(3라운드)로, 라운드마다 <b>정확도(%) + 빠르기 점수</b>(정확도 75%에 빨리 닿을수록 최대 +50)를 받아요. 합계가 높은 사람이 이겨요. 정답 자료(🎯)가 있는 낱말로만 겨뤄요. 정답 영상은 볼 수 없고 라운드마다 한 번만 할 수 있어요.<br>이기면 SP(수어 점수)가 올라 티어가 오르고, 경험치도 받아요 (승리 +60, 무승부 +30, 패배 +15).</p>
-  <div id="pvRec" class="small"></div>
-  <div id="pvNeedNick" class="small" hidden>대전은 랭킹 닉네임이 있어야 할 수 있어요. '🏆 랭킹' 탭에서 먼저 참가해 주세요.</div>
-  <div id="pvLobby">
-    <div class="row" style="margin:10px 0"><button id="pvQuick" class="pri">⚡ 빠른 대전 찾기</button><button id="pvMake">👥 친구랑 대전 (코드 만들기)</button></div>
-    <div class="row" style="flex-wrap:nowrap"><input id="pvCode" maxlength="6" autocomplete="off" placeholder="친구 코드 6자리" style="flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-transform:uppercase"><button id="pvJoin">코드로 들어가기</button></div>
-  </div>
-  <div class="small" id="pvMsg" aria-live="polite"></div>
-  <div id="pvMatch" hidden>
-    <div id="pvVs"></div>
-    <ol id="pvWords"></ol>
-    <div class="row" style="margin-top:8px"><button id="pvPlay" class="pri">시험 보기</button><button id="pvGiveUp">포기하기</button><button id="pvCancel" hidden>대전 취소</button></div>
-  </div>
-  <details class="small" style="margin-top:12px" open><summary>대전 기록</summary><ol id="pvHist" style="padding-left:18px"></ol></details>
-</section>
-<section class="panel card" id="p-rank" hidden>
-  <h2>🏆 랭킹 (경쟁전)</h2>
-  <p class="small">⚔️ 대전으로 SP(수어 점수)를 모아 티어를 올리고, 경험치로도 순위를 겨뤄요. 시험(정확도 75% 이상)을 통과하고 정확하게 따라 할수록 경험치가 많이 쌓여요. 참가는 선택이고, 닉네임·레벨·경험치만 다른 이용자에게 보여요.</p>
-  <div id="rkMe"></div>
-  <div id="rkJoin">
-    <label for="rkName" class="small">랭킹에 보일 닉네임 (2~12자, 한글·영문·숫자) — 실명이나 이메일은 쓰지 마세요</label>
-    <div class="row" style="flex-wrap:nowrap"><input id="rkName" maxlength="12" autocomplete="off" placeholder="예: 수어고수"><button id="rkJoinBtn" class="pri">랭킹 참가</button></div>
-  </div>
-  <div class="small" id="rkMsg" aria-live="polite"></div>
-  <div class="row" style="margin:8px 0"><button id="rkRefresh">새로고침</button><button id="rkLeave" hidden>랭킹에서 빠지기</button></div>
-  <div class="row" id="rkSortBox" style="margin:4px 0 8px"><button data-s="rr" aria-pressed="true">⚔️ 경쟁 순위 (SP)</button><button data-s="xp" aria-pressed="false">⭐ 경험치 순위</button></div>
-  <ol id="rkList"></ol>
-  <details class="small" style="margin-top:10px"><summary>티어 기준</summary><div id="rkTiers"></div></details>
-</section>
-<section class="panel card" id="p-talk" hidden>
-  <h2>짧은 대화 연습 <span class="small" style="font-weight:400">109문장</span></h2>
-  <div class="small">한국 수어는 한국어와 어순이 달라서, 의문사(뭐·어디)는 보통 끝에 오고 물을 때는 표정(눈썹 올리기 등)을 함께 써요. 아래 단어를 순서대로 눌러 하나씩 익혀 보세요. 실제 쓰임은 사전의 예문 영상으로 꼭 확인하세요.</div>
-  <div id="dialogs" style="margin-top:10px"></div>
-</section>
-
-<style>
 #tipList{margin:0;padding-left:20px}
 #tipList li{margin:8px 0}
-</style>
-<section class="panel card" id="p-tips" hidden>
-  <h2>농인을 만났을 때</h2>
-  <ul id="tipList">
-    <li><b>부르기:</b> 소리 대신 상대가 볼 수 있는 곳에서 손을 흔들거나, 어깨를 가볍게 두드려요.</li>
-    <li><b>눈 맞추기:</b> 수어는 눈으로 보는 언어예요. 이야기하는 동안 상대의 얼굴과 손을 봐 주세요.</li>
-    <li><b>표정도 언어:</b> 수어는 손 모양, 손바닥 방향, 손 위치, 움직임에 따라 뜻이 달라지고, 같은 동작도 표정에 따라 뜻이 바뀌어요.</li>
-    <li><b>못 알아들었을 때:</b> "다시", "천천히"를 수어로 하거나, 휴대폰에 글을 써서 보여줘요. 아는 척하지 않는 게 예의예요.</li>
-    <li><b>입 모양:</b> 말을 할 때는 평소 속도로 또박또박, 입을 가리지 말고 해요. 과장해서 크게 말하지 않아도 돼요.</li>
-    <li><b>통역이 있을 때:</b> 통역사가 아니라 농인 친구를 보고 이야기해요.</li>
-  </ul>
-  <p class="small">한국수어는 한국어와 문법 체계가 다른 대한민국 농인의 고유한 언어예요. (출처: 국립국어원 '수어 소개')</p>
-</section>
-
-<style>
 footer{margin-top:24px}
-</style>
-<footer class="small">
-  <div class="sig">
-    <div class="sigL"><span class="sigK">MADE BY</span><span class="sigN">백도현</span></div>
-    <a class="sigM" href="mailto:jeongwonsin89@gmail.com" aria-label="만든 사람에게 이메일로 문의하기">✉ 문의하기</a>
-  </div>
-  <p class="sigC">© 2026 백도현 · 디자인·구성·예문 저작권 보유<br>수어 영상 출처 · <a href="https://sldict.korean.go.kr" target="_blank" rel="noopener">국립국어원 한국수어사전</a></p>
-  <div class="row"><button id="termsBtn">이용약관</button><button id="qrBtn" class="pri">QR로 공유</button><button id="recBtn">동의 내역</button><button id="lawBtn">근거 법령</button><button id="resetBtn">기록 초기화</button></div>
-</footer>
-</main>
-
-
-<style>
 #terms{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.48)}
 #terms[hidden]{display:none!important}
 #termsBox{width:100%;max-width:560px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden}
@@ -371,85 +122,6 @@ footer{margin-top:24px}
 #termsFoot label input{margin-top:2px}
 #termsOk{width:100%;margin-top:8px}
 #termsOk:disabled{opacity:.4;cursor:not-allowed}
-</style>
-<div id="terms" role="dialog" aria-modal="true" aria-labelledby="termsTitle" hidden>
-  <div id="termsBox">
-    <div id="termsHead">
-      <h2 id="termsTitle">이용약관</h2>
-      <div class="small">한국 수어 배우기 · 만든 사람 백도현 · 시행일 2026년 12월 19일 (17판)</div>
-      <button id="lawOpen1" style="margin-top:10px;min-height:36px;font-size:14px">이 약관은 어떤 법에 근거했나요?</button>
-    </div>
-    <div id="termsBody">
-      <h3>제1조 (목적)</h3>
-      <p>이 약관은 백도현(연락처: jeongwonsin89@gmail.com, 이하 "만든 사람")이 제공하는 '한국 수어 배우기'(이하 "앱")를 이용하는 데 필요한 조건과 절차를 정합니다.</p>
-      <h3>제2조 (앱의 성격)</h3>
-      <ul>
-        <li>앱은 한국 수어를 배우고 연습하도록 돕는 비상업적 학습 도구입니다.</li>
-        <li>앱의 단어 분류, 대화 예문, 지문자 분해 결과는 학습을 돕기 위한 참고 자료이며, 정확성을 보장하지 않습니다. 실제 의사소통에서는 농인 당사자와 전문 수어 통역사의 표현을 따라 주세요.</li>
-        <li>앱은 공식 수어 통역 서비스를 대신하지 않습니다.</li>
-      </ul>
-      <h3>제3조 (저작권)</h3>
-      <ul>
-        <li>앱의 디자인, 화면 구성, 학습 구성과 문장 예시의 저작권은 백도현에게 있습니다.</li>
-        <li>수어 영상과 수어 단어 정보의 저작권은 국립국어원(한국수어사전)에 있습니다. 앱은 출처를 밝히고 국립국어원 누리집의 영상을 연결해 보여줄 뿐, 이를 소유하거나 고치지 않습니다.</li>
-        <li>따라 하기 정확도는 만든 사람이 국립국어원 사전 영상을 보며 직접 한 수어 동작의 손 관절 위치 숫자(정답 자료)와 비교해 계산합니다. 국립국어원 영상을 내려받거나 분석해 저장하지 않으며, 정답 자료가 아직 없는 낱말은 점수를 내지 않습니다.</li>
-        <li>이용자는 만든 사람의 허락 없이 앱을 복제·수정·배포하거나 상업적으로 이용할 수 없습니다. 국립국어원 자료를 쓰려면 국립국어원이 정한 이용 조건을 따라야 합니다.</li>
-      </ul>
-      <h3>제4조 (개인정보와 기기 정보)</h3>
-      <ul>
-        <li>앱을 이용하려면 회원가입(만 14세 이상)과 로그인이 필요합니다.</li>
-        <li>회원가입을 하면 로그인과 여러 기기에서 기록을 이어 쓰기 위해 다음 정보를 처리합니다. ① 항목: 이메일 주소, 비밀번호(암호화되어 저장되며 만든 사람도 볼 수 없음), 학습 기록(즐겨찾기, 하루 목표, 날짜별 학습 수, 따라 하기 최고 정확도와 날짜별 경험치, 대전 기록 포함), '내 이름'에 쓴 이름, 랭킹에 참가한 경우 닉네임 ② 목적: 로그인과 기기 간 학습 기록 동기화 ③ 보유 기간: 회원 탈퇴 시까지(탈퇴하면 바로 삭제) ④ 보관 장소: Google Firebase(미국 등 국외 서버를 포함할 수 있음) ⑤ 이용자는 동의를 거부할 수 있으나, 이 정보는 앱 이용에 꼭 필요하므로 거부하면 가입과 앱 이용을 할 수 없습니다.</li>
-        <li>회원은 언제든 '회원 탈퇴'로 계정과 저장된 기록을 지울 수 있습니다.</li>
-        <li>'랭킹'에 참가하면(선택) 이용자가 정한 닉네임과 레벨, 경험치, 수어 점수(SP)·티어, 대전 승수가 로그인한 다른 이용자에게 공개됩니다. '랭킹에서 빠지기'로 언제든 지울 수 있고, 탈퇴하면 함께 지워집니다. 닉네임에는 실명·연락처 같은 개인정보나 욕설을 쓸 수 없습니다.</li>
-        <li>'대전'(선택, 랭킹 참가자만)을 하면 상대에게 내 닉네임과 라운드별 점수(정확도·빠르기)가 보이고, 대전 결과(승·무·패와 점수)가 양쪽 기록에 남습니다. 카메라 영상은 상대에게 보내지 않습니다. 탈퇴하면 내가 참여한 대전 자료도 지워집니다.</li>
-        <li>학습 기록과 '내 이름' 탭에 쓴 이름은 계정과, 빠른 이용을 위해 로그인한 기기의 브라우저에 함께 저장됩니다. 로그아웃하면 그 기기에 남은 기록은 지워지고 계정에는 남습니다. '기록 초기화'를 누르면 계정의 학습 기록도 함께 지워집니다.</li>
-        <li><b>만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없습니다.</b> 카메라 영상과 '따라 하기' 녹화는 이용자 기기 안에서만 처리되고 서버나 다른 사람에게 보내지지 않으며, 만든 사람에게도 영상을 보거나 받을 수 있는 기능이 없습니다. 만든 사람은 앞으로도 이용자의 별도 동의 없이 영상을 모으거나 보는 기능을 만들지 않습니다.</li>
-        <li>'카메라 켜기'를 누르면 카메라 영상이 화면에 표시되고 손 모양 인식에 쓰이지만, 저장하거나 외부로 보내지 않습니다. 카메라는 이용자가 직접 켤 때만 작동하고, '카메라 끄기'로 언제든 끌 수 있습니다.</li>
-        <li>'정확도 개선 연구'(선택)에 따로 동의한 경우에만, 따라 하기·시험·대전·실시간 번역 때의 손 관절 위치 숫자와 낱말, 정확도를 모아 채점과 번역을 고치는 데 씁니다. 만든 사람은 이 숫자 자료만 볼 수 있고, 영상·사진·얼굴·목소리는 모으지 않으므로 볼 수 없습니다. 동의하지 않아도 모든 기능을 쓸 수 있고, 계정 창에서 언제든 끄거나 모은 자료를 지울 수 있으며, 탈퇴하거나 2년이 지나면 지웁니다.</li>
-        <li>'실시간 번역'은 카메라 영상 속 손 위치를 기기 안에서만 사전 수어와 비교하며, 영상과 손 위치를 저장하거나 보내지 않습니다. 번역 결과는 연습용 참고 자료이며 정확하지 않을 수 있습니다.</li>
-        <li>'따라 하기 (정확도)'를 누르면 몇 초 동안 이용자의 동작을 녹화해 정답 영상과 나란히 다시 보여주고, 손 모양·움직임·손 개수를 정답 자료와 비교해 정확도(%)를 냅니다. 이 녹화와 손 모양 정보는 기기의 메모리 안에서만 쓰이고, 파일로 저장하거나 외부로 보내지 않으며, 결과 창을 닫거나 다른 단어로 넘어가면 지워집니다. 계정에는 정확도 숫자와 그날 받은 경험치만 저장됩니다.</li>
-        <li>앱은 동작에 필요한 자료를 외부에서 불러옵니다: 수어 영상(국립국어원), 손 인식 프로그램(jsDelivr, Google), 로그인·저장(Google Firebase), QR 그리기 프로그램(jsDelivr), 사람이 아닌 프로그램의 접근을 막는 보안 확인(Google reCAPTCHA, Firebase 앱 체크). 이때 해당 서비스에 이용자의 접속 정보(IP 주소 등)가 전달될 수 있습니다. 보안 확인은 Google이 기기와 브라우저 정보를 살펴 자동으로 하며, 그 정보는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>과 <a href="https://policies.google.com/terms" target="_blank" rel="noopener">서비스 약관</a>에 따라 처리됩니다.</li>
-      </ul>
-      <h3>제5조 (이용자의 의무)</h3>
-      <ul>
-        <li>앱을 학습 목적으로만 이용하고, 농인과 수어를 존중하는 태도로 이용합니다.</li>
-        <li>앱이나 연결된 자료를 다른 사람을 놀리거나 비하하는 데 사용하지 않습니다.</li>
-        <li>랭킹·대전 점수를 프로그램 조작이나 대리 시험 등 부정한 방법으로 올리지 않습니다. 부정한 기록이나 부적절한 닉네임은 만든 사람이 랭킹에서 지울 수 있습니다.</li>
-      </ul>
-      <h3>제6조 (책임의 한계)</h3>
-      <ul>
-        <li>앱은 있는 그대로 제공되며, 만든 사람은 앱의 오류, 영상 연결 중단, 인터넷 환경 문제로 생긴 불편에 대해 책임지지 않습니다. 다만 만든 사람의 고의 또는 중대한 과실로 생긴 손해는 그러하지 않습니다.</li>
-        <li>국립국어원 누리집 사정으로 일부 영상이 나오지 않을 수 있습니다.</li>
-      </ul>
-      <h3>제7조 (약관의 변경)</h3>
-      <p>만든 사람은 필요할 때 약관을 바꿀 수 있으며, 바뀐 약관은 앱에 게시한 때부터 적용됩니다. 중요한 내용이 바뀌면 앱을 열 때 다시 동의를 받습니다.</p>
-      <h3>제8조 (동의의 효력과 기록)</h3>
-      <ul>
-        <li>이용자가 '동의하고 시작하기'를 누른 때부터 이 약관이 효력을 가집니다.</li>
-        <li>동의하면 동의한 날짜와 시각, 약관 시행일(버전), 약관 내용 확인값이 이용자 기기에 '동의 기록'으로 저장됩니다. 이용자는 맨 아래 '동의 내역'에서 언제든 확인하고 '동의 확인서'로 내려받을 수 있습니다.</li>
-        <li>동의 기록은 이용자 기기에만 있으며 만든 사람에게 전송되지 않습니다. 기록을 보관할 책임은 이용자에게 있습니다.</li>
-        <li>이용자는 '동의 철회'로 언제든 동의를 거둘 수 있으며, 철회하면 다시 동의하기 전까지 앱을 이용할 수 없습니다.</li>
-        <li>만 14세 미만은 회원가입을 할 수 없어 앱을 이용할 수 없습니다.</li>
-      </ul>
-      <h3>제9조 (준거법)</h3>
-      <p>이 약관은 대한민국 법에 따라 해석됩니다.</p>
-      <h3>제10조 (문의)</h3>
-      <p>앱이나 약관에 관한 문의, 저작권 관련 연락은 만든 사람의 이메일(jeongwonsin89@gmail.com)로 보내 주세요.</p>
-      <h3>부칙</h3>
-      <p>이 약관은 2026년 12월 19일부터 시행합니다. (17판: 따라 하기 정확도를 국립국어원 영상에서 뽑은 자료 대신 만든 사람이 직접 만든 정답 자료와 비교하도록 바꾸고, 손 모양·움직임·손 개수를 나눠 보여 줍니다. 16판: 회원가입과 다시 동의하는 화면에 '모두 동의하기'를 넣고, 학습 자료(정확도 개선 연구) 수집·이용 동의를 선택 항목으로 함께 묻습니다. 15판: 사람이 아닌 프로그램의 접근을 막는 보안 확인(Google reCAPTCHA)을 추가했습니다. 14판: 만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없다는 내용을 넣었습니다. 이전 판까지: 로그인해야 이용할 수 있도록 바꾸고, 레벨·경험치, 따라 하기 정확도, '할 수 있어요' 시험, 선택 참가 랭킹과 1:1 대전·수어 별자리 티어, 실시간 번역, 선택 동의 연구 참여를 추가했으며, '다른 기기로 기록 옮기기'를 없앴습니다.)</p>
-    </div>
-    <div id="termsFoot">
-      <div id="tConsentMore">
-        <label style="display:block;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px"><input type="checkbox" id="tAll"> 모두 동의하기 <span class="small" style="font-weight:400">(선택 항목은 따로 풀 수 있어요)</span></label>
-      </div>
-      <label><input type="checkbox" id="termsChk"> 위 이용약관을 읽었고, 이에 동의합니다. (필수)</label>
-      <label id="tRsRow" style="display:block;margin-top:4px"><input type="checkbox" id="tRs"> 🔬 학습 자료(정확도 개선 연구) 수집·이용에 동의합니다. (선택)<br><span class="small">따라 하기 때의 손 관절 위치 숫자와 낱말·점수만 모아 채점과 번역을 고치는 데 써요. 영상·사진·얼굴·목소리는 모으지 않아요. 최대 2년 보관하고, 동의하지 않아도 모든 기능을 똑같이 쓸 수 있으며, 계정 창에서 언제든 끄거나 지울 수 있어요. (약관 제4조)</span></label>
-      <button class="pri" id="termsOk" disabled>동의하고 시작하기</button>
-    </div>
-  </div>
-</div>
-
-<style>
 #rec{position:fixed;inset:0;z-index:21;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.48)}
 #rec[hidden]{display:none!important}
 #recBox{width:100%;max-width:480px;background:var(--card);color:var(--ink);border-radius:18px;padding:24px}
@@ -460,23 +132,6 @@ footer{margin-top:24px}
 #recBox dd code{font-size:12px;font-weight:400}
 #recBox .note{font-size:13px;color:var(--mute);line-height:1.5;margin:0 0 16px}
 #recBox .row button{flex:1 1 140px;white-space:nowrap;padding:0 14px;font-size:16px}
-</style>
-<div id="rec" role="dialog" aria-modal="true" aria-labelledby="recTitle" hidden>
-  <div id="recBox">
-    <h2 id="recTitle">동의 내역</h2>
-    <div class="small">한국 수어 배우기 이용약관</div>
-    <dl id="recList"></dl>
-    <p class="note">이 기록은 이 기기의 브라우저에만 저장되어 있어요. 브라우저 데이터를 지우면 사라지니, 필요하면 '동의 확인서 저장'으로 보관해 두세요. '약관 내용 확인값'은 동의한 약관 글이 바뀌지 않았는지 확인하는 숫자예요.</p>
-    <div class="row">
-      <button class="pri" id="recSave">동의 확인서 저장</button>
-      <button id="recTerms">약관 다시 보기</button>
-      <button id="recWithdraw">동의 철회</button>
-      <button id="recClose">닫기</button>
-    </div>
-  </div>
-</div>
-
-<style>
 #laws{position:fixed;inset:0;z-index:22;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.48)}
 #laws[hidden]{display:none!important}
 #lawsBox{width:100%;max-width:560px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden}
@@ -495,25 +150,6 @@ details.law li{margin:0 0 10px}
 details.law a{display:inline-block;margin:0 16px 14px;color:var(--teal);font-size:14px}
 #lawsFoot{padding:12px 24px 20px;border-top:1px solid var(--line);background:var(--bg)}
 #lawsFoot p{font-size:13px;color:var(--mute);line-height:1.5;margin:0 0 10px}
-</style>
-<div id="laws" role="dialog" aria-modal="true" aria-labelledby="lawsTitle" hidden>
-  <div id="lawsBox">
-    <div id="lawsHead">
-      <h2 id="lawsTitle">근거 법령</h2>
-      <div class="small">약관의 각 조항이 어떤 법에 근거했는지 눌러서 확인하세요.</div>
-    </div>
-    <div id="lawsBody"><details class="law"><summary><span class="art">제1조 목적 · 제7조 약관의 변경</span><span class="lname">약관의 규제에 관한 법률</span></summary><ul><li><b>제3조 (약관의 작성 및 설명의무)</b><br>약관은 이용자가 알기 쉽게 쓰고, 중요한 내용은 분명하게 알려야 해요. 그래서 처음 열 때 약관 전문을 보여주고 동의를 받아요.</li></ul><a href="https://www.law.go.kr/법령/약관의규제에관한법률/제3조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제2조 앱의 성격 · 제6조 책임의 한계</span><span class="lname">약관의 규제에 관한 법률</span></summary><ul><li><b>제6조 (일반원칙)</b><br>신의성실의 원칙을 어겨 공정성을 잃은 약관 조항은 무효예요. 이용자에게 부당하게 불리하거나 예상하기 어려운 조항도 공정성을 잃은 것으로 추정돼요.</li><li><b>제7조 (면책조항의 금지)</b><br>만든 사람의 고의나 중대한 과실로 생긴 책임까지 없애는 조항은 무효예요. 그래서 제6조에 '고의 또는 중대한 과실은 예외'라고 적었어요.</li></ul><a href="https://www.law.go.kr/법령/약관의규제에관한법률/제7조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제3조 저작권</span><span class="lname">저작권법</span></summary><ul><li><b>제10조 (저작권)</b><br>저작자는 자기 저작물에 대한 권리를 가져요. 앱의 디자인과 구성은 백도현, 수어 영상과 사전 정보는 국립국어원의 저작물이에요.</li><li><b>제37조 (출처의 명시)</b><br>남의 저작물을 이용할 때는 출처를 밝혀야 해요. 그래서 '영상 출처: 국립국어원 한국수어사전'을 표시해요.</li><li><b>제24조의2 (공공저작물의 자유이용)</b><br>국가 기관이 공개한 저작물은 공공누리 등 정해진 조건에 따라 이용할 수 있어요. 국립국어원 자료의 이용 조건(출처표시, 비상업 등)을 지켜야 해요.</li></ul><a href="https://www.law.go.kr/법령/저작권법/제37조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제4조 개인정보와 기기 정보</span><span class="lname">개인정보 보호법</span></summary><ul><li><b>제15조 (개인정보의 수집·이용)</b><br>개인정보를 모으려면 원칙적으로 동의 등 법에서 정한 근거가 필요해요. 그래서 회원가입 때 개인정보 수집·이용 동의를 따로 받아요. 카메라 영상은 어디로도 보내지 않아요.</li><li><b>제4조 (정보주체의 권리)</b><br>이용자는 자기 정보가 어떻게 처리되는지 알고, 삭제를 요구할 권리가 있어요. 그래서 기록 초기화와 저장 위치를 안내해요.</li></ul><a href="https://www.law.go.kr/법령/개인정보보호법/제15조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제8조 동의의 효력과 기록</span><span class="lname">전자문서 및 전자거래 기본법</span></summary><ul><li><b>제4조 (전자문서의 효력)</b><br>전자문서는 전자 형태라는 이유만으로 문서로서의 효력이 부정되지 않아요. 화면에서 누른 동의와 내려받은 동의 확인서도 전자문서예요.</li></ul><a href="https://www.law.go.kr/법령/전자문서및전자거래기본법/제4조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제8조 — 만 14세 미만 이용자</span><span class="lname">개인정보 보호법 · 민법</span></summary><ul><li><b>개인정보 보호법 제22조의2 (아동의 개인정보 보호)</b><br>만 14세 미만 아동의 개인정보를 처리하려면 법정대리인(보호자)의 동의를 받아야 해요. 그래서 이 앱은 만 14세 미만의 회원가입을 받지 않아요.</li><li><b>민법 제5조 (미성년자의 능력)</b><br>미성년자(만 19세 미만)가 법률행위를 할 때는 법정대리인의 동의가 필요하고, 동의 없이 한 행위는 취소할 수 있어요.</li></ul><a href="https://www.law.go.kr/법령/개인정보보호법/제22조의2" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제5조 이용자의 의무 · 앱 전체의 취지</span><span class="lname">한국수화언어법</span></summary><ul><li><b>제3조 (정의)</b><br>한국수어는 대한민국 농인의 고유한 언어이고, 농인은 청각장애인으로서 한국수어를 일상어로 쓰는 사람이에요. 앱은 이 뜻을 존중해 수어를 '언어'로 가르쳐요.</li></ul><a href="https://www.law.go.kr/법령/한국수화언어법/제3조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제9조 준거법</span><span class="lname">약관 당사자의 합의</span></summary><ul><li><b>— (대한민국 법 적용)</b><br>이 약관을 해석할 때 대한민국 법을 따르기로 정한 조항이에요. 이용자와 만든 사람이 모두 한국에 있는 경우를 전제로 해요.</li></ul></details></div>
-    <div id="lawsFoot">
-      <p>법령은 바뀔 수 있으니 국가법령정보센터(law.go.kr)에서 현재 원문을 꼭 확인하세요. 약관법은 사업자의 약관에 적용되는 법이라, 비상업 개인 프로젝트에는 그대로 적용되지 않을 수 있어요. 이 내용은 일반 정보이며 법률 자문이 아니에요.</p>
-      <button class="pri" id="lawsClose" style="width:100%">닫기</button>
-    </div>
-  </div>
-</div>
-
-
-
-
-<style>
 #acctBtn{position:absolute;top:12px;right:12px;min-height:36px;padding:0 16px;font-size:14px}
 header{position:relative}
 #syncState{margin-top:4px}
@@ -538,68 +174,6 @@ header{position:relative}
 #acctOut .row{margin-top:16px}
 #acctOut .row button{flex:1 1 140px}
 .linkbtn{border:0!important;background:none!important;color:var(--teal)!important;min-height:36px;padding:0;font-size:14px}
-</style>
-<div id="acct" role="dialog" aria-modal="true" aria-labelledby="acctTitle" hidden>
-  <div id="acctBox">
-    <h2 id="acctTitle">로그인</h2>
-    <div class="small">수어 배우기는 로그인해서 써요. 학습 기록과 레벨이 계정에 저장돼서 휴대폰, 컴퓨터 어디서든 이어져요.</div>
-    <div id="acctIn">
-      <div id="acctTabs" role="tablist">
-        <button role="tab" data-m="login" aria-selected="true">로그인</button>
-        <button role="tab" data-m="signup" aria-selected="false">회원가입</button>
-      </div>
-      <form id="acctForm" novalidate>
-        <label class="f" for="aEmail">이메일</label>
-        <input type="email" id="aEmail" autocomplete="email" inputmode="email" required>
-        <label class="f" for="aPw">비밀번호 <span id="pwHint">(8자 이상, 영문과 숫자 섞어서)</span></label>
-        <input type="password" id="aPw" autocomplete="current-password" minlength="6" required>
-        <div id="signupOnly" hidden>
-          <label class="f" for="aPw2">비밀번호 확인</label>
-          <input type="password" id="aPw2" autocomplete="new-password" minlength="6">
-          <label class="chk" style="border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px"><input type="checkbox" id="aAll"> <span><b>모두 동의하기</b><br><span class="small">아래 필수·선택 항목에 한 번에 동의해요. 선택 항목은 따로 풀 수 있어요.</span></span></label>
-          <label class="chk"><input type="checkbox" id="aAge"> <span>만 14세 이상입니다. (필수)<br><span class="small">만 14세 미만은 가입할 수 없어요.</span></span></label>
-          <label class="chk"><input type="checkbox" id="aPriv"> <span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
-          <label class="chk"><input type="checkbox" id="aRs"> <span>🔬 학습 자료(정확도 개선 연구) 수집·이용에 동의합니다. (선택)<br><span class="small">따라 하기 때의 <b>손 관절 위치 숫자</b>와 낱말, 점수만 보태요. 영상·사진·얼굴·목소리는 모으지 않고, 만든 사람도 영상을 볼 수 없어요. 채점과 번역을 고치는 데만 쓰고, 최대 2년 보관해요. 참여하지 않아도 모든 기능을 똑같이 쓸 수 있고, 계정 창에서 언제든 끄거나 자료를 지울 수 있어요.</span></span></label>
-          <details><summary>수집하는 정보 자세히 보기</summary><ul>
-            <li>항목: 이메일, 비밀번호(암호화 저장), 학습 기록(즐겨찾기·하루 목표·따라 하기 정확도와 경험치 포함), '내 이름'에 쓴 이름, 랭킹 참가 시 닉네임과 티어·대전 기록(다른 이용자에게 공개)</li>
-            <li>목적: 로그인과 여러 기기 간 학습 기록 동기화</li>
-            <li>보유 기간: 회원 탈퇴 시까지 (탈퇴하면 바로 삭제)</li>
-            <li>보관 장소: Google Firebase (미국 등 국외 서버를 포함할 수 있음)</li>
-            <li>동의하지 않을 수 있지만, 그러면 가입과 앱 이용을 할 수 없어요.</li>
-          </ul></details>
-        </div>
-        <button class="pri" id="acctGo" type="submit">로그인</button>
-      </form>
-      <button class="linkbtn" id="acctReset" type="button">비밀번호를 잊었어요</button>
-    </div>
-    <div id="acctOut" hidden>
-      <p style="margin:16px 0 0;font-size:17px"><b id="acctEmail"></b> 으로 로그인했어요.</p>
-      <p class="small" id="acctSyncInfo"></p>
-      <div id="vfBox" class="small" hidden>📧 <b>이메일 인증이 아직 안 됐어요.</b> 랭킹·대전·연구 참여는 인증한 계정만 할 수 있어요 (가짜 계정을 막기 위해서예요).
-        <div class="row" style="margin-top:6px"><button id="vfSend" type="button">인증 메일 다시 보내기</button><button id="vfDone" type="button" class="pri">인증했어요</button></div></div>
-      <div class="row">
-        <button class="pri" id="acctSyncNow">지금 동기화</button>
-        <button id="acctLogout">로그아웃</button>
-      </div>
-      <div id="rsBox">
-        <b>🔬 정확도 개선 연구 참여 (선택)</b>
-        <ul class="small">
-          <li><b>모으는 것</b>: 따라 하기·시험·대전·실시간 번역을 할 때의 <b>손 관절 위치 숫자</b>(손가락 마디 21개의 화면 위치), 어떤 낱말이었는지, 정확도. <b>영상·사진·얼굴·목소리는 모으지 않아요. 만든 사람도 여러분의 영상은 볼 수 없고, 이 숫자만 볼 수 있어요.</b></li>
-          <li><b>쓰는 곳</b>: 정확도 채점과 실시간 번역을 실제 사람 손에 맞게 고치는 데만 써요. 다른 곳에 팔거나 넘기지 않아요.</li>
-          <li><b>보관</b>: 참여를 끄거나 탈퇴할 때까지 (최대 2년). '내 연구 자료 지우기'로 언제든 지울 수 있어요.</li>
-          <li>참여하지 않아도 앱의 모든 기능을 똑같이 쓸 수 있어요.</li>
-        </ul>
-        <label class="line"><input type="checkbox" id="rsOn"> 위 내용을 읽었고, 연구 참여에 동의해요 (선택)</label>
-        <div class="row" style="margin-top:6px"><button class="linkbtn" id="rsDel" type="button">내 연구 자료 지우기</button><span class="small" id="rsMsg"></span></div>
-      </div>
-      <button class="linkbtn" id="acctDelete" type="button" style="margin-top:10px;color:#d70015!important">회원 탈퇴 (계정과 저장된 기록 삭제)</button>
-    </div>
-    <div id="acctMsg" aria-live="polite"></div>
-    <button id="acctClose" style="width:100%;margin-top:12px">닫기</button>
-  </div>
-</div>
-
-<style>
 #howDlg{position:fixed;inset:0;z-index:24;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.48)}
 #howDlg[hidden]{display:none!important}
 #howBox{width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);color:var(--ink);border-radius:18px;padding:22px}
@@ -616,31 +190,6 @@ header{position:relative}
 #qrUrl{display:block;width:100%;height:44px;padding:0 16px;margin-top:10px;border-radius:9999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;text-align:center}
 #qrBox .row{justify-content:center;margin-top:12px}
 #qrMsg{font-size:14px;min-height:20px;margin-top:10px;color:var(--teal)}
-</style>
-<div id="howDlg" role="dialog" aria-modal="true" aria-labelledby="howTitle" hidden>
-  <div id="howBox">
-    <h2 id="howTitle">따라 하기 전에 읽어 보세요</h2>
-    <ol id="howList"></ol>
-    <label class="small line"><input type="checkbox" id="howSkip"> 다음부터 안 보기</label>
-    <div class="row" style="margin-top:12px"><button class="pri" id="howGo">알겠어요, 시작하기</button><button id="howCancel">닫기</button></div>
-  </div>
-</div>
-<div id="qr" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
-  <div id="qrBox">
-    <h2 id="qrTitle">QR로 공유</h2>
-    <div class="small">휴대폰 카메라로 찍으면 바로 앱이 열려요.</div>
-    <div id="qrImg" role="img" aria-label="앱 주소 QR 코드"><span class="ph">주소를 넣으면 QR이 나와요</span></div>
-    <input type="url" id="qrUrl" placeholder="https://아이디.github.io/저장소이름/" inputmode="url" autocomplete="off" aria-label="QR에 담을 주소">
-    <div class="small" id="qrHint" style="margin-top:6px"></div>
-    <div class="row">
-      <button class="pri" id="qrSave">QR 이미지 저장</button>
-      <button id="qrCopy">주소 복사</button>
-    </div>
-    <div id="qrMsg" aria-live="polite"></div>
-    <button id="qrClose" style="width:100%;margin-top:12px">닫기</button>
-  </div>
-</div>
-<style id="apple">
 #q{display:block;width:100%;height:44px;margin:16px 0 4px;padding:0 20px;border-radius:9999px;border:1px solid rgba(0,0,0,.08);background:var(--card);color:var(--ink);font-size:17px}
 @media (prefers-color-scheme:dark){#q{border-color:var(--line)}}
 #units button.base{font-weight:600}
@@ -713,8 +262,6 @@ footer .sigM{display:inline-flex;align-items:center;min-height:36px;padding:0 16
 footer .sigM:active{transform:scale(.97)}
 footer .sigC{font-size:12px;color:var(--mute);margin:0 0 14px}
 @media (prefers-color-scheme:dark){#tabs button,#units button,.w{background:var(--card)}}
-</style>
-<style id="extra">
 #today{margin:14px 0 2px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 #todayTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #todayTxt{font-weight:600;font-size:17px}
@@ -837,9 +384,435 @@ button:active:not(:disabled){transform:scale(.96)}
 #gradeNote{margin:10px 0 6px}
 #fSide video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:12px}
 </style>
+</head>
+<body>
+<main>
+
+<header>
+  <button id="acctBtn" aria-label="로그인">로그인</button>
+  <h1>한국 수어 배우기</h1>
+  <div class="small">기초 수어부터 1000여 개 낱말까지</div>
+  <div id="prog"><i id="progFill"></i></div>
+  <div class="small" id="progTxt"></div>
+  <div id="lvCard">
+    <div id="lvTop"><span id="lvBadge">Lv.1</span><span id="lvName">🌱 수어 새싹</span><span id="lvTier"></span><button id="lvHelp" class="linkbtn" aria-expanded="false">경험치 얻는 법</button></div>
+    <div id="xbar"><i id="xFill"></i></div>
+    <div class="small" id="lvTxt"></div>
+    <div class="small" id="lvRules" hidden>'할 수 있어요' 시험 통과(정확도 75% 이상) +7 · 단어 익힘 +20 · 단원 모두 익힘 +100 · 시험 통과한 날 +10 · 하루 10개 통과 +30 · 따라 하기 정확도 50% +2, 65% +4, 75% +8, 85% +12, 95% +16 (제한 없음) · 대전 승리 +60, 무승부 +30, 패배 +15 · 레벨이 오를수록 다음 레벨까지 필요한 경험치가 점점 많아져요 · 단어마다 처음 75% 넘기면 +15, 90% 넘기면 +25 · '헷갈려요'와 75% 미만은 점수 없음</div>
+  </div>
+  <div id="today" aria-live="polite">
+    <div id="todayTop"><span id="todayTxt">오늘 0 / 10</span><span id="streak"></span>
+      <label class="small">하루 목표 <select id="goalSel" aria-label="하루 목표 단어 수"><option>5</option><option selected>10</option><option>20</option><option>30</option><option>50</option></select></label></div>
+    <div id="tbar"><i id="tFill"></i></div>
+    <div class="small" id="todayMsg"></div>
+  </div>
+  <div class="small" id="syncState" aria-live="polite"></div>
+</header>
+
+<section id="practice" hidden aria-live="polite">
+  <div id="pTop">
+    <div>
+      <div class="small" id="pLabel">연습</div>
+      <div id="pWord"></div>
+      <div class="small" id="pHint"></div>
+    </div>
+    <div class="row" style="gap:6px;flex-wrap:nowrap"><button id="pFav" aria-pressed="false" aria-label="즐겨찾기에 추가">☆</button><button id="pClose" aria-label="연습 닫기">닫기</button></div>
+  </div>
+  <div id="vidWrap">
+    <video id="sv" playsinline muted autoplay preload="auto"></video>
+    <button id="hideV" class="pri" hidden>영상 가리기</button>
+    <button id="reveal" class="pri" hidden>정답 영상 보기</button>
+    <div id="vErr" hidden>영상을 불러오지 못했어요. 아래 '사전에서 자세히'를 눌러 주세요.</div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button id="spd" aria-label="재생 속도">느리게 0.5배</button>
+    <button id="replay">처음부터</button>
+    <button id="mirrorBtn">📷 카메라 켜기</button>
+    <button id="followBtn" class="pri">따라 하기 (정확도)</button>
+    <a class="btn" id="pDict" target="_blank" rel="noopener">사전에서 자세히</a>
+  </div>
+  <div class="small" style="margin-top:4px">영상 출처: 국립국어원 한국수어사전</div>
+  <details class="howto">
+    <summary>📖 따라 하기 · 시험 잘 보는 법</summary>
+    <ol>
+      <li><b>정답 영상 먼저 보기</b> — '느리게 0.5배'로 두세 번 보고 손 모양, 움직이는 방향을 기억해요.</li>
+      <li><b>자리 잡기</b> — 휴대폰을 세워 두고 한 걸음 물러나요. <b>머리부터 배까지</b> 화면에 나오고, 두 손이 화면 밖으로 안 나가게 해요.</li>
+      <li><b>밝게</b> — 얼굴과 손이 밝게 보이는 곳에서 해요. 창문을 등지면 손이 어두워져서 잘 못 알아봐요.</li>
+      <li><b>시작</b> — '따라 하기'(연습) 또는 '할 수 있어요 · 시험'을 누르면 숫자를 센 뒤 녹화가 시작돼요. 손을 가슴 앞에 두고 기다리세요.</li>
+      <li><b>한 번만, 또박또박</b> — 영상처럼 수어를 <b>한 번</b> 하고, 끝나면 손을 내려요. 너무 빨리 하지 말고 영상 속도에 맞춰요.</li>
+      <li><b>손가락 끝까지 보이게</b> — 손바닥이나 손등이 카메라 쪽을 향하게 하고, 손이 얼굴이나 옷과 겹치지 않게 해요. 오른손·왼손은 거울처럼 반대로 해도 괜찮아요.</li>
+      <li><b>점수 보기</b> — 화면 위에 지금 정확도(%)가 떠요. 끝나면 <b>손 모양·움직임·손 개수</b> 점수가 따로 나와서 어디를 고치면 되는지 알 수 있어요. 시험은 <b>75% 이상</b>이면 통과예요. 안 되면 '나란히 다시 보기'로 영상과 내 동작을 비교하고 다시 해 봐요.</li>
+      <li><b>🎯 표시</b> — 단어 카드에 🎯가 있는 낱말만 점수와 시험이 돼요. 정답 자료는 만든 사람이 낱말마다 차례로 만들고 있어요. 🎯가 없으면 나란히 보기로 스스로 비교해 봐요.</li>
+    </ol>
+  </details>
+  <div id="mirrorBox"><video id="vid" playsinline muted></video><canvas id="ov"></canvas><span id="mirrorMsg">손을 화면 안에</span><span id="cd" hidden></span><span id="acc" hidden></span><button id="camOff" aria-label="카메라 끄기">카메라 끄기</button></div>
+  <div id="xpToast" role="status" aria-live="polite" hidden></div>
+  <div id="follow" hidden>
+    <div id="fScoreRow"><b id="fScore"></b><div><div id="fTitle"></div><div class="small" id="fTips"></div></div></div>
+    <div id="fParts" hidden></div>
+    <div id="ownBox" hidden style="margin-top:10px;padding:10px 12px;border:2px dashed var(--acc,#0071e3);border-radius:14px">
+      <div><b>🛠 정답 만들기 (만든 사람만 보여요)</b></div>
+      <div class="small" id="ownTxt" style="margin:4px 0 8px"></div>
+      <div class="row"><button id="ownSave" class="pri" type="button">방금 동작을 정답으로 저장</button><span class="small" id="ownMsg"></span></div>
+    </div>
+    <div id="rsAsk" hidden style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)">
+      <div><b>🔬 이번 동작으로 채점을 더 정확하게 만들어 주실래요?</b></div>
+      <div class="small" style="margin:4px 0 8px">방금 동작의 <b>손 관절 위치 숫자</b>와 낱말, 점수만 보태요. 영상·사진·얼굴은 보내지 않아요. 누르면 '정확도 개선 연구'에 참여하게 되고, 계정 창에서 언제든 끄거나 지울 수 있어요. (선택)</div>
+      <div class="row"><button id="rsYes" class="pri" type="button">보태기 (참여)</button><button id="rsNo" type="button">괜찮아요</button><span class="small" id="rsAskMsg"></span></div>
+    </div>
+    <div id="fSide" hidden>
+      <div><div class="small">정답 영상</div><video id="fRef" playsinline muted></video></div>
+      <div><div class="small">내 동작 (상대가 보는 방향)</div><video id="fMe" playsinline muted></video></div>
+    </div>
+    <div class="row" style="margin-top:8px"><button id="fPlay" hidden>나란히 다시 보기</button><button id="fNext" class="pri" hidden>다음 단어 →</button><button id="fAgain" class="pri">다시 해보기</button><button id="fClose">결과 닫기</button></div>
+    <div class="small" style="margin-top:6px">정확도는 손 모양·움직임·손 개수를 정답 자료(만든 사람이 사전 영상을 보고 직접 한 동작)와 비교한 대략적인 값이에요. 점수는 🎯 표시가 있는 낱말에서만 나와요. 조명, 카메라 각도에 따라 달라질 수 있어요. 카메라 영상은 기기 안에서만 쓰이고 어디에도 저장·전송되지 않아요.</div>
+  </div>
+  <div class="small" id="gradeNote">'할 수 있어요'를 누르면 카메라로 시험을 봐요. 정확도 <b>75% 이상</b>이어야 익힌 것으로 인정되고 점수를 받아요.</div>
+  <div class="row" id="grade">
+    <button class="ok" data-g="1">할 수 있어요 · 시험</button>
+    <button data-g="0">아직 헷갈려요</button>
+  </div>
+</section>
+
+<nav id="tabs" role="tablist">
+  <button role="tab" data-t="learn" aria-selected="true">배우기</button>
+  <button role="tab" data-t="quiz" aria-selected="false">퀴즈</button>
+  <button role="tab" data-t="name" aria-selected="false">내 이름</button>
+  <button role="tab" data-t="sent" aria-selected="false">💬 내 문장</button>
+  <button role="tab" data-t="talk" aria-selected="false">대화 연습</button>
+  <button role="tab" data-t="tips" aria-selected="false">만났을 때 예절</button>
+  <button role="tab" data-t="tr" aria-selected="false">🗣️ 실시간 번역</button>
+  <button role="tab" data-t="pvp" aria-selected="false">⚔️ 대전</button>
+  <button role="tab" data-t="rank" aria-selected="false">🏆 랭킹</button>
+</nav>
+
+<section class="panel" id="p-learn">
+  <input type="search" id="q" placeholder="단어 1000여 개에서 찾기 (예: 학교, 먹다)" autocomplete="off" aria-label="단어 찾기">
+  <div id="units"></div>
+  <div class="small" id="unitDesc"></div>
+  <div id="grid"></div>
+  <div class="row" style="justify-content:center;margin-top:20px"><button id="moreBtn" hidden>더 보기</button></div>
+  <p class="small" style="margin-top:14px">단어를 누르고 먼저 수어를 떠올려 해본 뒤, '정답 영상 보기'를 누르면 국립국어원 한국수어사전의 수어 영상이 나와요. 동작 설명과 예문은 '사전에서 자세히'에서 볼 수 있어요. 영상은 인터넷에 연결되어 있어야 나와요.</p>
+</section>
+
+<section class="panel card" id="p-quiz" hidden>
+  <div id="quizBox">
+    <div class="small">이 뜻을 수어로 해보세요</div>
+    <div id="qWord">—</div>
+    <div class="small" id="qInfo"></div>
+    <div class="row" id="qStep" style="justify-content:center">
+      <button class="pri" id="qStart">퀴즈 시작</button>
+    </div>
+    <div class="small" id="qScore"></div>
+  </div>
+  <div class="small">순서: 먼저 거울 앞에서 수어를 해보고 → '정답 영상 보기'로 확인한 뒤 → 맞았는지 스스로 골라요. 헷갈린 단어는 더 자주 나와요.</div>
+</section>
+
+<section class="panel card" id="p-sent" hidden>
+  <h2>하고 싶은 말을 수어로 보기</h2>
+  <div class="small">문장을 쓰면 낱말마다 국립국어원 사전의 수어 영상을 차례로 보여줘요. 사전에 없는 말(이름, 가게 이름 등)은 '내 이름'처럼 지문자로 보여줘요. '은·는·을·를' 같은 조사는 수어에서 보통 따로 하지 않아서 빼요.</div>
+  <input type="text" id="sentIn" placeholder="하고 싶은 말을 쓰세요 (예: 만나서 반가워요)" maxlength="100" autocomplete="off" aria-label="하고 싶은 말">
+  <div id="sentEx"></div>
+  <div id="sentOut"></div>
+  <div class="nameStageX" style="margin-top:14px"><video id="sentV" playsinline muted preload="auto"></video><span id="sentNow" style="position:absolute;left:12px;top:10px;padding:4px 14px;border-radius:9999px;background:rgba(210,210,215,.64);color:#1d1d1f;font-size:24px;font-weight:700" hidden></span><span class="hint" id="sentHint">문장을 쓰고 '처음부터 이어서 보기'를 누르세요</span></div>
+  <div class="row" style="margin-top:12px">
+    <button class="pri" id="sentPlay">처음부터 이어서 보기</button>
+    <button id="sentStop">멈추기</button>
+    <button id="sentSlow">느리게 0.5배</button>
+  </div>
+  <div class="small" style="margin-top:8px">카드를 누르면 그 부분만 볼 수 있어요. 사진이 있는 카드는 사전 수어, 글자 카드는 지문자예요. 수어는 한국어와 말 순서나 표현이 다를 수 있어요. 앱이 낱말을 이어 붙인 것이라 실제 수어 문장과 다를 수 있으니, 농인 친구나 수어 선생님께 확인해 보세요. 영상 출처: 국립국어원 한국수어사전</div>
+</section>
+<section class="panel card" id="p-name" hidden>
+  <h2>내 이름 지문자로 연습하기</h2>
+  <div class="small">이름을 쓰면 자음·모음으로 나눠서 지문자(손가락으로 쓰는 글자) 영상을 차례로 보여줘요. 처음 만났을 때 "제 이름은 ○○예요"라고 할 때 써요.</div>
+  <input type="text" id="nameIn" placeholder="이름을 한글로 쓰세요 (예: 김민수)" maxlength="10" autocomplete="off" aria-label="내 이름">
+  <label class="line small"><input type="checkbox" id="skipO"> 소리 없는 첫소리 'ㅇ'은 빼고 보기</label>
+  <div id="nameOut"></div>
+  <div id="nameStage"><video id="nv" playsinline muted preload="auto"></video><span id="nameNow" hidden></span><span class="hint" id="nameHint">이름을 쓰고 '처음부터 이어서 보기'를 누르세요</span></div>
+  <div class="row" style="margin-top:12px">
+    <button class="pri" id="namePlay">처음부터 이어서 보기</button>
+    <button id="nameStop">멈추기</button>
+    <button id="nameSlow">느리게 0.5배</button>
+    <button id="nameMark">이름 연습 완료</button>
+  </div>
+  <div class="small" style="margin-top:8px">글자 버튼을 누르면 그 글자만 볼 수 있어요. 첫소리 'ㅇ'을 지문자로 할지는 상황마다 다를 수 있으니, 농인 친구나 수어 선생님께 한 번 확인해 보세요. 영상 출처: 국립국어원 한국수어사전</div>
+</section>
+
+<section class="panel card" id="p-tr" hidden>
+  <h2>🗣️ 실시간 번역</h2>
+  <div class="row" id="trMode" style="margin-bottom:8px"><button data-m="s2t" aria-pressed="true">🤟 수어 → 글</button><button data-m="t2s" aria-pressed="false">⌨️ 글 → 수어</button></div>
+  <div id="trS2T">
+    <p class="small">(지금은 수어 → 글 번역이 잠시 쉬고 있어요. ⌨️ 글 → 수어와 💬 내 문장은 쓸 수 있어요.) 카메라 앞에서 수어를 하면 사전 수어와 비교해 가장 비슷한 낱말을 보여줘요. 한 낱말이 끝나면 손을 잠깐 멈추거나 내려 주세요. <b>연습용 번역이라 틀릴 수 있어요.</b> 중요한 대화에는 수어 통역사를 이용해 주세요.</p>
+    <div class="row"><button id="trCam" class="pri">📷 번역 시작</button><button id="trOne">✋ 한 낱말 하기 (3초)</button>
+      <label class="small line" style="margin-left:auto"><input type="checkbox" id="trBasic"> 기본 낱말만 (더 정확)</label></div>
+    <div id="trBox" hidden><video id="tVid" playsinline muted></video><canvas id="tOv"></canvas><span id="trState">손을 보여 주세요</span><span id="trCd" hidden></span></div>
+    <div id="trCands" aria-live="polite"></div>
+    <div id="trSent" aria-label="번역된 문장"></div>
+    <div class="row" style="margin-top:8px"><button id="trSpeak">🔊 읽어 주기</button><button id="trBack">⌫ 한 낱말 지우기</button><button id="trClear">모두 지우기</button></div>
+    <div class="small" id="trMsg" aria-live="polite"></div>
+  </div>
+  <div id="trT2S" hidden>
+    <p class="small">한국어 문장을 쓰면 낱말마다 사전 수어 영상을 차례로 보여줘요. 사전에 없는 낱말은 지문자(손가락 글자)로 보여줘요. 수어는 한국어와 어순·문법이 달라서 낱말을 이어 붙인 것과 실제 수어 문장은 다를 수 있어요.</p>
+    <div class="row" style="flex-wrap:nowrap"><input id="t2In" maxlength="200" autocomplete="off" placeholder="예: 안녕하세요 만나서 반가워요" style="flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><button id="t2Go" class="pri">수어로 보기</button></div>
+    <div id="t2Chips"></div>
+    <div id="t2Stage"><video id="t2Vid" playsinline muted></video><span id="t2Now" hidden></span></div>
+    <div class="row" style="margin-top:8px"><button id="t2Play">처음부터</button><button id="t2Slow">느리게 0.5배</button></div>
+  </div>
+</section>
+<section class="panel card" id="p-pvp" hidden>
+  <h2>⚔️ 1:1 대전 (PvP)</h2>
+  <p class="small">같은 수어를 누가 더 <b>빨리, 정확하게</b> 하나 겨뤄요. 단어 3개(3라운드)로, 라운드마다 <b>정확도(%) + 빠르기 점수</b>(정확도 75%에 빨리 닿을수록 최대 +50)를 받아요. 합계가 높은 사람이 이겨요. 정답 자료(🎯)가 있는 낱말로만 겨뤄요. 정답 영상은 볼 수 없고 라운드마다 한 번만 할 수 있어요.<br>이기면 SP(수어 점수)가 올라 티어가 오르고, 경험치도 받아요 (승리 +60, 무승부 +30, 패배 +15).</p>
+  <div id="pvRec" class="small"></div>
+  <div id="pvNeedNick" class="small" hidden>대전은 랭킹 닉네임이 있어야 할 수 있어요. '🏆 랭킹' 탭에서 먼저 참가해 주세요.</div>
+  <div id="pvLobby">
+    <div class="row" style="margin:10px 0"><button id="pvQuick" class="pri">⚡ 빠른 대전 찾기</button><button id="pvMake">👥 친구랑 대전 (코드 만들기)</button></div>
+    <div class="row" style="flex-wrap:nowrap"><input id="pvCode" maxlength="6" autocomplete="off" placeholder="친구 코드 6자리" style="flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-transform:uppercase"><button id="pvJoin">코드로 들어가기</button></div>
+  </div>
+  <div class="small" id="pvMsg" aria-live="polite"></div>
+  <div id="pvMatch" hidden>
+    <div id="pvVs"></div>
+    <ol id="pvWords"></ol>
+    <div class="row" style="margin-top:8px"><button id="pvPlay" class="pri">시험 보기</button><button id="pvGiveUp">포기하기</button><button id="pvCancel" hidden>대전 취소</button></div>
+  </div>
+  <details class="small" style="margin-top:12px" open><summary>대전 기록</summary><ol id="pvHist" style="padding-left:18px"></ol></details>
+</section>
+<section class="panel card" id="p-rank" hidden>
+  <h2>🏆 랭킹 (경쟁전)</h2>
+  <p class="small">⚔️ 대전으로 SP(수어 점수)를 모아 티어를 올리고, 경험치로도 순위를 겨뤄요. 시험(정확도 75% 이상)을 통과하고 정확하게 따라 할수록 경험치가 많이 쌓여요. 참가는 선택이고, 닉네임·레벨·경험치만 다른 이용자에게 보여요.</p>
+  <div id="rkMe"></div>
+  <div id="rkJoin">
+    <label for="rkName" class="small">랭킹에 보일 닉네임 (2~12자, 한글·영문·숫자) — 실명이나 이메일은 쓰지 마세요</label>
+    <div class="row" style="flex-wrap:nowrap"><input id="rkName" maxlength="12" autocomplete="off" placeholder="예: 수어고수"><button id="rkJoinBtn" class="pri">랭킹 참가</button></div>
+  </div>
+  <div class="small" id="rkMsg" aria-live="polite"></div>
+  <div class="row" style="margin:8px 0"><button id="rkRefresh">새로고침</button><button id="rkLeave" hidden>랭킹에서 빠지기</button></div>
+  <div class="row" id="rkSortBox" style="margin:4px 0 8px"><button data-s="rr" aria-pressed="true">⚔️ 경쟁 순위 (SP)</button><button data-s="xp" aria-pressed="false">⭐ 경험치 순위</button></div>
+  <ol id="rkList"></ol>
+  <details class="small" style="margin-top:10px"><summary>티어 기준</summary><div id="rkTiers"></div></details>
+</section>
+<section class="panel card" id="p-talk" hidden>
+  <h2>짧은 대화 연습 <span class="small" style="font-weight:400">109문장</span></h2>
+  <div class="small">한국 수어는 한국어와 어순이 달라서, 의문사(뭐·어디)는 보통 끝에 오고 물을 때는 표정(눈썹 올리기 등)을 함께 써요. 아래 단어를 순서대로 눌러 하나씩 익혀 보세요. 실제 쓰임은 사전의 예문 영상으로 꼭 확인하세요.</div>
+  <div id="dialogs" style="margin-top:10px"></div>
+</section>
+
+<section class="panel card" id="p-tips" hidden>
+  <h2>농인을 만났을 때</h2>
+  <ul id="tipList">
+    <li><b>부르기:</b> 소리 대신 상대가 볼 수 있는 곳에서 손을 흔들거나, 어깨를 가볍게 두드려요.</li>
+    <li><b>눈 맞추기:</b> 수어는 눈으로 보는 언어예요. 이야기하는 동안 상대의 얼굴과 손을 봐 주세요.</li>
+    <li><b>표정도 언어:</b> 수어는 손 모양, 손바닥 방향, 손 위치, 움직임에 따라 뜻이 달라지고, 같은 동작도 표정에 따라 뜻이 바뀌어요.</li>
+    <li><b>못 알아들었을 때:</b> "다시", "천천히"를 수어로 하거나, 휴대폰에 글을 써서 보여줘요. 아는 척하지 않는 게 예의예요.</li>
+    <li><b>입 모양:</b> 말을 할 때는 평소 속도로 또박또박, 입을 가리지 말고 해요. 과장해서 크게 말하지 않아도 돼요.</li>
+    <li><b>통역이 있을 때:</b> 통역사가 아니라 농인 친구를 보고 이야기해요.</li>
+  </ul>
+  <p class="small">한국수어는 한국어와 문법 체계가 다른 대한민국 농인의 고유한 언어예요. (출처: 국립국어원 '수어 소개')</p>
+</section>
+
+<footer class="small">
+  <div class="sig">
+    <div class="sigL"><span class="sigK">MADE BY</span><span class="sigN">백도현</span></div>
+    <a class="sigM" href="mailto:jeongwonsin89@gmail.com" aria-label="만든 사람에게 이메일로 문의하기">✉ 문의하기</a>
+  </div>
+  <p class="sigC">© 2026 백도현 · 디자인·구성·예문 저작권 보유<br>수어 영상 출처 · <a href="https://sldict.korean.go.kr" target="_blank" rel="noopener">국립국어원 한국수어사전</a></p>
+  <div class="row"><button id="termsBtn">이용약관</button><button id="qrBtn" class="pri">QR로 공유</button><button id="recBtn">동의 내역</button><button id="lawBtn">근거 법령</button><button id="resetBtn">기록 초기화</button></div>
+</footer>
+</main>
+
+<div id="terms" role="dialog" aria-modal="true" aria-labelledby="termsTitle" hidden>
+  <div id="termsBox">
+    <div id="termsHead">
+      <h2 id="termsTitle">이용약관</h2>
+      <div class="small">한국 수어 배우기 · 만든 사람 백도현 · 시행일 2026년 12월 19일 (17판)</div>
+      <button id="lawOpen1" style="margin-top:10px;min-height:36px;font-size:14px">이 약관은 어떤 법에 근거했나요?</button>
+    </div>
+    <div id="termsBody">
+      <h3>제1조 (목적)</h3>
+      <p>이 약관은 백도현(연락처: jeongwonsin89@gmail.com, 이하 "만든 사람")이 제공하는 '한국 수어 배우기'(이하 "앱")를 이용하는 데 필요한 조건과 절차를 정합니다.</p>
+      <h3>제2조 (앱의 성격)</h3>
+      <ul>
+        <li>앱은 한국 수어를 배우고 연습하도록 돕는 비상업적 학습 도구입니다.</li>
+        <li>앱의 단어 분류, 대화 예문, 지문자 분해 결과는 학습을 돕기 위한 참고 자료이며, 정확성을 보장하지 않습니다. 실제 의사소통에서는 농인 당사자와 전문 수어 통역사의 표현을 따라 주세요.</li>
+        <li>앱은 공식 수어 통역 서비스를 대신하지 않습니다.</li>
+      </ul>
+      <h3>제3조 (저작권)</h3>
+      <ul>
+        <li>앱의 디자인, 화면 구성, 학습 구성과 문장 예시의 저작권은 백도현에게 있습니다.</li>
+        <li>수어 영상과 수어 단어 정보의 저작권은 국립국어원(한국수어사전)에 있습니다. 앱은 출처를 밝히고 국립국어원 누리집의 영상을 연결해 보여줄 뿐, 이를 소유하거나 고치지 않습니다.</li>
+        <li>따라 하기 정확도는 만든 사람이 국립국어원 사전 영상을 보며 직접 한 수어 동작의 손 관절 위치 숫자(정답 자료)와 비교해 계산합니다. 국립국어원 영상을 내려받거나 분석해 저장하지 않으며, 정답 자료가 아직 없는 낱말은 점수를 내지 않습니다.</li>
+        <li>이용자는 만든 사람의 허락 없이 앱을 복제·수정·배포하거나 상업적으로 이용할 수 없습니다. 국립국어원 자료를 쓰려면 국립국어원이 정한 이용 조건을 따라야 합니다.</li>
+      </ul>
+      <h3>제4조 (개인정보와 기기 정보)</h3>
+      <ul>
+        <li>앱을 이용하려면 회원가입(만 14세 이상)과 로그인이 필요합니다.</li>
+        <li>회원가입을 하면 로그인과 여러 기기에서 기록을 이어 쓰기 위해 다음 정보를 처리합니다. ① 항목: 이메일 주소, 비밀번호(암호화되어 저장되며 만든 사람도 볼 수 없음), 학습 기록(즐겨찾기, 하루 목표, 날짜별 학습 수, 따라 하기 최고 정확도와 날짜별 경험치, 대전 기록 포함), '내 이름'에 쓴 이름, 랭킹에 참가한 경우 닉네임 ② 목적: 로그인과 기기 간 학습 기록 동기화 ③ 보유 기간: 회원 탈퇴 시까지(탈퇴하면 바로 삭제) ④ 보관 장소: Google Firebase(미국 등 국외 서버를 포함할 수 있음) ⑤ 이용자는 동의를 거부할 수 있으나, 이 정보는 앱 이용에 꼭 필요하므로 거부하면 가입과 앱 이용을 할 수 없습니다.</li>
+        <li>회원은 언제든 '회원 탈퇴'로 계정과 저장된 기록을 지울 수 있습니다.</li>
+        <li>'랭킹'에 참가하면(선택) 이용자가 정한 닉네임과 레벨, 경험치, 수어 점수(SP)·티어, 대전 승수가 로그인한 다른 이용자에게 공개됩니다. '랭킹에서 빠지기'로 언제든 지울 수 있고, 탈퇴하면 함께 지워집니다. 닉네임에는 실명·연락처 같은 개인정보나 욕설을 쓸 수 없습니다.</li>
+        <li>'대전'(선택, 랭킹 참가자만)을 하면 상대에게 내 닉네임과 라운드별 점수(정확도·빠르기)가 보이고, 대전 결과(승·무·패와 점수)가 양쪽 기록에 남습니다. 카메라 영상은 상대에게 보내지 않습니다. 탈퇴하면 내가 참여한 대전 자료도 지워집니다.</li>
+        <li>학습 기록과 '내 이름' 탭에 쓴 이름은 계정과, 빠른 이용을 위해 로그인한 기기의 브라우저에 함께 저장됩니다. 로그아웃하면 그 기기에 남은 기록은 지워지고 계정에는 남습니다. '기록 초기화'를 누르면 계정의 학습 기록도 함께 지워집니다.</li>
+        <li><b>만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없습니다.</b> 카메라 영상과 '따라 하기' 녹화는 이용자 기기 안에서만 처리되고 서버나 다른 사람에게 보내지지 않으며, 만든 사람에게도 영상을 보거나 받을 수 있는 기능이 없습니다. 만든 사람은 앞으로도 이용자의 별도 동의 없이 영상을 모으거나 보는 기능을 만들지 않습니다.</li>
+        <li>'카메라 켜기'를 누르면 카메라 영상이 화면에 표시되고 손 모양 인식에 쓰이지만, 저장하거나 외부로 보내지 않습니다. 카메라는 이용자가 직접 켤 때만 작동하고, '카메라 끄기'로 언제든 끌 수 있습니다.</li>
+        <li>'정확도 개선 연구'(선택)에 따로 동의한 경우에만, 따라 하기·시험·대전·실시간 번역 때의 손 관절 위치 숫자와 낱말, 정확도를 모아 채점과 번역을 고치는 데 씁니다. 만든 사람은 이 숫자 자료만 볼 수 있고, 영상·사진·얼굴·목소리는 모으지 않으므로 볼 수 없습니다. 동의하지 않아도 모든 기능을 쓸 수 있고, 계정 창에서 언제든 끄거나 모은 자료를 지울 수 있으며, 탈퇴하거나 2년이 지나면 지웁니다.</li>
+        <li>'실시간 번역'은 카메라 영상 속 손 위치를 기기 안에서만 사전 수어와 비교하며, 영상과 손 위치를 저장하거나 보내지 않습니다. 번역 결과는 연습용 참고 자료이며 정확하지 않을 수 있습니다.</li>
+        <li>'따라 하기 (정확도)'를 누르면 몇 초 동안 이용자의 동작을 녹화해 정답 영상과 나란히 다시 보여주고, 손 모양·움직임·손 개수를 정답 자료와 비교해 정확도(%)를 냅니다. 이 녹화와 손 모양 정보는 기기의 메모리 안에서만 쓰이고, 파일로 저장하거나 외부로 보내지 않으며, 결과 창을 닫거나 다른 단어로 넘어가면 지워집니다. 계정에는 정확도 숫자와 그날 받은 경험치만 저장됩니다.</li>
+        <li>앱은 동작에 필요한 자료를 외부에서 불러옵니다: 수어 영상(국립국어원), 손 인식 프로그램(jsDelivr, Google), 로그인·저장(Google Firebase), QR 그리기 프로그램(jsDelivr), 사람이 아닌 프로그램의 접근을 막는 보안 확인(Google reCAPTCHA, Firebase 앱 체크). 이때 해당 서비스에 이용자의 접속 정보(IP 주소 등)가 전달될 수 있습니다. 보안 확인은 Google이 기기와 브라우저 정보를 살펴 자동으로 하며, 그 정보는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>과 <a href="https://policies.google.com/terms" target="_blank" rel="noopener">서비스 약관</a>에 따라 처리됩니다.</li>
+      </ul>
+      <h3>제5조 (이용자의 의무)</h3>
+      <ul>
+        <li>앱을 학습 목적으로만 이용하고, 농인과 수어를 존중하는 태도로 이용합니다.</li>
+        <li>앱이나 연결된 자료를 다른 사람을 놀리거나 비하하는 데 사용하지 않습니다.</li>
+        <li>랭킹·대전 점수를 프로그램 조작이나 대리 시험 등 부정한 방법으로 올리지 않습니다. 부정한 기록이나 부적절한 닉네임은 만든 사람이 랭킹에서 지울 수 있습니다.</li>
+      </ul>
+      <h3>제6조 (책임의 한계)</h3>
+      <ul>
+        <li>앱은 있는 그대로 제공되며, 만든 사람은 앱의 오류, 영상 연결 중단, 인터넷 환경 문제로 생긴 불편에 대해 책임지지 않습니다. 다만 만든 사람의 고의 또는 중대한 과실로 생긴 손해는 그러하지 않습니다.</li>
+        <li>국립국어원 누리집 사정으로 일부 영상이 나오지 않을 수 있습니다.</li>
+      </ul>
+      <h3>제7조 (약관의 변경)</h3>
+      <p>만든 사람은 필요할 때 약관을 바꿀 수 있으며, 바뀐 약관은 앱에 게시한 때부터 적용됩니다. 중요한 내용이 바뀌면 앱을 열 때 다시 동의를 받습니다.</p>
+      <h3>제8조 (동의의 효력과 기록)</h3>
+      <ul>
+        <li>이용자가 '동의하고 시작하기'를 누른 때부터 이 약관이 효력을 가집니다.</li>
+        <li>동의하면 동의한 날짜와 시각, 약관 시행일(버전), 약관 내용 확인값이 이용자 기기에 '동의 기록'으로 저장됩니다. 이용자는 맨 아래 '동의 내역'에서 언제든 확인하고 '동의 확인서'로 내려받을 수 있습니다.</li>
+        <li>동의 기록은 이용자 기기에만 있으며 만든 사람에게 전송되지 않습니다. 기록을 보관할 책임은 이용자에게 있습니다.</li>
+        <li>이용자는 '동의 철회'로 언제든 동의를 거둘 수 있으며, 철회하면 다시 동의하기 전까지 앱을 이용할 수 없습니다.</li>
+        <li>만 14세 미만은 회원가입을 할 수 없어 앱을 이용할 수 없습니다.</li>
+      </ul>
+      <h3>제9조 (준거법)</h3>
+      <p>이 약관은 대한민국 법에 따라 해석됩니다.</p>
+      <h3>제10조 (문의)</h3>
+      <p>앱이나 약관에 관한 문의, 저작권 관련 연락은 만든 사람의 이메일(jeongwonsin89@gmail.com)로 보내 주세요.</p>
+      <h3>부칙</h3>
+      <p>이 약관은 2026년 12월 19일부터 시행합니다. (17판: 따라 하기 정확도를 국립국어원 영상에서 뽑은 자료 대신 만든 사람이 직접 만든 정답 자료와 비교하도록 바꾸고, 손 모양·움직임·손 개수를 나눠 보여 줍니다. 16판: 회원가입과 다시 동의하는 화면에 '모두 동의하기'를 넣고, 학습 자료(정확도 개선 연구) 수집·이용 동의를 선택 항목으로 함께 묻습니다. 15판: 사람이 아닌 프로그램의 접근을 막는 보안 확인(Google reCAPTCHA)을 추가했습니다. 14판: 만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없다는 내용을 넣었습니다. 이전 판까지: 로그인해야 이용할 수 있도록 바꾸고, 레벨·경험치, 따라 하기 정확도, '할 수 있어요' 시험, 선택 참가 랭킹과 1:1 대전·수어 별자리 티어, 실시간 번역, 선택 동의 연구 참여를 추가했으며, '다른 기기로 기록 옮기기'를 없앴습니다.)</p>
+    </div>
+    <div id="termsFoot">
+      <div id="tConsentMore">
+        <label style="display:block;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px"><input type="checkbox" id="tAll"> 모두 동의하기 <span class="small" style="font-weight:400">(선택 항목은 따로 풀 수 있어요)</span></label>
+      </div>
+      <label><input type="checkbox" id="termsChk"> 위 이용약관을 읽었고, 이에 동의합니다. (필수)</label>
+      <label id="tRsRow" style="display:block;margin-top:4px"><input type="checkbox" id="tRs"> 🔬 학습 자료(정확도 개선 연구) 수집·이용에 동의합니다. (선택)<br><span class="small">따라 하기 때의 손 관절 위치 숫자와 낱말·점수만 모아 채점과 번역을 고치는 데 써요. 영상·사진·얼굴·목소리는 모으지 않아요. 최대 2년 보관하고, 동의하지 않아도 모든 기능을 똑같이 쓸 수 있으며, 계정 창에서 언제든 끄거나 지울 수 있어요. (약관 제4조)</span></label>
+      <button class="pri" id="termsOk" disabled>동의하고 시작하기</button>
+    </div>
+  </div>
+</div>
+
+<div id="rec" role="dialog" aria-modal="true" aria-labelledby="recTitle" hidden>
+  <div id="recBox">
+    <h2 id="recTitle">동의 내역</h2>
+    <div class="small">한국 수어 배우기 이용약관</div>
+    <dl id="recList"></dl>
+    <p class="note">이 기록은 이 기기의 브라우저에만 저장되어 있어요. 브라우저 데이터를 지우면 사라지니, 필요하면 '동의 확인서 저장'으로 보관해 두세요. '약관 내용 확인값'은 동의한 약관 글이 바뀌지 않았는지 확인하는 숫자예요.</p>
+    <div class="row">
+      <button class="pri" id="recSave">동의 확인서 저장</button>
+      <button id="recTerms">약관 다시 보기</button>
+      <button id="recWithdraw">동의 철회</button>
+      <button id="recClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="laws" role="dialog" aria-modal="true" aria-labelledby="lawsTitle" hidden>
+  <div id="lawsBox">
+    <div id="lawsHead">
+      <h2 id="lawsTitle">근거 법령</h2>
+      <div class="small">약관의 각 조항이 어떤 법에 근거했는지 눌러서 확인하세요.</div>
+    </div>
+    <div id="lawsBody"><details class="law"><summary><span class="art">제1조 목적 · 제7조 약관의 변경</span><span class="lname">약관의 규제에 관한 법률</span></summary><ul><li><b>제3조 (약관의 작성 및 설명의무)</b><br>약관은 이용자가 알기 쉽게 쓰고, 중요한 내용은 분명하게 알려야 해요. 그래서 처음 열 때 약관 전문을 보여주고 동의를 받아요.</li></ul><a href="https://www.law.go.kr/법령/약관의규제에관한법률/제3조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제2조 앱의 성격 · 제6조 책임의 한계</span><span class="lname">약관의 규제에 관한 법률</span></summary><ul><li><b>제6조 (일반원칙)</b><br>신의성실의 원칙을 어겨 공정성을 잃은 약관 조항은 무효예요. 이용자에게 부당하게 불리하거나 예상하기 어려운 조항도 공정성을 잃은 것으로 추정돼요.</li><li><b>제7조 (면책조항의 금지)</b><br>만든 사람의 고의나 중대한 과실로 생긴 책임까지 없애는 조항은 무효예요. 그래서 제6조에 '고의 또는 중대한 과실은 예외'라고 적었어요.</li></ul><a href="https://www.law.go.kr/법령/약관의규제에관한법률/제7조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제3조 저작권</span><span class="lname">저작권법</span></summary><ul><li><b>제10조 (저작권)</b><br>저작자는 자기 저작물에 대한 권리를 가져요. 앱의 디자인과 구성은 백도현, 수어 영상과 사전 정보는 국립국어원의 저작물이에요.</li><li><b>제37조 (출처의 명시)</b><br>남의 저작물을 이용할 때는 출처를 밝혀야 해요. 그래서 '영상 출처: 국립국어원 한국수어사전'을 표시해요.</li><li><b>제24조의2 (공공저작물의 자유이용)</b><br>국가 기관이 공개한 저작물은 공공누리 등 정해진 조건에 따라 이용할 수 있어요. 국립국어원 자료의 이용 조건(출처표시, 비상업 등)을 지켜야 해요.</li></ul><a href="https://www.law.go.kr/법령/저작권법/제37조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제4조 개인정보와 기기 정보</span><span class="lname">개인정보 보호법</span></summary><ul><li><b>제15조 (개인정보의 수집·이용)</b><br>개인정보를 모으려면 원칙적으로 동의 등 법에서 정한 근거가 필요해요. 그래서 회원가입 때 개인정보 수집·이용 동의를 따로 받아요. 카메라 영상은 어디로도 보내지 않아요.</li><li><b>제4조 (정보주체의 권리)</b><br>이용자는 자기 정보가 어떻게 처리되는지 알고, 삭제를 요구할 권리가 있어요. 그래서 기록 초기화와 저장 위치를 안내해요.</li></ul><a href="https://www.law.go.kr/법령/개인정보보호법/제15조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제8조 동의의 효력과 기록</span><span class="lname">전자문서 및 전자거래 기본법</span></summary><ul><li><b>제4조 (전자문서의 효력)</b><br>전자문서는 전자 형태라는 이유만으로 문서로서의 효력이 부정되지 않아요. 화면에서 누른 동의와 내려받은 동의 확인서도 전자문서예요.</li></ul><a href="https://www.law.go.kr/법령/전자문서및전자거래기본법/제4조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제8조 — 만 14세 미만 이용자</span><span class="lname">개인정보 보호법 · 민법</span></summary><ul><li><b>개인정보 보호법 제22조의2 (아동의 개인정보 보호)</b><br>만 14세 미만 아동의 개인정보를 처리하려면 법정대리인(보호자)의 동의를 받아야 해요. 그래서 이 앱은 만 14세 미만의 회원가입을 받지 않아요.</li><li><b>민법 제5조 (미성년자의 능력)</b><br>미성년자(만 19세 미만)가 법률행위를 할 때는 법정대리인의 동의가 필요하고, 동의 없이 한 행위는 취소할 수 있어요.</li></ul><a href="https://www.law.go.kr/법령/개인정보보호법/제22조의2" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제5조 이용자의 의무 · 앱 전체의 취지</span><span class="lname">한국수화언어법</span></summary><ul><li><b>제3조 (정의)</b><br>한국수어는 대한민국 농인의 고유한 언어이고, 농인은 청각장애인으로서 한국수어를 일상어로 쓰는 사람이에요. 앱은 이 뜻을 존중해 수어를 '언어'로 가르쳐요.</li></ul><a href="https://www.law.go.kr/법령/한국수화언어법/제3조" target="_blank" rel="noopener">국가법령정보센터에서 원문 보기</a></details><details class="law"><summary><span class="art">제9조 준거법</span><span class="lname">약관 당사자의 합의</span></summary><ul><li><b>— (대한민국 법 적용)</b><br>이 약관을 해석할 때 대한민국 법을 따르기로 정한 조항이에요. 이용자와 만든 사람이 모두 한국에 있는 경우를 전제로 해요.</li></ul></details></div>
+    <div id="lawsFoot">
+      <p>법령은 바뀔 수 있으니 국가법령정보센터(law.go.kr)에서 현재 원문을 꼭 확인하세요. 약관법은 사업자의 약관에 적용되는 법이라, 비상업 개인 프로젝트에는 그대로 적용되지 않을 수 있어요. 이 내용은 일반 정보이며 법률 자문이 아니에요.</p>
+      <button class="pri" id="lawsClose" style="width:100%">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="acct" role="dialog" aria-modal="true" aria-labelledby="acctTitle" hidden>
+  <div id="acctBox">
+    <h2 id="acctTitle">로그인</h2>
+    <div class="small">수어 배우기는 로그인해서 써요. 학습 기록과 레벨이 계정에 저장돼서 휴대폰, 컴퓨터 어디서든 이어져요.</div>
+    <div id="acctIn">
+      <div id="acctTabs" role="tablist">
+        <button role="tab" data-m="login" aria-selected="true">로그인</button>
+        <button role="tab" data-m="signup" aria-selected="false">회원가입</button>
+      </div>
+      <form id="acctForm" novalidate>
+        <label class="f" for="aEmail">이메일</label>
+        <input type="email" id="aEmail" autocomplete="email" inputmode="email" required>
+        <label class="f" for="aPw">비밀번호 <span id="pwHint">(8자 이상, 영문과 숫자 섞어서)</span></label>
+        <input type="password" id="aPw" autocomplete="current-password" minlength="6" required>
+        <div id="signupOnly" hidden>
+          <label class="f" for="aPw2">비밀번호 확인</label>
+          <input type="password" id="aPw2" autocomplete="new-password" minlength="6">
+          <label class="chk" style="border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px"><input type="checkbox" id="aAll"> <span><b>모두 동의하기</b><br><span class="small">아래 필수·선택 항목에 한 번에 동의해요. 선택 항목은 따로 풀 수 있어요.</span></span></label>
+          <label class="chk"><input type="checkbox" id="aAge"> <span>만 14세 이상입니다. (필수)<br><span class="small">만 14세 미만은 가입할 수 없어요.</span></span></label>
+          <label class="chk"><input type="checkbox" id="aPriv"> <span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
+          <label class="chk"><input type="checkbox" id="aRs"> <span>🔬 학습 자료(정확도 개선 연구) 수집·이용에 동의합니다. (선택)<br><span class="small">따라 하기 때의 <b>손 관절 위치 숫자</b>와 낱말, 점수만 보태요. 영상·사진·얼굴·목소리는 모으지 않고, 만든 사람도 영상을 볼 수 없어요. 채점과 번역을 고치는 데만 쓰고, 최대 2년 보관해요. 참여하지 않아도 모든 기능을 똑같이 쓸 수 있고, 계정 창에서 언제든 끄거나 자료를 지울 수 있어요.</span></span></label>
+          <details><summary>수집하는 정보 자세히 보기</summary><ul>
+            <li>항목: 이메일, 비밀번호(암호화 저장), 학습 기록(즐겨찾기·하루 목표·따라 하기 정확도와 경험치 포함), '내 이름'에 쓴 이름, 랭킹 참가 시 닉네임과 티어·대전 기록(다른 이용자에게 공개)</li>
+            <li>목적: 로그인과 여러 기기 간 학습 기록 동기화</li>
+            <li>보유 기간: 회원 탈퇴 시까지 (탈퇴하면 바로 삭제)</li>
+            <li>보관 장소: Google Firebase (미국 등 국외 서버를 포함할 수 있음)</li>
+            <li>동의하지 않을 수 있지만, 그러면 가입과 앱 이용을 할 수 없어요.</li>
+          </ul></details>
+        </div>
+        <button class="pri" id="acctGo" type="submit">로그인</button>
+      </form>
+      <button class="linkbtn" id="acctReset" type="button">비밀번호를 잊었어요</button>
+    </div>
+    <div id="acctOut" hidden>
+      <p style="margin:16px 0 0;font-size:17px"><b id="acctEmail"></b> 으로 로그인했어요.</p>
+      <p class="small" id="acctSyncInfo"></p>
+      <div id="vfBox" class="small" hidden>📧 <b>이메일 인증이 아직 안 됐어요.</b> 랭킹·대전·연구 참여는 인증한 계정만 할 수 있어요 (가짜 계정을 막기 위해서예요).
+        <div class="row" style="margin-top:6px"><button id="vfSend" type="button">인증 메일 다시 보내기</button><button id="vfDone" type="button" class="pri">인증했어요</button></div></div>
+      <div class="row">
+        <button class="pri" id="acctSyncNow">지금 동기화</button>
+        <button id="acctLogout">로그아웃</button>
+      </div>
+      <div id="rsBox">
+        <b>🔬 정확도 개선 연구 참여 (선택)</b>
+        <ul class="small">
+          <li><b>모으는 것</b>: 따라 하기·시험·대전·실시간 번역을 할 때의 <b>손 관절 위치 숫자</b>(손가락 마디 21개의 화면 위치), 어떤 낱말이었는지, 정확도. <b>영상·사진·얼굴·목소리는 모으지 않아요. 만든 사람도 여러분의 영상은 볼 수 없고, 이 숫자만 볼 수 있어요.</b></li>
+          <li><b>쓰는 곳</b>: 정확도 채점과 실시간 번역을 실제 사람 손에 맞게 고치는 데만 써요. 다른 곳에 팔거나 넘기지 않아요.</li>
+          <li><b>보관</b>: 참여를 끄거나 탈퇴할 때까지 (최대 2년). '내 연구 자료 지우기'로 언제든 지울 수 있어요.</li>
+          <li>참여하지 않아도 앱의 모든 기능을 똑같이 쓸 수 있어요.</li>
+        </ul>
+        <label class="line"><input type="checkbox" id="rsOn"> 위 내용을 읽었고, 연구 참여에 동의해요 (선택)</label>
+        <div class="row" style="margin-top:6px"><button class="linkbtn" id="rsDel" type="button">내 연구 자료 지우기</button><span class="small" id="rsMsg"></span></div>
+      </div>
+      <button class="linkbtn" id="acctDelete" type="button" style="margin-top:10px;color:#d70015!important">회원 탈퇴 (계정과 저장된 기록 삭제)</button>
+    </div>
+    <div id="acctMsg" aria-live="polite"></div>
+    <button id="acctClose" style="width:100%;margin-top:12px">닫기</button>
+  </div>
+</div>
+
+<div id="howDlg" role="dialog" aria-modal="true" aria-labelledby="howTitle" hidden>
+  <div id="howBox">
+    <h2 id="howTitle">따라 하기 전에 읽어 보세요</h2>
+    <ol id="howList"></ol>
+    <label class="small line"><input type="checkbox" id="howSkip"> 다음부터 안 보기</label>
+    <div class="row" style="margin-top:12px"><button class="pri" id="howGo">알겠어요, 시작하기</button><button id="howCancel">닫기</button></div>
+  </div>
+</div>
+<div id="qr" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
+  <div id="qrBox">
+    <h2 id="qrTitle">QR로 공유</h2>
+    <div class="small">휴대폰 카메라로 찍으면 바로 앱이 열려요.</div>
+    <div id="qrImg" role="img" aria-label="앱 주소 QR 코드"><span class="ph">주소를 넣으면 QR이 나와요</span></div>
+    <input type="url" id="qrUrl" placeholder="https://아이디.github.io/저장소이름/" inputmode="url" autocomplete="off" aria-label="QR에 담을 주소">
+    <div class="small" id="qrHint" style="margin-top:6px"></div>
+    <div class="row">
+      <button class="pri" id="qrSave">QR 이미지 저장</button>
+      <button id="qrCopy">주소 복사</button>
+    </div>
+    <div id="qrMsg" aria-live="polite"></div>
+    <button id="qrClose" style="width:100%;margin-top:12px">닫기</button>
+  </div>
+</div>
 <script type="module">
 {
 const $=id=>document.getElementById(id);
+/* 화면에 글을 넣을 때 코드로 해석되지 않게 바꿈 */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DICT="https://sldict.korean.go.kr/front/search/searchAllList.do?searchKeyword=";
 
 /* 단어: [보여줄 말, 사전 검색어, 쓰임 설명] */
@@ -1077,7 +1050,6 @@ function mergeEx(o){
 const packEx=()=>{const fav={};for(const [k,a] of Object.entries(ex.fav))fav[k]=a;return {fav,days:ex.days,goal:ex.goal,best:ex.best,fxp:ex.fxp,rank:ex.rank||null,pvp:ex.pvp,pvpCur:ex.pvpCur,research:ex.research||null}};
 function syncFavBtn(){if(!curW)return;const on=isFav(curW.k);const b=$("pFav");b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"즐겨찾기에서 빼기":"즐겨찾기에 추가")}
 $("pFav").onclick=()=>{if(curW)toggleFav(curW.k)};
-
 
 /* ---------- 레벨 · 경험치 (기록에서 계산하므로 기기마다 똑같이 나옴) ---------- */
 /* 수어 별자리 티어: 대전 결과로 SP(수어 점수)를 얻고 잃음. 티어마다 1·2·3단계, 단계마다 100 SP */
@@ -1336,18 +1308,11 @@ function drawHands(hs){
   }
 }
 
-
 /* ---------- 따라 하기 점수 (손 모양 비교) ---------- */
 const MPV="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/";
 let recF=null,mr=null,meURL="",fRun=0,loopPaused=false,liveRef=null,accEMA=null;
 const refCache=new Map();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-/* 카메라용 손 인식기를 잠깐 사진 모드로 바꿔 정답 영상을 분석 (모델을 한 번만 불러옴) */
-async function withImageMode(fn){
-  loopPaused=true;
-  try{await hand.setOptions({runningMode:"IMAGE"});return await fn(hand)}
-  finally{try{await hand.setOptions({runningMode:"VIDEO"})}catch(e){}loopPaused=false}
-}
 // 한 장면의 손 모양: 손목 기준, 손바닥 크기로 나눈 20개 점 (R/L 두 칸)
 function feat(r,asp){
   const hs=(r&&r.landmarks)||[],hd=(r&&(r.handedness||r.handednesses))||[];
@@ -1371,23 +1336,6 @@ function fd(a,b,slots){
     else if(x||y){s+=1.0;c++}
   }
   return c?s/c:0;
-}
-function dtw(A,B,slots){
-  const n=A.length,m=B.length;
-  let prev=new Float64Array(m+1).fill(Infinity),cur=new Float64Array(m+1);prev[0]=0;
-  let pl=new Float64Array(m+1),cl=new Float64Array(m+1);
-  for(let i=1;i<=n;i++){
-    cur.fill(Infinity);
-    for(let j=1;j<=m;j++){
-      const c0=fd(A[i-1],B[j-1],slots),c=c0*c0;
-      let best=prev[j-1],bl=pl[j-1];
-      if(prev[j]<best){best=prev[j];bl=pl[j]}
-      if(cur[j-1]<best){best=cur[j-1];bl=cl[j-1]}
-      cur[j]=best+c;cl[j]=bl+1;
-    }
-    [prev,cur]=[cur,prev];[pl,cl]=[cl,pl];
-  }
-  return Math.sqrt(prev[m]/(pl[m]||1));
 }
 // 손 인식이 잠깐(3장면 이하) 끊긴 곳은 앞 장면으로 채움
 const fill=a=>{const o=a.map(f=>({...f}));for(const k of ["R","L"]){let last=null,gap=0;for(const f of o){if(f[k]){last=f[k];gap=0}else if(last&&++gap<=3){f[k]=last;f.n=Math.max(f.n,1)}}}return o};
@@ -1692,7 +1640,6 @@ $("qStart").onclick=nextQuiz;
 
 /* ---------- 대화 연습 ---------- */
 {
-  const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let last="",html="";
   for(const d of DIALOGS){
     if(d.g!==last){html+=`<h3 class="dg">${esc(d.g)}</h3>`;last=d.g}
@@ -1701,7 +1648,6 @@ $("qStart").onclick=nextQuiz;
   $("dialogs").innerHTML=html;
 }
 $("dialogs").onclick=e=>{const b=e.target.closest("button[data-k]");if(b&&byK[b.dataset.k])openPractice(byK[b.dataset.k],"대화 단어 연습")};
-
 
 /* ---------- 내 이름 (지문자) ---------- */
 const JAMO={"ㄱ": "20220802/1005695/MOV000359820", "ㄲ": "20220803/1006230/MOV000359911", "ㄴ": "20220811/1009739/MOV000360036", "ㄷ": "20220811/1009752/MOV000360049", "ㄸ": "20220811/1009741/MOV000360038", "ㄹ": "20220802/1005858/MOV000359860", "ㅁ": "20220811/1009748/MOV000360045", "ㅂ": "20220803/1006271/MOV000359919", "ㅃ": "20220802/1005891/MOV000359893", "ㅅ": "20220802/1005893/MOV000359895", "ㅆ": "20220802/1005854/MOV000359856", "ㅇ": "20220811/1009745/MOV000360042", "ㅈ": "20220727/1001950/MOV000359527", "ㅉ": "20220802/1005759/MOV000359836", "ㅊ": "20220802/1005761/MOV000359838", "ㅋ": "20220811/1009754/MOV000360051", "ㅌ": "20220802/1005763/MOV000359840", "ㅍ": "20220802/1005870/MOV000359872", "ㅎ": "20220802/1005694/MOV000359819", "ㅏ": "20220802/1005855/MOV000359857", "ㅐ": "20220802/1005754/MOV000359831", "ㅑ": "20220802/1005755/MOV000359832", "ㅒ": "20220802/1005756/MOV000359833", "ㅓ": "20220802/1005757/MOV000359834", "ㅔ": "20220727/1001923/MOV000359500", "ㅕ": "20220802/1005884/MOV000359886", "ㅖ": "20220811/1009749/MOV000360046", "ㅗ": "20220802/1005885/MOV000359887", "ㅘ": "20220802/1005886/MOV000359888", "ㅙ": "20220802/1005887/MOV000359889", "ㅚ": "20220727/1001925/MOV000359502", "ㅛ": "20220802/1005888/MOV000359890", "ㅜ": "20220727/1001927/MOV000359504", "ㅝ": "20220727/1001930/MOV000359507", "ㅞ": "20220802/1005889/MOV000359891", "ㅟ": "20240118/1261087/MOV000361352", "ㅠ": "20220811/1009753/MOV000360050", "ㅡ": "20220802/1005890/MOV000359892", "ㅢ": "20220727/1001948/MOV000359525", "ㅣ": "20220811/1009678/MOV000359988"};
@@ -1759,7 +1705,6 @@ $("nameIn").oninput=()=>{nPlaying=false;nv.pause();$("nameMark").textContent="�
 $("skipO").onchange=renderName;
 try{$("nameIn").value=localStorage.getItem(NSKEY)||""}catch(e){}
 renderName();
-
 
 /* ---------- 이용약관 · 동의 기록 ---------- */
 const TERMS_VER="2026-12-19 (17판)";
@@ -1845,7 +1790,6 @@ $("termsBtn").onclick=()=>openTerms();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("rec").hidden)$("rec").hidden=true;else if(!$("terms").hidden&&agreed)$("terms").hidden=true}});
 if(!agreed)openTerms();
 
-
 /* ---------- 근거 법령 ---------- */
 const openLaws=()=>{$("laws").hidden=false;$("lawsBody").scrollTop=0};
 $("lawBtn").onclick=openLaws;
@@ -1853,7 +1797,6 @@ $("lawOpen1").onclick=openLaws;
 $("lawsClose").onclick=()=>{$("laws").hidden=true};
 $("laws").onclick=e=>{if(e.target.id==="laws")$("laws").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("laws").hidden){e.stopImmediatePropagation();$("laws").hidden=true}},true);
-
 
 /* ---------- 계정 기록 합치기 ---------- */
 function mergeIn(d){
@@ -1871,7 +1814,6 @@ function mergeIn(d){
   renderAll();
   return {added,updated};
 }
-
 
 /* ---------- 로그인 · 기기 간 자동 동기화 (Firebase) ---------- */
 const FB_CONFIG={
@@ -1949,7 +1891,7 @@ async function loadFB(){
 }
 function packRec(){const rec={};for(const [k,v] of Object.entries(st))rec[k]=v.s?[v.l|0,v.n|0,v.c|0,Math.round((v.t||0)/1000),1]:[v.l|0,v.n|0,v.c|0,Math.round((v.t||0)/1000)];return rec}
 async function pushNow(){
-  if(!FB||!fbUser)return;
+  pushT=0;if(!FB||!fbUser)return;
   let name="";try{name=localStorage.getItem(NSKEY)||""}catch(e){}
   try{
     await FB.F.setDoc(FB.F.doc(FB.db,"users",fbUser.uid),{app:"sueo",v:1,rec:packRec(),ex:packEx(),name,updatedAt:FB.F.serverTimestamp()},{merge:true});
@@ -1957,7 +1899,8 @@ async function pushNow(){
     if(rankOn())pushRank().catch(()=>{});
   }catch(e){sstate("☁︎ 저장 실패: "+errMsg(e))}
 }
-window.__sueoPush=()=>{if(!fbUser||pulling)return;clearTimeout(pushT);sstate("☁︎ 저장 중…");pushT=setTimeout(pushNow,1500)};
+window.__sueoPush=()=>{if(!fbUser||pulling)return;clearTimeout(pushT);sstate("☁︎ 저장 중…");pushT=setTimeout(pushNow,3000)};
+addEventListener("visibilitychange",()=>{if(document.hidden&&pushT&&fbUser&&!pulling){clearTimeout(pushT);pushT=0;pushNow()}});
 async function pullMerge(){
   if(!FB||!fbUser)return;
   pulling=true;sstate("☁︎ 기록 불러오는 중…");
@@ -2053,7 +1996,6 @@ $("acctDelete").onclick=async e=>{
 startGate();
 window.__sueoGate=startGate;
 
-
 /* ---------- QR로 공유 ---------- */
 let qrLib=null,qrT=null;
 const QKEY="sueo-qr-url";
@@ -2097,7 +2039,6 @@ $("qrSave").onclick=()=>{
   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svg));
 };
 
-
 /* ---------- 랭킹 (경쟁전) ---------- */
 $("rkTiers").innerHTML=RANKS.map(t=>`${t[0]} ${t[1]} 1·2·3`).join(" → ")+" → ☀️ 태양<br>대전에서 이기면 SP(수어 점수) +20~28, 비기면 +3, 지면 −12~−18. 100 SP마다 한 단계 올라가요. 크게 이길수록 더 많이 오르고, 아깝게 지면 덜 떨어져요."+"<br>🏆 1~3위는 메달이 붙어요.";
 let rkSort="rr";
@@ -2133,7 +2074,6 @@ function renderRank(){
   const medal=["🥇","🥈","🥉"];
   $("rkList").innerHTML=rkRows.length?rkRows.map((r,k)=>{const tt=rankOf(r.rr|0);return `<li class="${fbUser&&r.id===fbUser.uid?"me":""}"><span class="no">${medal[k]||k+1}</span><span title="${tt.name}">${tt.icon}</span><span class="nm">${esc(r.name||"?")}<span class="small" style="display:block;font-weight:400">${tt.name}${r.w?` · ${r.w|0}승`:""}</span></span><span class="xp">${rkSort==="rr"?`${r.rr|0} SP`:`${(r.xp|0).toLocaleString("en")} XP`}<br>Lv.${r.lv|0}</span></li>`}).join(""):'<li class="small" style="display:block">아직 랭킹에 아무도 없어요. 첫 번째로 참가해 보세요!</li>';
 }
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function loadRank(){
   if(rkBusy)return;
   if(!FB||!fbUser){rmsg("로그인해야 랭킹을 볼 수 있어요.");return}
@@ -2165,7 +2105,6 @@ $("rkLeave").onclick=async()=>{
   loadRank();
 };
 
-
 /* ---------- 1:1 대전 (PvP) ---------- */
 const PVP_N=3,PCH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 let pvpPlay=null,pvM=null,pvTimer=0,pvBusy=false;
@@ -2177,7 +2116,6 @@ const pvCell=o=>o?`<span title="정확도 ${o.a|0}%${o.t>=0?` · ${(o.t/1000).to
 function pmsg(t,c){$("pvMsg").textContent=t||"";$("pvMsg").className="small "+(c||"")}
 const mDoc=id=>FB.F.doc(FB.db,"matches",id);
 const newCode=()=>Array.from({length:6},()=>PCH[Math.floor(Math.random()*PCH.length)]).join("");
-async function hasRef(w){const m=movOf(w);if(!m)return false;return (await loadRefIdx()).has(m)} // 정답 자료가 있는 낱말만
 async function pickPvpWords(){
   const idx=await loadRefIdx(),pool=ALL.filter(w=>w.v&&idx.has(movOf(w))).sort(()=>Math.random()-0.5),out=[];
   for(const w of pool){if(out.length>=PVP_N)break;if(!out.some(o=>o.k===w.k))out.push(w)}
@@ -2313,7 +2251,6 @@ $("pvCancel").onclick=async()=>{
   try{await FB.F.deleteDoc(mDoc(m.id))}catch(e){}
   pvM=null;ex.pvpCur=["",nowS()];saveEx();pmsg("대전을 취소했어요.");pvLoad();
 };
-
 
 /* ---------- 실시간 번역 ---------- */
 function decodeBundle(j){
@@ -2689,7 +2626,6 @@ $("sentPlay").onclick=()=>{sentRender();if(!sQ.length){$("sentHint").hidden=fals
 $("sentStop").onclick=()=>{sPlaying=false;$("sentV").pause()};
 $("sentSlow").onclick=()=>{sSlow=!sSlow;$("sentV").playbackRate=sSlow?0.5:1;$("sentSlow").textContent=sSlow?"보통 속도":"느리게 0.5배"};
 
-
 /* ---------- 정확도 개선 연구 (선택 동의): 손 위치 숫자만 모음 ---------- */
 const rsOn=()=>Array.isArray(ex.research)&&ex.research[0]===1;
 function packSample(me){ // 12장면 × 양손 × 20점(x,y) → 1바이트씩 → base64 (영상 아님)
@@ -2735,7 +2671,6 @@ $("rsDel").onclick=async()=>{
   catch(e){$("rsMsg").textContent="지우지 못했어요: "+errMsg(e)}
 };
 
-
 /* ---------- 이메일 인증 (가짜 계정이 랭킹·대전·연구 자료를 더럽히지 않게) ---------- */
 const verified=()=>!!(fbUser&&fbUser.emailVerified);
 function renderVf(){$("vfBox").hidden=!fbUser||verified()}
@@ -2763,6 +2698,8 @@ $("resetBtn").onclick=e=>{
 };
 
 renderAll();
+/* 다시 방문할 때 빠르게: 프로그램 파일을 기기에 저장해 둠 (영상·로그인 정보는 저장 안 함) */
+if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 </script>
 </body>
