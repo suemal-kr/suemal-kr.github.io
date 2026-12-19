@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DBrIOKdfUR1q+rP0j3I8rhwgeyOcEl/pD79o8otspzA=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vJl9F3ojn20dBMOyD0fO5sLcFBI/vxeok3GkhB01/VE=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <title>한국 수어 배우기</title>
 <meta name="description" content="기초 수어부터 1000여 개 낱말까지, 카메라로 따라 하며 배우는 한국 수어">
 <meta name="theme-color" content="#0071e3">
@@ -341,7 +341,22 @@ button:active:not(:disabled){transform:scale(.96)}
 #ov{will-change:contents}
 #fTitle{font-weight:600;font-size:17px}
 #fSide{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-#lvCard{margin:14px 0 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,#0071e3,#7a5af8);color:#fff}
+#lvCard{margin:14px 0 0;padding:14px;border-radius:18px;background:var(--lvg,linear-gradient(135deg,#0071e3,#7a5af8));color:#fff;transition:background .4s}
+#lvAv{font-size:26px;line-height:1}#coinBtn{min-height:0;padding:3px 12px;border-radius:9999px;border:0;background:rgba(255,255,255,.22);color:#fff;font:700 14px/1.4 inherit}
+#lvTitle{font-size:13px;font-weight:700;background:rgba(0,0,0,.18);padding:3px 10px;border-radius:9999px}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stc{background:var(--teal2);border-radius:14px;padding:12px;text-align:center}.stc b{display:block;font-size:26px;color:var(--acc)}.stc span{font-size:13px;color:var(--mute)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:120px;align-items:end;margin:6px 0}.wk div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px}.wk i{width:70%;min-height:3px;border-radius:6px 6px 2px 2px;background:var(--line)}.wk i.ok{background:var(--acc)}.wk small{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:0;padding:6px 12px;border-radius:9999px;font-size:15px}
+.su{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:center;margin:6px 0;font-size:15px}.su i{height:8px;border-radius:9999px;background:var(--line);overflow:hidden}.su b{display:block;height:100%;background:var(--acc)}
+#frCode{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-transform:uppercase}
+.frl{list-style:none;padding:0;margin:6px 0}.frl li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.frl li>span:nth-child(2){flex:1}.frl .row{gap:6px;flex-wrap:nowrap}.frl button{min-height:36px;padding:0 12px;font-size:14px}
+.fava{font-size:28px}.ftl{display:block}.code{font-size:22px;letter-spacing:3px;color:var(--acc)}.frinv{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--teal2)}
+#shKinds{gap:6px;margin:10px 0}#shKinds button{min-height:36px;padding:0 12px;font-size:14px}#shKinds button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+#shInv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.inv{display:flex;flex-direction:column;align-items:stretch;padding:8px;border-radius:14px;min-height:0;height:auto;background:var(--card);border:1px solid var(--line)}.inv.on{outline:2px solid var(--acc)}.inv:disabled{opacity:.45}.inv .st{font-size:12px;color:var(--mute);margin-top:4px}
+.it{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:12px;border:2px solid var(--rc)}.it .sw{display:block;width:100%;height:38px;border-radius:8px;border:1px solid var(--line)}.it .em{font-size:30px;line-height:38px}.it .ti{font-size:13px;line-height:38px}.it .nm{font-size:14px;font-weight:700}.it .rr{font-size:12px;color:var(--rc)}
+.rv{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:10px 0}.rv>div{animation:pop .5s both}.it.big{background:var(--card)}
+@keyframes pop{0%{opacity:0;transform:scale(.6) rotateY(90deg)}100%{opacity:1;transform:none}}
 #lvTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #lvBadge{font-weight:700;font-size:15px;background:rgba(255,255,255,.22);padding:3px 12px;border-radius:9999px}
 #lvName{font-weight:700;font-size:19px}
@@ -417,7 +432,7 @@ button:active:not(:disabled){transform:scale(.96)}
   <div id="prog"><i id="progFill"></i></div>
   <div class="small" id="progTxt"></div>
   <div id="lvCard">
-    <div id="lvTop"><span id="lvBadge">Lv.1</span><span id="lvName">🌱 수어 새싹</span><span id="lvTier"></span><button id="lvHelp" class="linkbtn" aria-expanded="false">경험치 얻는 법</button></div>
+    <div id="lvTop"><span id="lvAv" aria-hidden="true">🙂</span><span id="lvBadge">Lv.1</span><span id="lvName">🌱 수어 새싹</span><span id="lvTier"></span><button id="coinBtn" type="button" aria-label="내 코인, 꾸미기로 가기">🪙 0</button><span id="lvTitle" hidden></span><button id="lvHelp" class="linkbtn" aria-expanded="false">경험치 얻는 법</button></div>
     <div id="xbar"><i id="xFill"></i></div>
     <div class="small" id="lvTxt"></div>
     <div class="small" id="lvRules" hidden>'할 수 있어요' 시험 통과(정확도 75% 이상) +7 · 단어 익힘 +20 · 단원 모두 익힘 +100 · 시험 통과한 날 +10 · 하루 10개 통과 +30 · 따라 하기 정확도 50% +2, 65% +4, 75% +8, 85% +12, 95% +16 (제한 없음) · 대전 승리 +60, 무승부 +30, 패배 +15 · 레벨이 오를수록 다음 레벨까지 필요한 경험치가 점점 많아져요 · 단어마다 처음 75% 넘기면 +15, 90% 넘기면 +25 · '헷갈려요'와 75% 미만은 점수 없음</div>
@@ -499,6 +514,7 @@ button:active:not(:disabled){transform:scale(.96)}
 
 <nav id="tabs" role="tablist">
   <button role="tab" data-t="learn" aria-selected="true">배우기</button>
+  <button role="tab" data-t="study" aria-selected="false">📈 맞춤 학습</button>
   <button role="tab" data-t="quiz" aria-selected="false">퀴즈</button>
   <button role="tab" data-t="name" aria-selected="false">내 이름</button>
   <button role="tab" data-t="sent" aria-selected="false">💬 내 문장</button>
@@ -507,6 +523,8 @@ button:active:not(:disabled){transform:scale(.96)}
   <button role="tab" data-t="tr" aria-selected="false">🗣️ 실시간 번역</button>
   <button role="tab" data-t="pvp" aria-selected="false">⚔️ 대전</button>
   <button role="tab" data-t="rank" aria-selected="false">🏆 랭킹</button>
+  <button role="tab" data-t="friend" aria-selected="false">👫 친구</button>
+  <button role="tab" data-t="shop" aria-selected="false">🎨 꾸미기</button>
 </nav>
 
 <section class="panel" id="p-learn">
@@ -613,6 +631,39 @@ button:active:not(:disabled){transform:scale(.96)}
   <ol id="rkList"></ol>
   <details class="small" style="margin-top:10px"><summary>티어 기준</summary><div id="rkTiers"></div></details>
 </section>
+<section class="panel card" id="p-study" hidden>
+  <h2>📈 맞춤 학습</h2>
+  <p class="small">내 기록을 보고 오늘 할 일을 골라 줘요. 익힌 낱말은 잊을 때쯤(1·3·7·14·30일 뒤) 다시 보면 오래 기억해요.</p>
+  <div id="stPlan" class="stp"></div>
+  <div class="row" id="stBtns" style="margin:12px 0"></div>
+  <div id="stMsg" class="small" aria-live="polite"></div>
+  <h3>최근 7일</h3><div id="stWeek"></div>
+  <h3>헷갈리는 낱말</h3><div id="stWeak" class="chips"></div>
+  <h3>거의 다 익힌 단원</h3><div id="stUnits"></div>
+</section>
+<section class="panel card" id="p-friend" hidden>
+  <h2>👫 친구</h2>
+  <p class="small">친구 코드를 알려 주고 신청하면 친구가 돼요. 친구에게는 내 별명과 꾸미기(얼굴·칭호)만 보이고 이메일은 보이지 않아요. 친구끼리는 친선 대전을 할 수 있어요(SP·랭킹 승수는 그대로, 경험치는 하루 3판까지 +10).</p>
+  <div id="frMe"></div>
+  <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="frCode" maxlength="6" autocomplete="off" placeholder="친구 코드 6자리"><button id="frAdd" class="pri" type="button">친구 신청</button></div>
+  <div id="frMsg" class="small" aria-live="polite"></div>
+  <div id="frInv"></div>
+  <h3>받은 신청</h3><ul id="frIn" class="frl"></ul>
+  <h3>내 친구</h3><ul id="frList" class="frl"></ul>
+  <h3>보낸 신청</h3><ul id="frOut" class="frl"></ul>
+  <button id="frRefresh" type="button">새로고침</button>
+</section>
+<section class="panel card" id="p-shop" hidden>
+  <h2>🎨 꾸미기</h2>
+  <p class="small">공부하면 경험치 3마다 코인 🪙 1개가 쌓여요. 코인으로 아이템을 뽑아 앱을 꾸며 보세요. 코인은 돈으로 살 수도, 돈으로 바꿀 수도 없어요.</p>
+  <div id="shCoin"></div>
+  <div class="row" style="margin:10px 0"><button id="shPull1" class="pri" type="button">🎁 1번 뽑기 (100🪙)</button><button id="shPull10" type="button">🎁 10번 뽑기 (1,000🪙)</button></div>
+  <div id="shMsg" class="small" aria-live="polite"></div>
+  <div id="shReveal"></div>
+  <details class="small" style="margin:8px 0"><summary>뽑기 확률 보기</summary><div id="shOdds"></div></details>
+  <div id="shKinds" class="row"></div>
+  <div id="shInv"></div>
+</section>
 <section class="panel card" id="p-talk" hidden>
   <h2>짧은 대화 연습 <span class="small" style="font-weight:400">109문장</span></h2>
   <div class="small">한국 수어는 한국어와 어순이 달라서, 의문사(뭐·어디)는 보통 끝에 오고 물을 때는 표정(눈썹 올리기 등)을 함께 써요. 아래 단어를 순서대로 눌러 하나씩 익혀 보세요. 실제 쓰임은 사전의 예문 영상으로 꼭 확인하세요.</div>
@@ -646,7 +697,7 @@ button:active:not(:disabled){transform:scale(.96)}
   <div id="termsBox">
     <div id="termsHead">
       <h2 id="termsTitle">이용약관</h2>
-      <div class="small">한국 수어 배우기 · 만든 사람 백도현 · 시행일 2026년 12월 19일 (19판)</div>
+      <div class="small">한국 수어 배우기 · 만든 사람 백도현 · 시행일 2026년 12월 19일 (20판)</div>
       <button id="lawOpen1" style="margin-top:10px;min-height:36px;font-size:14px">이 약관은 어떤 법에 근거했나요?</button>
     </div>
     <div id="termsBody">
@@ -668,11 +719,13 @@ button:active:not(:disabled){transform:scale(.96)}
       <h3>제4조 (개인정보와 기기 정보)</h3>
       <ul>
         <li>앱을 이용하려면 회원가입(만 14세 이상)과 로그인이 필요합니다.</li>
-        <li>회원가입을 하면 로그인과 여러 기기에서 기록을 이어 쓰기 위해 다음 정보를 처리합니다. ① 항목: 이메일 주소, 비밀번호(암호화되어 저장되며 만든 사람도 볼 수 없음), 학습 기록(즐겨찾기, 하루 목표, 날짜별 학습 수, 따라 하기 최고 정확도와 날짜별 경험치, 대전 기록 포함), '내 이름'에 쓴 이름, 처음 시작할 때 정한 한글 별명, 랭킹에 참가한 경우 닉네임 ② 목적: 로그인과 기기 간 학습 기록 동기화, 서비스 운영(부정 이용 확인·문의 처리) ③ 보유 기간: 회원 탈퇴 시까지(탈퇴하면 바로 삭제) ④ 보관 장소: Google Firebase(미국 등 국외 서버를 포함할 수 있음) ⑤ 이용자는 동의를 거부할 수 있으나, 이 정보는 앱 이용에 꼭 필요하므로 거부하면 가입과 앱 이용을 할 수 없습니다.</li>
+        <li>회원가입을 하면 로그인과 여러 기기에서 기록을 이어 쓰기 위해 다음 정보를 처리합니다. ① 항목: 이메일 주소, 비밀번호(암호화되어 저장되며 만든 사람도 볼 수 없음), 학습 기록(즐겨찾기, 하루 목표, 날짜별 학습 수, 따라 하기 최고 정확도와 날짜별 경험치, 대전 기록 포함), '내 이름'에 쓴 이름, 처음 시작할 때 정한 한글 별명, 코인 뽑기·꾸미기 기록, 친구 코드, 랭킹에 참가한 경우 닉네임 ② 목적: 로그인과 기기 간 학습 기록 동기화, 서비스 운영(부정 이용 확인·문의 처리) ③ 보유 기간: 회원 탈퇴 시까지(탈퇴하면 바로 삭제) ④ 보관 장소: Google Firebase(미국 등 국외 서버를 포함할 수 있음) ⑤ 이용자는 동의를 거부할 수 있으나, 이 정보는 앱 이용에 꼭 필요하므로 거부하면 가입과 앱 이용을 할 수 없습니다.</li>
         <li>회원가입 뒤 이메일 인증을 마쳐야 앱을 이용할 수 있습니다. 가짜 계정과 다른 사람 이메일로 가입하는 것을 막기 위해서입니다.</li>
         <li>회원은 언제든 '회원 탈퇴'로 계정과 저장된 기록을 지울 수 있습니다.</li>
         <li>만든 사람은 서비스 운영(부정 이용 확인, 신고·문의 처리)을 위해서만 관리자 화면에서 회원별 이용 현황(별명, 익힌 낱말 수, 레벨, 마지막 이용 시각, 동의한 약관 판, 랭킹 닉네임, 연구 참여 여부, 이용 정지 여부)을 볼 수 있습니다. 이메일, 비밀번호, '내 이름'에 쓴 이름, 카메라 영상은 이 화면에 나오지 않습니다.</li>
         <li>'랭킹'에 참가하면(선택) 이용자가 정한 닉네임과 레벨, 경험치, 수어 점수(SP)·티어, 대전 승수가 로그인한 다른 이용자에게 공개됩니다. '랭킹에서 빠지기'로 언제든 지울 수 있고, 탈퇴하면 함께 지워집니다. 닉네임에는 실명·연락처 같은 개인정보나 욕설을 쓸 수 없습니다.</li>
+        <li>'친구'(선택)를 쓰면 친구 코드와 내 별명·얼굴·칭호가 저장되어, 코드를 아는 로그인한 이용자와 친구에게 보입니다. 친구 신청·친구 관계는 친구를 삭제하거나 탈퇴할 때까지 보관하고, 탈퇴하면 친구 코드와 함께 지웁니다. 친구끼리 하는 친선 대전은 랭킹 SP와 승수에 반영되지 않습니다.</li>
+        <li>코인은 앱 안에서 공부한 만큼(경험치 3마다 1개) 쌓이는 무료 점수이며, 돈으로 사거나 돈·물건으로 바꿀 수 없고 꾸미기 아이템 뽑기에만 씁니다. 뽑기 확률은 '꾸미기' 탭에 공개합니다. 기록을 초기화하거나 탈퇴하면 코인과 아이템도 사라집니다.</li>
         <li>'대전'(선택, 랭킹 참가자만)을 하면 상대에게 내 닉네임과 라운드별 점수(정확도·빠르기)가 보이고, 대전 결과(승·무·패와 점수)가 양쪽 기록에 남습니다. 카메라 영상은 상대에게 보내지 않습니다. 탈퇴하면 내가 참여한 대전 자료도 지워집니다.</li>
         <li>학습 기록과 '내 이름' 탭에 쓴 이름은 계정과, 빠른 이용을 위해 로그인한 기기의 브라우저에 함께 저장됩니다. 로그아웃하면 그 기기에 남은 기록은 지워지고 계정에는 남습니다. '기록 초기화'를 누르면 계정의 학습 기록도 함께 지워집니다.</li>
         <li><b>만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없습니다.</b> 카메라 영상과 '따라 하기' 녹화는 이용자 기기 안에서만 처리되고 서버나 다른 사람에게 보내지지 않으며, 만든 사람에게도 영상을 보거나 받을 수 있는 기능이 없습니다. 만든 사람은 앞으로도 이용자의 별도 동의 없이 영상을 모으거나 보는 기능을 만들지 않습니다.</li>
@@ -709,7 +762,7 @@ button:active:not(:disabled){transform:scale(.96)}
       <h3>제10조 (문의)</h3>
       <p>앱이나 약관에 관한 문의, 저작권 관련 연락은 만든 사람의 이메일(jeongwonsin89@gmail.com)로 보내 주세요.</p>
       <h3>부칙</h3>
-      <p>이 약관은 2026년 12월 19일부터 시행합니다. (19판: 처음 시작할 때 한글 별명을 정하도록 하고, 별명을 처리하는 정보와 관리자 화면에 넣었습니다. 18판: 이메일 인증을 마쳐야 앱을 쓸 수 있도록 하고, 만든 사람이 운영 목적으로 회원별 이용 현황을 볼 수 있다는 것과 이용 정지 절차를 넣었습니다. 17판: 따라 하기 정확도를 국립국어원 영상에서 뽑은 자료 대신 만든 사람이 직접 만든 정답 자료와 비교하도록 바꾸고, 손 모양·움직임·손 개수를 나눠 보여 줍니다. 16판: 회원가입과 다시 동의하는 화면에 '모두 동의하기'를 넣고, 학습 자료(정확도 개선 연구) 수집·이용 동의를 선택 항목으로 함께 묻습니다. 15판: 사람이 아닌 프로그램의 접근을 막는 보안 확인(Google reCAPTCHA)을 추가했습니다. 14판: 만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없다는 내용을 넣었습니다. 이전 판까지: 로그인해야 이용할 수 있도록 바꾸고, 레벨·경험치, 따라 하기 정확도, '할 수 있어요' 시험, 선택 참가 랭킹과 1:1 대전·수어 별자리 티어, 실시간 번역, 선택 동의 연구 참여를 추가했으며, '다른 기기로 기록 옮기기'를 없앴습니다.)</p>
+      <p>이 약관은 2026년 12월 19일부터 시행합니다. (20판: 친구·친선 대전, 코인과 꾸미기 뽑기(확률 공개, 유료 아님), 맞춤 학습을 넣었습니다. 19판: 처음 시작할 때 한글 별명을 정하도록 하고, 별명을 처리하는 정보와 관리자 화면에 넣었습니다. 18판: 이메일 인증을 마쳐야 앱을 쓸 수 있도록 하고, 만든 사람이 운영 목적으로 회원별 이용 현황을 볼 수 있다는 것과 이용 정지 절차를 넣었습니다. 17판: 따라 하기 정확도를 국립국어원 영상에서 뽑은 자료 대신 만든 사람이 직접 만든 정답 자료와 비교하도록 바꾸고, 손 모양·움직임·손 개수를 나눠 보여 줍니다. 16판: 회원가입과 다시 동의하는 화면에 '모두 동의하기'를 넣고, 학습 자료(정확도 개선 연구) 수집·이용 동의를 선택 항목으로 함께 묻습니다. 15판: 사람이 아닌 프로그램의 접근을 막는 보안 확인(Google reCAPTCHA)을 추가했습니다. 14판: 만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없다는 내용을 넣었습니다. 이전 판까지: 로그인해야 이용할 수 있도록 바꾸고, 레벨·경험치, 따라 하기 정확도, '할 수 있어요' 시험, 선택 참가 랭킹과 1:1 대전·수어 별자리 티어, 실시간 번역, 선택 동의 연구 참여를 추가했으며, '다른 기기로 기록 옮기기'를 없앴습니다.)</p>
     </div>
     <div id="termsFoot">
       <div id="tConsentMore">
@@ -1095,10 +1148,13 @@ function mergeEx(o){
   if(Array.isArray(o.research)&&(o.research[1]|0)>((ex.research||[])[1]|0))ex.research=[o.research[0]?1:0,o.research[1]|0,String(o.research[2]||"")];
   if(Array.isArray(o.rank)&&(o.rank[2]|0)>((ex.rank||[])[2]|0))ex.rank=[o.rank[0]?1:0,String(o.rank[1]||"").slice(0,12),o.rank[2]|0];
   if(Array.isArray(o.nick)&&(o.nick[1]|0)>((ex.nick||[])[1]|0)){const n=koNick(o.nick[0])[0];if(n)ex.nick=[n,o.nick[1]|0]}
+  if(Array.isArray(o.gacha)&&(o.gacha[0]|0)>((ex.gacha||[])[0]|0))ex.gacha=[Math.min(5000,o.gacha[0]|0),o.gacha[1]|0];
+  if(o.look&&typeof o.look==="object"&&(o.look.ts|0)>((ex.look||{}).ts|0)){const L={ts:o.look.ts|0};for(const k of "tbage")if(typeof o.look[k]==="string"&&/^[tbage]\d{1,2}$/.test(o.look[k]))L[k]=o.look[k];ex.look=L}
+  if(Array.isArray(o.fcode)&&/^[A-Z0-9]{6}$/.test(o.fcode[0])&&!(ex.fcode||[])[0])ex.fcode=[o.fcode[0],o.fcode[1]|0];
   if(Array.isArray(o.goal)&&(o.goal[1]|0)>(ex.goal[1]|0))ex.goal=[Math.max(1,o.goal[0]|0),o.goal[1]|0];
   keepEx()
 }
-const packEx=()=>{const fav={};for(const [k,a] of Object.entries(ex.fav))fav[k]=a;return {fav,days:ex.days,goal:ex.goal,best:ex.best,fxp:ex.fxp,rank:ex.rank||null,pvp:ex.pvp,pvpCur:ex.pvpCur,research:ex.research||null,nick:ex.nick||null}};
+const packEx=()=>{const fav={};for(const [k,a] of Object.entries(ex.fav))fav[k]=a;return {fav,days:ex.days,goal:ex.goal,best:ex.best,fxp:ex.fxp,rank:ex.rank||null,pvp:ex.pvp,pvpCur:ex.pvpCur,research:ex.research||null,nick:ex.nick||null,gacha:ex.gacha||null,look:ex.look||null,fcode:ex.fcode||null}};
 function syncFavBtn(){if(!curW)return;const on=isFav(curW.k);const b=$("pFav");b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"즐겨찾기에서 빼기":"즐겨찾기에 추가")}
 $("pFav").onclick=()=>{if(curW)toggleFav(curW.k)};
 
@@ -1113,7 +1169,8 @@ function rankOf(rr){
   return {icon:t[0],name:t[1]+" "+(d%3+1),full:t[0]+" "+t[1]+" "+(d%3+1),into:rr%100,need:100};
 }
 /* 대전 기록으로 SP 계산 (기기마다 똑같이 나옴) */
-function rrDelta(r){const diff=(r[2]|0)-(r[3]|0);
+function rrDelta(r){if(r[5]===1)return 0; // 친선 대전은 SP 변화 없음
+  const diff=(r[2]|0)-(r[3]|0);
   if(r[0]===2)return 20+Math.min(8,Math.round(diff/15));        // 승리: 크게 이기면 더 많이
   if(r[0]===1)return 3;                                          // 무승부
   return -18+Math.max(0,Math.min(6,Math.round((30+diff)/5)));     // 패배: 아깝게 지면 덜 잃음
@@ -1132,7 +1189,7 @@ function xpOf(S,E){
   for(const u of UNITS){if(u.words.length&&u.words.every(w=>done(w[0])))xp+=100}
   for(const v of Object.values(E.days||{})){if(v>0)xp+=10;if(v>=10)xp+=30}
   for(const v of Object.values(E.fxp||{}))xp+=v|0;
-  for(const r of Object.values(E.pvp||{}))xp+=r[0]===2?60:r[0]===1?30:15;
+  const fd={};for(const r of Object.values(E.pvp||{})){if(r[5]===1){const d=Math.floor((r[1]|0)/86400);fd[d]=(fd[d]|0)+1;if(fd[d]<=3)xp+=10}else xp+=r[0]===2?60:r[0]===1?30:15} // 친선 대전 경험치는 하루 3판까지
   for(const a of Object.values(E.best||{})){const s=Array.isArray(a)?a[0]|0:0;xp+=s>=90?25:s>=PASS?15:0}
   let L=1,base=0,need=needFor(1);
   while(xp>=base+need){base+=need;L++;need=needFor(L)}
@@ -1144,7 +1201,8 @@ function renderLevel(){
   $("lvBadge").textContent="Lv."+i.L;$("lvName").textContent=lvName(i.L);
   $("lvTier").textContent=rankOf(rrInfo().rr).full;
   $("xFill").style.width=(i.into/i.need*100)+"%";
-  $("lvTxt").textContent=`경험치 ${String(i.xp).replace(/\B(?=(\d{3})+(?!\d))/g,",")} · 다음 레벨까지 ${i.need-i.into}`;
+  $("lvTxt").textContent=`경험치 ${i.xp.toLocaleString("ko-KR")} · 다음 레벨까지 ${i.need-i.into}`;
+  try{renderCoin()}catch(e){}
 }
 $("lvHelp").onclick=()=>{const r=$("lvRules");r.hidden=!r.hidden;$("lvHelp").setAttribute("aria-expanded",!r.hidden)};
 let toastT=0;
@@ -1153,7 +1211,7 @@ function xpToast(msg,big){const t=$("xpToast");t.textContent=msg;t.className=big
 function withXP(fn){
   const a=xpInfo();fn();const b=xpInfo();
   if(b.L>a.L)xpToast(`🎉 레벨 업! Lv.${b.L} ${lvName(b.L)}`,true);
-  else if(b.xp>a.xp)xpToast(`+${b.xp-a.xp} 경험치`);
+  else if(b.xp>a.xp){const dc=coinsOf(b.xp)-coinsOf(a.xp);xpToast(`+${b.xp-a.xp} 경험치${dc>0?` · +${dc} 🪙`:""}`)}
 }
 
 /* ---------- 배우기 ---------- */
@@ -1228,6 +1286,7 @@ function openPractice(w,label,cb,hide=true){
   syncFavBtn();resetFollow();gradeMode(w);
   pvpPlay=null;$("grade").hidden=false;$("gradeNote").hidden=false;$("followBtn").hidden=false;$("pFav").hidden=false;
   if(runQ&&w!==runQ[runI])runStop(); // 다른 낱말을 열면 정답 연속 만들기는 끝
+  if(studyQ&&w!==studyQ.list[studyQ.i])studyQ=null;
   $("practice").hidden=false;warmHands();
   $("practice").scrollIntoView({block:"start",behavior:"smooth"});
 }
@@ -1269,7 +1328,7 @@ $("hideV").onclick=()=>{
 };
 $("spd").onclick=()=>{slow=!slow;sv.playbackRate=slow?0.5:1;$("spd").textContent=slow?"보통 속도":"느리게 0.5배"};
 $("replay").onclick=()=>{sv.currentTime=0;const p=sv.play();if(p&&p.catch)p.catch(()=>{})};
-$("pClose").onclick=()=>{$("practice").hidden=true;sv.pause();stopMirror();resetFollow();runStop()};
+$("pClose").onclick=()=>{$("practice").hidden=true;sv.pause();stopMirror();resetFollow();runStop();studyQ=null};
 $("grade").onclick=async e=>{
   const b=e.target.closest("button");if(!b||!curW)return;
   if(b.dataset.g==="1"){ // '할 수 있어요': 정답 자료(🎯)가 있으면 시험, 없으면 스스로 확인
@@ -1520,11 +1579,11 @@ function celebrate(score){
 function confetti(n){
   const c=document.createElement("canvas");c.className="confetti";c.setAttribute("aria-hidden","true");
   const W=c.width=innerWidth,H=c.height=innerHeight;document.body.append(c);
-  const g=c.getContext("2d"),cols=["#2997ff","#0071e3","#a46bff","#7d5cff","#ffffff","#64d2ff"];
+  const g=c.getContext("2d"),cols=["#2997ff","#0071e3","#a46bff","#7d5cff","#ffffff","#64d2ff"];let fx="";try{fx=lookOf("e")[4]}catch(e){}
   const ps=Array.from({length:n},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*12,vy:-Math.random()*14-6,r:Math.random()*6+4,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));
   const t0=performance.now();
   const f=t=>{g.clearRect(0,0,W,H);const age=t-t0;
-    for(const p of ps){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.globalAlpha=Math.max(0,1-age/2200);g.fillStyle=p.c;g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);g.restore()}
+    for(const p of ps){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.globalAlpha=Math.max(0,1-age/2200);if(fx){g.font=`${p.r*3.2|0}px serif`;g.fillText(fx,-p.r,p.r)}else{g.fillStyle=p.c;g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2)}g.restore()}
     if(age<2200)requestAnimationFrame(f);else c.remove()};
   requestAnimationFrame(f);
 }
@@ -1842,10 +1901,10 @@ try{$("nameIn").value=localStorage.getItem(NSKEY)||""}catch(e){}
 renderName();
 
 /* ---------- 이용약관 · 동의 기록 ---------- */
-const TERMS_VER="2026-12-19 (19판)";
+const TERMS_VER="2026-12-19 (20판)";
 const TKEY="ksl-learn-terms-v1",RKEY="ksl-learn-consent";
 let consent=null;try{consent=JSON.parse(localStorage.getItem(RKEY))}catch(e){}
-let agreed=!!(consent&&consent.version===TERMS_VER);
+let agreed=!!(consent&&consent.version===TERMS_VER),gateHook=null;
 try{if(!consent&&localStorage.getItem(TKEY)==="yes")agreed=false}catch(e){}
 const termsText=()=>[...$("termsBody").querySelectorAll("h3,p,li")].map(e=>(e.tagName==="LI"?"- ":e.tagName==="H3"?"\n":"")+e.textContent.replace(/\s+/g," ").trim()).join("\n").trim();
 async function sha256(t){
@@ -1885,7 +1944,7 @@ $("termsOk").onclick=async()=>{
   }
   $("terms").hidden=true;
   applyRsPending();
-  if(window.__sueoGate)window.__sueoGate();
+  if(gateHook)gateHook();
 };
 async function openRec(){
   const L=$("recList");L.textContent="";
@@ -1969,7 +2028,7 @@ function clearLocal(){
   for(const k of [STORE,EXKEY,NSKEY,OWNKEY])try{localStorage.removeItem(k)}catch(e){}
   $("nameIn").value="";renderName();renderAll();
 }
-window.__sueoWipe=async()=>{
+const wipeCloud=async()=>{
   if(!FB||!fbUser)return;
   try{await FB.F.setDoc(FB.F.doc(FB.db,"users",fbUser.uid),{rec:{},ex:packEx(),updatedAt:FB.F.serverTimestamp()},{mergeFields:["rec","ex","updatedAt"]});sstate("☁︎ 계정 기록도 지웠어요")}
   catch(e){sstate("☁︎ 계정 기록 지우기 실패: "+errMsg(e))}
@@ -2053,7 +2112,7 @@ async function pullMerge(){
   try{
     const snap=await FB.F.getDoc(FB.F.doc(FB.db,"users",fbUser.uid));
     if(snap.exists()){const d=snap.data();mergeIn({app:"sueo",rec:d.rec||{},ex:d.ex||null,name:d.name||""})}
-    pulling=false;pulled=true;renderAcct();await pushNow();
+    pulling=false;pulled=true;gCache=null;applyLook();renderAll();renderAcct();await pushNow();frLoad();
   }catch(e){pulling=false;sstate("☁︎ 불러오기 실패: "+errMsg(e))}
 }
 function renderAcct(){
@@ -2138,6 +2197,8 @@ $("acctDelete").onclick=async e=>{
     try{await FB.F.deleteDoc(FB.F.doc(FB.db,"leaderboard",u.uid))}catch(e){}
     try{const sn=await FB.F.getDocs(FB.F.query(FB.F.collection(FB.db,"samples"),FB.F.where("uid","==",u.uid),FB.F.limit(500)));for(const d of sn.docs)try{await FB.F.deleteDoc(FB.F.doc(FB.db,"samples",d.id))}catch(e){}}catch(e){}
     for(const f of ["a","b"]){try{const sn=await FB.F.getDocs(FB.F.query(FB.F.collection(FB.db,"matches"),FB.F.where(f,"==",u.uid),FB.F.limit(200)));for(const d of sn.docs)try{await FB.F.deleteDoc(mDoc(d.id))}catch(e){}}catch(e){}}
+    try{const sn=await FB.F.getDocs(FB.F.query(FB.F.collection(FB.db,"friends"),FB.F.where("u","array-contains",u.uid),FB.F.limit(200)));for(const d of sn.docs)try{await FB.F.deleteDoc(fDoc(d.id))}catch(e){}}catch(e){}
+    if(myCode())try{await FB.F.deleteDoc(cDoc(myCode()))}catch(e){}
     await FB.F.deleteDoc(FB.F.doc(FB.db,"users",u.uid));
     await FB.A.deleteUser(u);
     clearLocal();setMode("login");
@@ -2146,7 +2207,7 @@ $("acctDelete").onclick=async e=>{
 };
 /* 시작할 때 로그인 확인 (약관 동의 뒤) */
 startGate();
-window.__sueoGate=startGate;
+gateHook=startGate;
 
 /* ---------- QR로 공유 ---------- */
 let qrLib=null,qrT=null;
@@ -2213,7 +2274,6 @@ async function pushRank(){
   const i=xpInfo();
   await FB.F.setDoc(FB.F.doc(FB.db,"leaderboard",fbUser.uid),{name:ex.rank[1],xp:i.xp,lv:i.L,w:pvpWins(),rr:rrInfo().rr,updatedAt:FB.F.serverTimestamp()});
 }
-window.__sueoRank=()=>pushRank().catch(()=>{});
 let rkRows=[],rkMine=null,rkBusy=false;
 function rmsg(t,c){$("rkMsg").textContent=t||"";$("rkMsg").className="small "+(c||"")}
 function renderRank(){
@@ -2260,7 +2320,8 @@ $("rkLeave").onclick=async()=>{
 /* ---------- 1:1 대전 (PvP) ---------- */
 const PVP_N=3,PCH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 let pvpPlay=null,pvM=null,pvTimer=0,pvBusy=false;
-const pvpWins=()=>Object.values(ex.pvp||{}).filter(r=>r[0]===2).length;
+const pvpWins=()=>Object.values(ex.pvp||{}).filter(r=>r[0]===2&&r[5]!==1).length;
+const pvName=fr=>(fr||!rankOn()?myNick():ex.rank[1])||"수어친구";
 const pvSide=m=>m&&fbUser&&m.a===fbUser.uid?"a":"b";
 const pvOpp=s=>s==="a"?"b":"a";
 const pvTot=a=>(a||[]).reduce((x,y)=>x+((y&&y.p)|0),0);
@@ -2273,20 +2334,20 @@ async function pickPvpWords(){
   for(const w of pool){if(out.length>=PVP_N)break;if(!out.some(o=>o.k===w.k))out.push(w)}
   return out.map(w=>w.k);
 }
-function pvReady(){
+function pvReady(fr){
   if(!FB||!fbUser){pmsg("로그인해야 대전할 수 있어요.","err");return false}
   if(needVerify(pmsg))return false;
-  if(!rankOn()){$("pvNeedNick").hidden=false;pmsg("먼저 랭킹 닉네임을 만들어 주세요.","err");return false}
+  if(!fr&&!rankOn()){$("pvNeedNick").hidden=false;pmsg("먼저 랭킹 닉네임을 만들어 주세요.","err");return false}
   if(ex.pvpCur[0]){pmsg("진행 중인 대전을 먼저 끝내 주세요.","err");return false}
   return true;
 }
 function setCur(id){ex.pvpCur=[id,nowS()];saveEx()}
-async function createMatch(status){
+async function createMatch(status,extra){
   const words=await pickPvpWords();
   if(words.length<PVP_N){pmsg("대전에 쓸 정답 자료가 있는 낱말이 아직 부족해요. 만든 사람이 정답 자료를 만들고 있어요. 조금 뒤에 다시 해 주세요.","err");return null}
   for(let t=0;t<5;t++){
     const id=newCode();
-    try{await FB.F.setDoc(mDoc(id),{a:fbUser.uid,aName:ex.rank[1],b:null,bName:"",words,aScores:[],bScores:[],status,createdMs:Date.now()});return id}
+    try{await FB.F.setDoc(mDoc(id),{a:fbUser.uid,aName:pvName(extra&&extra.fr),b:null,bName:"",words,aScores:[],bScores:[],status,createdMs:Date.now(),...(extra||{})});return id}
     catch(e){if(t===4)throw e}
   }
 }
@@ -2296,7 +2357,7 @@ $("pvQuick").onclick=async()=>{
     const F=FB.F,snap=await F.getDocs(F.query(F.collection(FB.db,"matches"),F.where("status","==","open"),F.limit(20)));
     const now=Date.now(),list=snap.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.a!==fbUser.uid&&!m.b&&now-(Number(m.createdMs)||0)<20*60e3).sort((x,y)=>(Number(x.createdMs)||0)-(Number(y.createdMs)||0));
     let joined=null;
-    for(const m of list){try{await F.updateDoc(mDoc(m.id),{b:fbUser.uid,bName:ex.rank[1],status:"playing"});joined=m.id;break}catch(e){}}
+    for(const m of list){try{await F.updateDoc(mDoc(m.id),{b:fbUser.uid,bName:pvName(),status:"playing"});joined=m.id;break}catch(e){}}
     if(joined){setCur(joined);pmsg("상대를 찾았어요! 시험을 시작해 보세요.","ok")}
     else{const id=await createMatch("open");if(id){setCur(id);pmsg("기다리는 상대가 없어서 새 대전을 열었어요. 먼저 시험을 봐도 돼요. 상대가 들어오면 결과가 나와요.","ok")}}
   }catch(e){pmsg("대전을 시작하지 못했어요: "+errMsg(e),"err")}
@@ -2308,20 +2369,21 @@ $("pvMake").onclick=async()=>{
   catch(e){pmsg("만들지 못했어요: "+errMsg(e),"err")}
   pvBusy=false;pvLoad();
 };
-$("pvJoin").onclick=async()=>{
-  const id=$("pvCode").value.trim().toUpperCase();
-  if(!/^[A-Z0-9]{6}$/.test(id)){pmsg("코드 6자리를 정확히 넣어 주세요.","err");return}
-  if(pvBusy||!pvReady())return;pvBusy=true;
+async function joinMatch(id){
+  if(pvBusy||!FB||!fbUser)return;pvBusy=true;
   try{
     const sn=await FB.F.getDoc(mDoc(id));
     if(!sn.exists())pmsg("그런 코드의 대전이 없어요.","err");
     else{const m=sn.data();
-      if(m.a===fbUser.uid)pmsg("내가 만든 대전이에요.","err");
+      if(!pvReady(m.fr===1)){}
+      else if(m.a===fbUser.uid)pmsg("내가 만든 대전이에요.","err");
       else if(m.b)pmsg("이미 다른 사람이 들어간 대전이에요.","err");
-      else{await FB.F.updateDoc(mDoc(id),{b:fbUser.uid,bName:ex.rank[1],status:"playing"});setCur(id);pmsg(`${m.aName} 님과의 대전에 들어왔어요!`,"ok")}}
+      else if(m.inv&&m.inv!==fbUser.uid)pmsg("다른 친구에게 보낸 대전이에요.","err");
+      else{await FB.F.updateDoc(mDoc(id),{b:fbUser.uid,bName:pvName(m.fr===1),status:"playing"});setCur(id);pmsg(`${m.aName} 님과의 ${m.fr===1?"친선 ":""}대전에 들어왔어요!`,"ok");pvBusy=false;frInvites=frInvites.filter(x=>x.id!==id);renderFriends();$("tabs").querySelector('[data-t="pvp"]').click();return}}
   }catch(e){pmsg("들어가지 못했어요: "+errMsg(e),"err")}
   pvBusy=false;pvLoad();
-};
+}
+$("pvJoin").onclick=()=>{const id=$("pvCode").value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(id)){pmsg("코드 6자리를 정확히 넣어 주세요.","err");return}joinMatch(id)};
 async function pvLoad(){
   clearTimeout(pvTimer);
   renderPvp();
@@ -2339,24 +2401,24 @@ function pvCheckEnd(){
   if((m.aScores||[]).length>=PVP_N&&(m.bScores||[]).length>=PVP_N&&!ex.pvp[m.id]){
     const me=pvSide(m),op=pvOpp(me),mt=pvTot(m[me+"Scores"]),ot=pvTot(m[op+"Scores"]);
     const res=mt>ot?2:mt===ot?1:0;
-    withXP(()=>{ex.pvp[m.id]=[res,nowS(),mt,ot,String(m[op+"Name"]||"").slice(0,12)];ex.pvpCur=["",nowS()];saveEx();renderAll()});
-    pvLast={res,mt,ot,name:m[op+"Name"],dd:rrInfo().deltas[m.id]|0};
-    if(rankOn())pushRank().catch(()=>{});
+    withXP(()=>{ex.pvp[m.id]=[res,nowS(),mt,ot,String(m[op+"Name"]||"").slice(0,12),m.fr===1?1:0];ex.pvpCur=["",nowS()];saveEx();renderAll()});
+    pvLast={res,mt,ot,name:m[op+"Name"],dd:rrInfo().deltas[m.id]|0,fr:m.fr===1};
+    if(rankOn()&&m.fr!==1)pushRank().catch(()=>{});
   }
 }
 let pvLast=null;
 function renderPvp(){
-  const rs=Object.entries(ex.pvp||{}).sort((a,b)=>b[1][1]-a[1][1]);
-  const w=rs.filter(r=>r[1][0]===2).length,d=rs.filter(r=>r[1][0]===1).length,l=rs.filter(r=>r[1][0]===0).length;
+  const rs=Object.entries(ex.pvp||{}).sort((a,b)=>b[1][1]-a[1][1]),rk=rs.filter(r=>r[1][5]!==1),fn=rs.length-rk.length;
+  const w=rk.filter(r=>r[1][0]===2).length,d=rk.filter(r=>r[1][0]===1).length,l=rk.filter(r=>r[1][0]===0).length;
   const R=rrInfo(),T=rankOf(R.rr);
-  $("pvRec").innerHTML=`<b>${T.full}</b> · ${R.rr} SP<br>`+(rs.length?`전적: ${w}승 ${d}무 ${l}패 (승률 ${Math.round(w/rs.length*100)}%)`:"아직 대전 기록이 없어요. 첫 대전을 해보세요!");
+  $("pvRec").innerHTML=`<b>${T.full}</b> · ${R.rr} SP<br>`+(rk.length?`전적: ${w}승 ${d}무 ${l}패 (승률 ${Math.round(w/rk.length*100)}%)`:"아직 대전 기록이 없어요. 첫 대전을 해보세요!")+(fn?` · 🤝 친선 ${fn}판`:"");
   $("pvNeedNick").hidden=rankOn();
-  $("pvHist").innerHTML=rs.slice(0,30).map(([k,r])=>{const dd=R.deltas[k]|0;return `<li>${["😢 패배","🤝 무승부","🏆 승리"][r[0]]} vs ${esc(r[4]||"?")} — ${r[2]|0} : ${r[3]|0} · <b style="color:${dd>0?"#34c759":dd<0?"#ff3b30":"inherit"}">${dd>0?"+":""}${dd} SP</b> · ${new Date((r[1]|0)*1000).toLocaleDateString("ko-KR")}</li>`}).join("")||"<li>없음</li>";
+  $("pvHist").innerHTML=rs.slice(0,30).map(([k,r])=>{const dd=R.deltas[k]|0;return `<li>${["😢 패배","🤝 무승부","🏆 승리"][r[0]]} vs ${esc(r[4]||"?")} — ${r[2]|0} : ${r[3]|0} · ${r[5]===1?"<b>🤝 친선</b>":`<b style="color:${dd>0?"#34c759":dd<0?"#ff3b30":"inherit"}">${dd>0?"+":""}${dd} SP</b>`} · ${new Date((r[1]|0)*1000).toLocaleDateString("ko-KR")}</li>`}).join("")||"<li>없음</li>";
   const m=pvM&&pvM.id===ex.pvpCur[0]?pvM:null;
   $("pvLobby").hidden=!!ex.pvpCur[0];
   if(!m){
     $("pvMatch").hidden=!pvLast;
-    if(pvLast){$("pvVs").innerHTML=`<div><b>나</b><span class="tot">${pvLast.mt}</span></div><span class="vs">${["😢 패배","🤝 무승부","🏆 승리!"][pvLast.res]}<small style="display:block;font-size:15px">${pvLast.dd>0?"+":""}${pvLast.dd} SP · ${rankOf(rrInfo().rr).full}</small></span><div><b>${esc(pvLast.name||"상대")}</b><span class="tot">${pvLast.ot}</span></div>`;
+    if(pvLast){$("pvVs").innerHTML=`<div><b>나</b><span class="tot">${pvLast.mt}</span></div><span class="vs">${["😢 패배","🤝 무승부","🏆 승리!"][pvLast.res]}<small style="display:block;font-size:15px">${pvLast.fr?"🤝 친선 대전 (SP 변화 없음)":`${pvLast.dd>0?"+":""}${pvLast.dd} SP · ${rankOf(rrInfo().rr).full}`}</small></span><div><b>${esc(pvLast.name||"상대")}</b><span class="tot">${pvLast.ot}</span></div>`;
       $("pvWords").innerHTML="";$("pvPlay").hidden=true;$("pvGiveUp").hidden=true;$("pvCancel").hidden=true}
     return;
   }
@@ -2364,7 +2426,7 @@ function renderPvp(){
   const me=pvSide(m),op=pvOpp(me),ms=m[me+"Scores"]||[],os=m[op+"Scores"]||[],done=ms.length>=PVP_N;
   const oppName=m[op+"Name"]||(m.status==="private"?`친구를 기다리는 중 (코드 ${m.id})`:"상대를 찾는 중…");
   const reveal=done&&os.length>=PVP_N;
-  $("pvVs").innerHTML=`<div><b>${esc(ex.rank[1]||"나")}</b><span class="tot">${pvTot(ms)}</span></div><span class="vs">VS</span><div><b>${esc(oppName)}</b><span class="tot">${reveal?pvTot(os):(m.b?`${os.length}/${PVP_N}`:"…")}</span></div>`;
+  $("pvVs").innerHTML=`<div><b>${esc(m[me+"Name"]||"나")}</b><span class="tot">${pvTot(ms)}</span></div><span class="vs">VS</span><div><b>${esc(oppName)}</b><span class="tot">${reveal?pvTot(os):(m.b?`${os.length}/${PVP_N}`:"…")}</span></div>`;
   $("pvWords").innerHTML='<li class="hd"><span>단어</span><span>나</span><span>상대</span></li>'+m.words.map((k,i)=>`<li><span>${i<ms.length?esc(k):"?"}</span>${i<ms.length?pvCell(ms[i]):"<span>–</span>"}${i<os.length?(reveal?pvCell(os[i]):"<span>✓</span>"):"<span>–</span>"}</li>`).join("");
   $("pvPlay").hidden=done;$("pvPlay").textContent=`${ms.length+1}번 문제 시험 보기`;
   $("pvGiveUp").hidden=done||!m.b;$("pvCancel").hidden=!!m.b;
@@ -2839,6 +2901,244 @@ $("vfSend").onclick=async()=>{if(!FB||!fbUser)return;try{await FB.A.sendEmailVer
 $("vfDone").onclick=async()=>{if(!FB||!fbUser)return;try{await fbUser.reload();await fbUser.getIdToken(true);fbUser=FB.auth.currentUser;renderAcct();if(verified()&&!BAN)pullMerge();amsg(verified()?"인증됐어요! 이제 앱을 쓸 수 있어요.":"아직 인증이 안 됐어요. 메일의 링크를 누른 뒤 다시 눌러 주세요.",verified()?"ok":"err")}catch(e){amsg(errMsg(e),"err")}};
 function needVerify(msgFn){if(verified())return false;msgFn("이메일 인증을 해야 할 수 있어요. 계정 창에서 인증해 주세요.","err");$("acct").hidden=false;renderAcct();return true}
 
+/* ---------- 🪙 코인 · 🎨 꾸미기 · 🎁 뽑기 ----------
+   코인 = 경험치 3마다 1개 (기록에서 계산하므로 기기끼리 어긋나지 않음)
+   뽑기 결과는 (계정, 몇 번째 뽑기)로 정해져서 어느 기기에서 봐도 같음. 돈으로 사거나 바꿀 수 없음 */
+const COST=100,PITY=60,COIN_PER=3,MAXPULL=5000;
+const RAR=[["일반",60,"#8e8e93",20],["희귀",28,"#0a84ff",40],["영웅",10,"#a259ff",80],["전설",2,"#ff9f0a",150]]; // 이름, 확률(%), 색, 겹치면 돌려받는 코인
+const KINDS=[["t","🎨 테마"],["b","🖼 배경"],["a","🙂 얼굴"],["g","🏷 칭호"],["e","🎉 축하 효과"]];
+const LG=(...c)=>`linear-gradient(135deg,${c.join(",")})`;
+const ITEMS=[ // [id, 종류, 이름, 등급(-1 기본), 값]
+  ["t0","t","기본 파랑",-1,{g:LG("#0071e3","#7a5af8")}],
+  ["t1","t","벚꽃 분홍",0,{acc:"#d6336c",g:LG("#ff6fa5","#ffb36b")}],
+  ["t2","t","숲속 초록",0,{acc:"#138a50",g:LG("#1aa260","#58c896")}],
+  ["t3","t","노을 주황",0,{acc:"#d9480f",g:LG("#ff7a18","#ffb347")}],
+  ["t4","t","바다 하늘",1,{acc:"#0077a8",g:LG("#00b4db","#0083b0")}],
+  ["t5","t","보랏빛 밤",1,{acc:"#6741d9",g:LG("#3b1fa8","#b06ab3")}],
+  ["t6","t","민트 초코",1,{acc:"#0f8a76",g:LG("#3ccfb4","#5b3a29")}],
+  ["t7","t","오로라",2,{acc:"#7048c8",g:LG("#00c9a7","#845ec2","#ff6f91")}],
+  ["t8","t","황금",3,{acc:"#b07800",g:LG("#f7b733","#fc4a1a")}],
+  ["t9","t","무지개",3,{acc:"#7048c8",g:LG("#ff5f6d","#ffc371","#47e891","#3fa9f5","#a259ff")}],
+  ["b0","b","없음",-1,""],
+  ["b1","b","물방울",0,"radial-gradient(rgba(0,113,227,.12) 2px,transparent 2.6px) 0 0/22px 22px"],
+  ["b2","b","줄무늬",0,"repeating-linear-gradient(45deg,rgba(127,127,127,.07) 0 12px,transparent 12px 24px)"],
+  ["b3","b","별빛",1,"radial-gradient(rgba(255,190,0,.35) 1.5px,transparent 2px) 0 0/40px 40px,radial-gradient(rgba(120,120,255,.3) 1px,transparent 1.6px) 20px 20px/40px 40px"],
+  ["b4","b","모눈종이",1,"linear-gradient(rgba(127,127,127,.09) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(127,127,127,.09) 1px,transparent 1px) 0 0/24px 24px"],
+  ["b5","b","은하수",2,"linear-gradient(160deg,rgba(122,90,248,.16),rgba(0,201,167,.10) 50%,rgba(255,111,145,.14))"],
+  ["b6","b","오로라 물결",3,"radial-gradient(circle at 15% 10%,rgba(0,201,167,.22),transparent 40%),radial-gradient(circle at 85% 30%,rgba(132,94,194,.22),transparent 45%),radial-gradient(circle at 50% 95%,rgba(255,111,145,.2),transparent 45%)"],
+  ["a0","a","웃는 얼굴",-1,"🙂"],
+  ["a1","a","강아지",0,"🐶"],["a2","a","고양이",0,"🐱"],["a3","a","토끼",0,"🐰"],["a4","a","곰",0,"🐻"],
+  ["a5","a","여우",1,"🦊"],["a6","a","판다",1,"🐼"],["a7","a","펭귄",1,"🐧"],
+  ["a8","a","유니콘",2,"🦄"],["a9","a","용",2,"🐲"],
+  ["a10","a","무지개 손",3,"🌈"],
+  ["g0","g","없음",-1,""],
+  ["g1","g","열정 학습러",0,"🙌 열정 학습러"],["g2","g","꾸준함의 아이콘",0,"🐢 꾸준함의 아이콘"],["g3","g","밤샘 연습생",0,"🦉 밤샘 연습생"],
+  ["g4","g","손이 빠른",1,"⚡ 손이 빠른"],["g5","g","명사수",1,"🎯 명사수"],
+  ["g6","g","수어 스타",2,"🌟 수어 스타"],
+  ["g7","g","손끝의 전설",3,"👑 손끝의 전설"],
+  ["e0","e","기본 종이꽃",-1,""],
+  ["e1","e","하트",1,"💖"],["e2","e","별",1,"⭐"],
+  ["e3","e","벚꽃",2,"🌸"],
+  ["e4","e","불꽃놀이",3,"🎆"],
+];
+const IT=new Map(ITEMS.map(x=>[x[0],x])),POOL=RAR.map((_,r)=>ITEMS.filter(x=>x[3]===r));
+const h32=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+let gCache=null;
+function gState(){
+  const uid=(typeof fbUser!=="undefined"&&fbUser&&fbUser.uid)||"guest",n=Math.min(MAXPULL,Math.max(0,(ex.gacha||[])[0]|0)),key=uid+":"+n;
+  if(gCache&&gCache.key===key)return gCache;
+  const own=new Set(ITEMS.filter(x=>x[3]<0).map(x=>x[0])),log=[];let refund=0,since=0;
+  for(let i=1;i<=n;i++){
+    const r=rng(h32(uid+"#"+i)),x=r()*100;since++;
+    let ra=3;for(let k=0,acc=0;k<4;k++){acc+=RAR[k][1];if(x<acc){ra=k;break}}
+    if(since>=PITY)ra=3;if(ra===3)since=0;
+    const it=POOL[ra][Math.floor(r()*POOL[ra].length)],dup=own.has(it[0]);
+    if(dup)refund+=RAR[ra][3];else own.add(it[0]);
+    log.push([it[0],dup]);
+  }
+  return gCache={key,n,own,log,refund,since};
+}
+const coinsOf=xp=>Math.floor(xp/COIN_PER);
+function coins(){const g=gState();return coinsOf(xpInfo().xp)+g.refund-g.n*COST}
+function lookOf(k){const id=(ex.look||{})[k],x=id&&IT.get(id);return x&&x[1]===k&&gState().own.has(id)?x:IT.get(k+"0")}
+function applyLook(){
+  const R=document.documentElement.style,t=lookOf("t")[4],b=lookOf("b")[4];
+  for(const v of ["--acc","--teal","--ok"])t.acc?R.setProperty(v,t.acc):R.removeProperty(v);
+  R.setProperty("--lvg",t.g);
+  document.body.style.background=b?b+",var(--bg)":"";document.body.style.backgroundAttachment=b?"fixed":"";
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t.acc||"#0071e3";
+  $("lvAv").textContent=lookOf("a")[4];
+  const g=lookOf("g")[4];$("lvTitle").hidden=!g;$("lvTitle").textContent=g;
+}
+function renderCoin(){$("coinBtn").textContent="🪙 "+coins().toLocaleString("ko-KR")}
+$("coinBtn").onclick=()=>{$("tabs").querySelector('[data-t="shop"]').click();$("p-shop").scrollIntoView({block:"start",behavior:"smooth"})};
+let shKind="t";
+const smsg=(t,c)=>{$("shMsg").textContent=t||"";$("shMsg").className="small "+(c||"")};
+const itCard=(x,dup,big)=>{const r=x[3]<0?null:RAR[x[3]],v=x[4];
+  const face=x[1]==="t"?`<i class="sw" style="background:${v.g}"></i>`:x[1]==="b"?`<i class="sw" style="background:${v||"var(--bg)"},var(--bg)"></i>`:x[1]==="g"?`<b class="ti">${esc(v||"칭호 없음")}</b>`:`<span class="em">${v||"🎊"}</span>`;
+  return `<div class="it${big?" big":""}" style="--rc:${r?r[2]:"var(--line)"}">${face}<span class="nm">${esc(x[2])}</span><span class="rr">${r?r[0]:"기본"}${dup?` · 겹침 +${r[3]}🪙`:""}</span></div>`};
+function renderShop(){
+  if($("p-shop").hidden)return;
+  const g=gState(),c=coins();
+  $("shCoin").innerHTML=`<b>🪙 ${c.toLocaleString("ko-KR")}</b> 코인 · 모은 아이템 ${g.own.size} / ${ITEMS.length}개 · 전설까지 최대 ${PITY-g.since}번`;
+  $("shPull1").disabled=c<COST;$("shPull10").disabled=c<COST*10;
+  $("shKinds").innerHTML=KINDS.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===shKind}">${n}</button>`).join("");
+  const L=ex.look||{};
+  $("shInv").innerHTML=ITEMS.filter(x=>x[1]===shKind).map(x=>{const own=g.own.has(x[0]),on=lookOf(shKind)[0]===x[0];
+    return `<button class="inv${on?" on":""}" data-id="${x[0]}" ${own?"":"disabled"} aria-pressed="${on}">${itCard(x)}${own?(on?'<span class="st">쓰는 중</span>':'<span class="st">쓰기</span>'):'<span class="st">🔒 뽑기로 얻기</span>'}</button>`}).join("");
+}
+$("shKinds").onclick=e=>{const b=e.target.closest("button[data-k]");if(!b)return;shKind=b.dataset.k;renderShop()};
+$("shInv").onclick=e=>{const b=e.target.closest("button[data-id]");if(!b||b.disabled)return;const x=IT.get(b.dataset.id);
+  ex.look={...(ex.look||{}),[x[1]]:x[0],ts:nowS()};saveEx();applyLook();renderShop();syncCard();smsg(`'${x[2]}'(으)로 바꿨어요.`,"ok")};
+function pull(k){
+  if(!fbUser){smsg("로그인해야 뽑을 수 있어요.","err");return}
+  const g=gState(),c=coins();
+  if(g.n+k>MAXPULL){smsg("더는 뽑을 수 없어요.","err");return}
+  if(c<COST*k){smsg(`코인이 ${(COST*k-c).toLocaleString("ko-KR")}개 모자라요. 공부하면 경험치 3마다 1코인씩 쌓여요.`,"err");return}
+  ex.gacha=[g.n+k,nowS()];saveEx();
+  const got=gState().log.slice(-k),best=Math.max(...got.map(([id])=>IT.get(id)[3]));
+  $("shReveal").innerHTML=`<div class="rv">${got.map(([id,d],i)=>`<div style="animation-delay:${i*90}ms">${itCard(IT.get(id),d,true)}</div>`).join("")}</div>`;
+  smsg(best===3?"✨ 전설 아이템이 나왔어요!":best===2?"영웅 아이템이 나왔어요!":"뽑기 완료! 아래에서 바로 써 볼 수 있어요.","ok");
+  if(best>=2&&!matchMedia("(prefers-reduced-motion:reduce)").matches)confetti(best===3?140:70);
+  renderShop();renderCoin();
+}
+$("shPull1").onclick=()=>pull(1);$("shPull10").onclick=()=>pull(10);
+$("shOdds").innerHTML=RAR.map(r=>`<b style="color:${r[2]}">${r[0]}</b> ${r[1]}%`).join(" · ")+`<br>같은 등급 안에서는 아이템마다 확률이 같아요. ${PITY}번 안에 전설이 한 번도 안 나오면 ${PITY}번째는 꼭 전설이에요. 이미 가진 아이템이 나오면 코인을 돌려받아요(일반 20 · 희귀 40 · 영웅 80 · 전설 150).<br>`+RAR.map((r,i)=>`${r[0]}: ${POOL[i].map(x=>x[2]).join(", ")}`).join("<br>");
+
+/* ---------- 👫 친구 ----------
+   fcodes/{코드}: {uid, n(별명), a(얼굴), g(칭호)} · friends/{uid1_uid2}: {u:[두 uid], from, st:'p'(신청)|'a'(친구), c:{uid:코드}} */
+const FMAX=50;
+let frRows=[],frCards={},frBusy=false,frInvites=[];
+const fmsg=(t,c)=>{$("frMsg").textContent=t||"";$("frMsg").className="small "+(c||"")};
+const myCode=()=>Array.isArray(ex.fcode)?ex.fcode[0]||"":"";
+const fDoc=id=>FB.F.doc(FB.db,"friends",id),cDoc=c=>FB.F.doc(FB.db,"fcodes",c);
+const cardData=()=>({uid:fbUser.uid,n:myNick(),a:lookOf("a")[0],g:lookOf("g")[0],at:FB.F.serverTimestamp()});
+async function ensureCode(){
+  if(!FB||!fbUser||!verified()||!myNick())return "";
+  if(myCode())return myCode();
+  for(let t=0;t<6;t++){const c=newCode();
+    try{await FB.F.setDoc(cDoc(c),cardData());ex.fcode=[c,nowS()];saveEx();return c}catch(e){if(t===5)throw e}}
+}
+let cardT=0;
+function syncCard(){clearTimeout(cardT);cardT=setTimeout(()=>{const c=myCode();if(c&&FB&&fbUser&&verified()&&!BAN&&myNick())FB.F.setDoc(cDoc(c),cardData()).catch(()=>{})},1500)}
+const frWho=r=>{const o=r.u[0]===fbUser.uid?r.u[1]:r.u[0];return {uid:o,code:(r.c||{})[o]||""}};
+const frFace=(cd,fallback)=>{const a=IT.get(cd&&cd.a),g=IT.get(cd&&cd.g);
+  return `<span class="fava">${a&&a[1]==="a"?a[4]:"🙂"}</span><span><b>${esc((cd&&cd.n)||fallback||"이름 없음")}</b>${g&&g[1]==="g"&&g[4]?`<span class="small ftl">${esc(g[4])}</span>`:""}</span>`};
+async function frLoad(){
+  if(!FB||!fbUser||!verified()||BAN){renderFriends();return}
+  try{await ensureCode()}catch(e){}
+  try{
+    const F=FB.F,sn=await F.getDocs(F.query(F.collection(FB.db,"friends"),F.where("u","array-contains",fbUser.uid),F.limit(120)));
+    frRows=sn.docs.map(d=>({id:d.id,...d.data()}));
+    const codes=[...new Set(frRows.map(r=>frWho(r).code).filter(c=>c&&!frCards[c]))];
+    await Promise.all(codes.map(c=>F.getDoc(cDoc(c)).then(d=>{if(d.exists())frCards[c]=d.data()}).catch(()=>{})));
+    const iv=await F.getDocs(F.query(F.collection(FB.db,"matches"),F.where("inv","==",fbUser.uid),F.limit(20))).catch(()=>null);
+    frInvites=iv?iv.docs.map(d=>({id:d.id,...d.data()})).filter(m=>!m.b&&Date.now()-(Number(m.createdMs)||0)<864e5):[];
+  }catch(e){fmsg("친구 목록을 불러오지 못했어요: "+errMsg(e),"err")}
+  renderFriends();
+}
+function renderFriends(){
+  const me=fbUser&&fbUser.uid,inc=frRows.filter(r=>r.st==="p"&&r.from!==me),out=frRows.filter(r=>r.st==="p"&&r.from===me),fr=frRows.filter(r=>r.st==="a");
+  const tb=$("tabs").querySelector('[data-t="friend"]');if(tb)tb.textContent="👫 친구"+(inc.length+frInvites.length?` (${inc.length+frInvites.length})`:"");
+  if($("p-friend").hidden)return;
+  $("frMe").innerHTML=!me?"로그인하면 친구를 맺을 수 있어요.":myCode()?`내 친구 코드 <b class="code">${myCode()}</b> <button id="frCopy" type="button" class="linkbtn">복사</button>`:"친구 코드를 만드는 중…";
+  const row=(r,btns)=>{const w=frWho(r);return `<li>${frFace(frCards[w.code])}<span class="row">${btns}</span></li>`};
+  $("frIn").innerHTML=inc.map(r=>row(r,`<button class="pri" data-acc="${r.id}">수락</button><button data-del="${r.id}">거절</button>`)).join("")||'<li class="small">받은 신청이 없어요.</li>';
+  $("frOut").innerHTML=out.map(r=>row(r,`<span class="small">기다리는 중</span><button data-del="${r.id}">취소</button>`)).join("")||'<li class="small">보낸 신청이 없어요.</li>';
+  $("frList").innerHTML=fr.map(r=>row(r,`<button class="pri" data-fight="${r.id}">⚔️ 친선 대전</button><button data-del="${r.id}" data-sure="">삭제</button>`)).join("")||'<li class="small">아직 친구가 없어요. 친구 코드를 서로 알려 주세요.</li>';
+  $("frInv").innerHTML=frInvites.map(m=>`<div class="frinv">📨 <b>${esc(m.aName||"친구")}</b> 님이 친선 대전을 신청했어요 <button class="pri" data-join="${m.id}">받기</button></div>`).join("");
+}
+$("p-friend").onclick=async e=>{
+  const b=e.target.closest("button");if(!b||frBusy)return;
+  if(b.id==="frCopy"){try{await navigator.clipboard.writeText(myCode());fmsg("친구 코드를 복사했어요.","ok")}catch(err){fmsg("복사하지 못했어요. 코드를 직접 알려 주세요.","err")}return}
+  if(b.id==="frRefresh"){fmsg("");frLoad();return}
+  if(b.id==="frAdd"){addFriend();return}
+  const F=FB&&FB.F;if(!F||!fbUser)return;
+  frBusy=true;
+  try{
+    if(b.dataset.acc){const r=frRows.find(x=>x.id===b.dataset.acc);
+      await F.updateDoc(fDoc(r.id),{st:"a",c:{...(r.c||{}),[fbUser.uid]:await ensureCode()},at:F.serverTimestamp()});fmsg("친구가 됐어요! 🎉","ok")}
+    else if(b.dataset.del){
+      if(b.dataset.sure===""){b.dataset.sure="1";b.textContent="한 번 더 누르면 삭제";frBusy=false;setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent="삭제"}},3000);return}
+      await F.deleteDoc(fDoc(b.dataset.del));fmsg("지웠어요.","ok")}
+    else if(b.dataset.fight){const r=frRows.find(x=>x.id===b.dataset.fight);await friendFight(frWho(r).uid)}
+    else if(b.dataset.join){await joinMatch(b.dataset.join)}
+  }catch(err){fmsg("하지 못했어요: "+errMsg(err),"err")}
+  frBusy=false;frLoad();
+};
+async function addFriend(){
+  const c=$("frCode").value.trim().toUpperCase();
+  if(!FB||!fbUser){fmsg("로그인해 주세요.","err");return}
+  if(!/^[A-Z0-9]{6}$/.test(c)){fmsg("친구 코드 6자리를 정확히 넣어 주세요.","err");return}
+  if(c===myCode()){fmsg("내 코드예요. 친구의 코드를 넣어 주세요.","err");return}
+  if(frRows.filter(r=>r.st==="a").length>=FMAX){fmsg(`친구는 ${FMAX}명까지 맺을 수 있어요.`,"err");return}
+  frBusy=true;fmsg("찾는 중…");
+  try{
+    const mine=await ensureCode();if(!mine)throw new Error("별명을 먼저 정해 주세요.");
+    const d=await FB.F.getDoc(cDoc(c));
+    if(!d.exists()){fmsg("그런 친구 코드가 없어요.","err")}
+    else{const o=d.data().uid,u=[fbUser.uid,o].sort(),id=u.join("_"),had=frRows.find(r=>r.id===id);frCards[c]=d.data();
+      if(had&&had.st==="a")fmsg("이미 친구예요.","ok");
+      else if(had&&had.from!==fbUser.uid){await FB.F.updateDoc(fDoc(id),{st:"a",c:{...(had.c||{}),[fbUser.uid]:mine},at:FB.F.serverTimestamp()});fmsg("상대도 신청해 둬서 바로 친구가 됐어요! 🎉","ok")}
+      else if(had)fmsg("이미 신청했어요. 상대가 수락하면 친구가 돼요.","ok");
+      else{await FB.F.setDoc(fDoc(id),{u,from:fbUser.uid,st:"p",c:{[fbUser.uid]:mine,[o]:c},at:FB.F.serverTimestamp()});fmsg(`${d.data().n||"친구"} 님에게 친구 신청을 보냈어요.`,"ok");$("frCode").value=""}}
+  }catch(e){fmsg("신청하지 못했어요: "+errMsg(e),"err")}
+  frBusy=false;frLoad();
+}
+$("frCode").onkeydown=e=>{if(e.key==="Enter")addFriend()};
+async function friendFight(uid){
+  if(!pvReady(true))return;
+  const id=await createMatch("private",{inv:uid,fr:1});
+  if(id){setCur(id);fmsg("친구에게 대전을 신청했어요. '⚔️ 대전' 탭에서 먼저 시험을 봐도 돼요.","ok");$("tabs").querySelector('[data-t="pvp"]').click()}
+}
+
+/* ---------- 📈 맞춤 학습 (간격 반복 복습) ---------- */
+const IVD=[1,3,7,14,30]; // 복습 간격(일): 맞힌 횟수가 늘수록 길게
+const ivOf=r=>IVD[Math.min(IVD.length,Math.max(1,r.s?(r.n|0):(r.c|0)))-1]*864e5;
+let studyQ=null;
+function studyData(){
+  const now=Date.now(),W=new Map(ALL.map(w=>[w.k,w])),due=[],weak=[];
+  for(const [k,r] of Object.entries(st)){const w=W.get(k);if(!w||!r)continue;
+    if((r.l|0)===2&&r.t&&now-r.t>=ivOf(r))due.push([w,now-r.t-ivOf(r)]);
+    else if((r.l|0)===1)weak.push([w,r.t||0]);}
+  for(const [k,a] of Object.entries(ex.best||{})){const w=W.get(k);if(w&&Array.isArray(a)&&(a[0]|0)<PASS&&lvl(k)<2&&!weak.some(x=>x[0]===w))weak.push([w,(a[1]|0)*1000])}
+  due.sort((a,b)=>b[1]-a[1]);weak.sort((a,b)=>b[1]-a[1]);
+  let last=null,lt=0;for(const [k,r] of Object.entries(st))if(r&&(r.t|0)>lt&&W.get(k)){lt=r.t;last=W.get(k).u}
+  const order=last?[...UNITS.filter(u=>u.id===last),...UNITS.filter(u=>u.id!==last)]:UNITS;
+  const goal=Math.max(1,ex.goal[0]|0),left=Math.max(0,goal-todayN()),fresh=[];
+  for(const u of order){for(const w of ALL.filter(x=>x.u===u.id&&!st[x.k]))if(fresh.length<Math.max(left,3))fresh.push(w);if(fresh.length>=Math.max(left,3))break}
+  return {due:due.map(x=>x[0]),weak:weak.map(x=>x[0]),fresh,left,goal};
+}
+const todayN=()=>(ex.days||{})[dayKey()]|0;
+function renderStudy(){
+  if($("p-study").hidden)return;
+  const d=studyData(),days=[...Array(7)].map((_,i)=>{const t=new Date(Date.now()-(6-i)*864e5);return [t,(ex.days||{})[dayKey(t)]|0]}),mx=Math.max(d.goal,...days.map(x=>x[1]));
+  const avg=days.reduce((a,x)=>a+x[1],0)/7,sug=Math.max(5,Math.min(50,[5,10,20,30,50].find(v=>v>=Math.round(avg*1.2))||50));
+  $("stPlan").innerHTML=`<div class="stc"><b>${d.due.length}</b><span>복습할 낱말</span></div><div class="stc"><b>${d.weak.length}</b><span>헷갈리는 낱말</span></div><div class="stc"><b>${d.left}</b><span>오늘 남은 목표</span></div>`;
+  $("stBtns").innerHTML=(d.due.length?`<button class="pri" data-q="due">🔁 복습 시작 (${Math.min(20,d.due.length)}개)</button>`:"")+(d.weak.length?`<button data-q="weak">🩹 헷갈리는 낱말 연습 (${Math.min(10,d.weak.length)}개)</button>`:"")+(d.fresh.length?`<button data-q="fresh">✨ 새 낱말 배우기 (${d.fresh.length}개)</button>`:"");
+  if(!d.due.length&&!d.weak.length)$("stMsg").textContent=Object.keys(st).length?"오늘 복습할 낱말은 다 했어요! 새 낱말을 배워 보세요.":"아직 기록이 없어요. '새 낱말 배우기'로 시작해 보세요.";
+  $("stWeek").innerHTML=`<div class="wk">${days.map(([t,n])=>`<div><i style="height:${Math.round(n/mx*100)}%" class="${n>=d.goal?"ok":""}"></i><span>${n}</span><small>${"일월화수목금토"[t.getDay()]}</small></div>`).join("")}</div>`+
+    `<div class="small">최근 7일 평균 하루 ${avg.toFixed(1)}개 · 지금 하루 목표 ${d.goal}개${sug!==d.goal?` · <button class="linkbtn" data-goal="${sug}">목표를 ${sug}개로 바꾸기</button>`:""}</div>`;
+  $("stWeak").innerHTML=d.weak.slice(0,30).map(w=>`<button class="chip" data-k="${esc(w.k)}">${esc(w.k)}</button>`).join("")||'<span class="small">헷갈리는 낱말이 없어요. 👍</span>';
+  $("stUnits").innerHTML=UNITS.map(u=>{const n=u.words.length,dn=u.words.filter(w=>lvl(w[0])===2).length;return [u,n,dn]}).filter(x=>x[2]&&x[2]<x[1]).sort((a,b)=>b[2]/b[1]-a[2]/a[1]).slice(0,6)
+    .map(([u,n,dn])=>`<div class="su"><span>${esc(u.name)}</span><i><b style="width:${Math.round(dn/n*100)}%"></b></i><span class="small">${dn}/${n}</span></div>`).join("")||'<span class="small">익히고 있는 단원이 여기에 나와요.</span>';
+}
+function studyNext(){
+  if(!studyQ)return;
+  const {list,i,name}=studyQ;
+  if(i>=list.length){studyQ=null;$("practice").hidden=true;sv.pause();stopMirror();$("tabs").querySelector('[data-t="study"]').click();$("stMsg").textContent=`${name} ${list.length}개를 다 했어요! 🎉`;return}
+  openPractice(list[i],`📈 ${name} ${i+1}/${list.length}`,()=>{if(studyQ){studyQ.i++;setTimeout(studyNext,350)}});
+}
+$("p-study").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.goal){ex.goal=[+b.dataset.goal,nowS()];saveEx();$("goalSel").value=b.dataset.goal;renderToday();renderStudy();return}
+  if(b.dataset.k){const w=ALL.find(x=>x.k===b.dataset.k);if(w){studyQ=null;openPractice(w,"🩹 헷갈리는 낱말")}return}
+  const d=studyData(),q=b.dataset.q;if(!q)return;
+  const list=q==="due"?d.due.slice(0,20):q==="weak"?d.weak.slice(0,10):d.fresh;
+  studyQ={list,i:0,name:q==="due"?"복습":q==="weak"?"헷갈리는 낱말":"새 낱말"};studyNext();
+};
+
 /* ---------- 탭 ---------- */
 $("tabs").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;
@@ -2846,19 +3146,22 @@ $("tabs").onclick=e=>{
   if(b.dataset.t!=="name"){nPlaying=false;nv.pause()}
   if(b.dataset.t!=="sent"){sPlaying=false;$("sentV").pause()}else sentRender();
   if(b.dataset.t==="rank"){renderRank();loadRank()}
+  if(b.dataset.t==="study")renderStudy();
+  if(b.dataset.t==="shop")renderShop();
+  if(b.dataset.t==="friend"){renderFriends();frLoad()}
   if(b.dataset.t==="pvp")pvLoad();else if(!pvpPlay)clearTimeout(pvTimer);
   if(b.dataset.t!=="tr"){trStop();t2Stop()}else{$("practice").hidden=true;stopMirror()}
 };
 $("resetBtn").onclick=e=>{
   const b=e.currentTarget;
-  if(b.dataset.sure){st={};ex={};fixEx();keepEx();
+  if(b.dataset.sure){const keep={nick:ex.nick,fcode:ex.fcode};st={};ex={};fixEx();Object.assign(ex,keep);gCache=null;keepEx();applyLook();
     try{localStorage.setItem(STORE,"{}")}catch(e){}
-    if(window.__sueoWipe)window.__sueoWipe();
+    wipeCloud();
     renderAll();b.dataset.sure="";b.textContent="기록 초기화"}
   else{b.dataset.sure=1;b.textContent="한 번 더 누르면 지워져요";setTimeout(()=>{b.dataset.sure="";b.textContent="기록 초기화"},3000)}
 };
 
-renderAll();
+renderAll();applyLook();
 /* 다시 방문할 때 빠르게: 프로그램 파일을 기기에 저장해 둠 (영상·로그인 정보는 저장 안 함) */
 if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

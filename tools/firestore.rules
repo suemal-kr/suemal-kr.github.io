@@ -65,10 +65,16 @@ service cloud.firestore {
       // 방 코드를 아는 사람은 열어 볼 수 있음, 목록은 공개 방과 내 방만
       allow get: if signedIn();
       allow list: if signedIn() && (resource.data.status == 'open'
-        || resource.data.a == request.auth.uid || resource.data.b == request.auth.uid);
+        || resource.data.a == request.auth.uid || resource.data.b == request.auth.uid
+        || resource.data.get('inv', '') == request.auth.uid);
       allow create: if verified() && notBanned()
+        && request.resource.data.keys().hasOnly(['a', 'aName', 'b', 'bName', 'words', 'aScores', 'bScores', 'status', 'createdMs', 'inv', 'fr'])
         && request.resource.data.a == request.auth.uid
         && request.resource.data.b == null
+        && request.resource.data.get('inv', '') is string && request.resource.data.get('inv', '').size() <= 128
+        && request.resource.data.get('inv', '') != request.auth.uid
+        && request.resource.data.get('fr', 1) == 1
+        && (request.resource.data.get('inv', '') == '' || request.resource.data.status == 'private')
         && request.resource.data.status in ['open', 'private']
         && request.resource.data.aName is string && request.resource.data.aName.size() <= 12
         && request.resource.data.words is list && request.resource.data.words.size() == 3
@@ -79,6 +85,7 @@ service cloud.firestore {
         && request.resource.data.bScores.size() == 0;
       allow update: if verified() && notBanned() && (
         (resource.data.b == null && resource.data.a != request.auth.uid
+          && (resource.data.get('inv', '') == '' || resource.data.inv == request.auth.uid)
           && request.resource.data.b == request.auth.uid
           && request.resource.data.bName is string && request.resource.data.bName.size() <= 12
           && request.resource.data.status == 'playing'
@@ -91,6 +98,45 @@ service cloud.firestore {
           && appendOnly('bScores')));
       allow delete: if isOwner() || (signedIn()
         && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid));
+    }
+
+    // 친구 코드: 별명·얼굴·칭호만 담음. 코드를 아는 로그인한 사람이 읽을 수 있고, 본인만 만들고 고침
+    match /fcodes/{code} {
+      function cardOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['uid', 'n', 'a', 'g', 'at'])
+          && d.uid == request.auth.uid
+          && d.n is string && d.n.matches('^[가-힣]{2,8}$')
+          && d.a is string && d.a.matches('^a[0-9]{1,2}$')
+          && d.g is string && d.g.matches('^g[0-9]{1,2}$')
+          && d.at == request.time;
+      }
+      allow get: if verified();
+      allow create: if verified() && notBanned() && code.matches('[A-Z0-9]{6}') && cardOk();
+      allow update: if verified() && notBanned() && resource.data.uid == request.auth.uid && cardOk();
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // 친구: 문서 id = 작은uid_큰uid. 두 사람만 읽고 지울 수 있음. 신청은 보낸 사람이, 수락은 받은 사람만
+    match /friends/{id} {
+      function fr() { return request.resource.data; }
+      allow read: if signedIn() && request.auth.uid in resource.data.u;
+      allow create: if verified() && notBanned()
+        && fr().keys().hasOnly(['u', 'from', 'st', 'c', 'at'])
+        && fr().u is list && fr().u.size() == 2 && fr().u[0] < fr().u[1]
+        && id == fr().u[0] + '_' + fr().u[1]
+        && request.auth.uid in fr().u
+        && fr().from == request.auth.uid && fr().st == 'p'
+        && fr().c is map && fr().c.keys().hasOnly(fr().u)
+        && fr().at == request.time;
+      allow update: if verified() && notBanned()
+        && request.auth.uid in resource.data.u && request.auth.uid != resource.data.from
+        && resource.data.st == 'p' && fr().st == 'a'
+        && fr().diff(resource.data).affectedKeys().hasOnly(['st', 'c', 'at'])
+        && fr().c is map && fr().c.keys().hasOnly(resource.data.u)
+        && fr().c[resource.data.from] == resource.data.c[resource.data.from]
+        && fr().at == request.time;
+      allow delete: if signedIn() && request.auth.uid in resource.data.u;
     }
 
     match /samples/{id} {
