@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z7/MyQX65fzp4D0mJh9alaR/4e7lXK9vE7YqNu5+tqk=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com https://sldict.korean.go.kr https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ofeQArM5bqdXekXSIgnelnjT98wPwWG9iTv8IJ1tFno=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com https://sldict.korean.go.kr https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <title>한국 수어 배우기</title>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://sldict.korean.go.kr">
@@ -1378,7 +1378,7 @@ const coreSet=()=>CORE||(CORE=new Set(UNITS.filter(u=>!isNewU(u.id)).flatMap(u=>
 function accScore(d,me,w){
   accInfo={d,rank:null,total:trBundle?trBundle.items.filter(x=>coreSet().has(x.mov)).length+1:0};
   // 순위 보정(다른 낱말과 비교)이 없을 때는 거리 점수를 넉넉하게: 예전에 순위 보정이 올려 주던 만큼(약 15~25점) 범위를 넓힘
-  const abs=Math.max(0,Math.min(1,((trBundle?1.16:1.30)-d)/0.66))*100;
+  const abs=Math.max(0,Math.min(1,((trBundle?1.16:1.40)-d)/0.66))*100;
   let rankS=null;
   try{
     if(trBundle&&me.length>=3){
@@ -1396,7 +1396,7 @@ function liveAcc(f){
   const {frames,slots}=liveRef;let best=9;
   const g=flip(f);
   for(const R of frames){const d=Math.min(fd(R,f,slots),fd(R,g,slots));if(d<best)best=d}
-  const a=Math.max(0,Math.min(100,(1.15-best)/0.6*100));
+  const a=Math.max(0,Math.min(100,(1.22-best)/0.6*100));
   accEMA=accEMA==null?a:accEMA*0.7+a*0.3;showAcc(Math.round(accEMA));
   if(firstHit==null&&accEMA>=PASS&&fT0)firstHit=performance.now()-fT0; // 75%에 처음 닿은 시간 (빠르기)
 }
