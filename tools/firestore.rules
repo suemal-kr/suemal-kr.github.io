@@ -41,7 +41,7 @@ service cloud.firestore {
       function lb() { return request.resource.data; }
       function shapeOk() {
         return lb().keys().hasOnly(['name', 'xp', 'lv', 'w', 'rr', 'updatedAt'])
-          && lb().name is string && lb().name.size() >= 2 && lb().name.size() <= 12
+          && lb().name is string && lb().name.matches('^[가-힣A-Za-z0-9_ ]{2,12}$')
           && lb().xp is int && lb().xp >= 0 && lb().xp < 100000000
           && lb().lv is int && lb().lv >= 1 && lb().lv <= lb().xp / 100 + 1
           && lb().w is int && lb().w >= 0
@@ -76,7 +76,7 @@ service cloud.firestore {
         && request.resource.data.get('fr', 1) == 1
         && (request.resource.data.get('inv', '') == '' || request.resource.data.status == 'private')
         && request.resource.data.status in ['open', 'private']
-        && request.resource.data.aName is string && request.resource.data.aName.size() <= 12
+        && request.resource.data.aName is string && request.resource.data.aName.matches('^[가-힣A-Za-z0-9_ ]{1,12}$')
         && request.resource.data.words is list && request.resource.data.words.size() == 3
         && request.resource.data.words[0] is string && request.resource.data.words[0].size() <= 60
         && request.resource.data.words[1] is string && request.resource.data.words[1].size() <= 60
@@ -87,7 +87,7 @@ service cloud.firestore {
         (resource.data.b == null && resource.data.a != request.auth.uid
           && (resource.data.get('inv', '') == '' || resource.data.inv == request.auth.uid)
           && request.resource.data.b == request.auth.uid
-          && request.resource.data.bName is string && request.resource.data.bName.size() <= 12
+          && request.resource.data.bName is string && request.resource.data.bName.matches('^[가-힣A-Za-z0-9_ ]{1,12}$')
           && request.resource.data.status == 'playing'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['b', 'bName', 'status']))
         || (resource.data.a == request.auth.uid
