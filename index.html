@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TL5TR+nX1axaX/QRUHmhpCrXh1fXgM+KdQykA1u4rC0=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lUxM0+NCIKqwOb1XhHJ6/Au2/jZfgCiWST8Ryh1kWE8=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <title>한국 수어 배우기</title>
 <meta name="description" content="기초 수어부터 1000여 개 낱말까지, 카메라로 따라 하며 배우는 한국 수어">
 <meta name="theme-color" content="#0071e3">
@@ -75,19 +75,17 @@ header{padding:6px 2px 4px}
 #qWord{font-size:44px;font-weight:700;margin:6px 0 2px;word-break:keep-all}
 #qStep{margin-top:14px}
 #qScore{margin-top:10px}
-#nameIn{display:block;width:100%;height:52px;margin:12px 0;padding:0 20px;border-radius:9999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:21px;font-weight:600}
-#nameOut{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#myName{flex-wrap:nowrap;gap:8px;margin:10px 0}#nameIn{flex:1;min-width:0;height:44px;padding:0 16px;border-radius:9999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;font-weight:600}#myName button{flex:0 0 auto;padding:0 14px}
+@media (max-width:480px){#myName{flex-wrap:wrap}#nameIn{flex-basis:100%}}
 .syl{border:1px solid var(--line);border-radius:18px;padding:8px;background:var(--bg)}
 .syl b{display:block;font-size:28px;line-height:1.1;text-align:center;margin-bottom:6px}
 .syl .jm{display:flex;gap:4px}
 .jm button{min-width:40px;min-height:44px;padding:0 4px;font-size:19px;font-weight:600;border-color:var(--line);color:var(--ink)}
 .jm button.on{background:var(--teal)!important;border-color:var(--teal)!important;color:#fff!important}
 .jm button.skip{opacity:.35}
-#nameStage,.nameStageX{position:relative;margin-top:18px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:700/466;max-height:40vh;display:grid;place-items:center}
-#nameStage video,.nameStageX video{width:100%;height:100%;object-fit:contain}
+.nameStageX{position:relative;margin-top:18px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:700/466;max-height:40vh;display:grid;place-items:center}
+.nameStageX video{width:100%;height:100%;object-fit:contain}
 .nameStageX .hint{position:absolute;color:#a1a1a6;font-size:14px;text-align:center;padding:16px}
-#nameNow{position:absolute;left:12px;top:10px;padding:4px 14px;border-radius:9999px;background:rgba(210,210,215,.64);color:#1d1d1f;font-size:28px;font-weight:700}
-#nameStage .hint{position:absolute;color:#a1a1a6;font-size:14px;text-align:center;padding:16px}
 #sentIn{display:block;width:100%;height:52px;margin:12px 0 6px;padding:0 20px;border-radius:9999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;font-weight:600}
 #sentEx{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 #sentEx button{min-height:34px;border-radius:999px;font-size:14px;padding:0 12px}
@@ -198,6 +196,13 @@ header{position:relative}
 #acctOut .row{margin-top:16px}
 #acctOut .row button{flex:1 1 140px}
 .linkbtn{border:0!important;background:none!important;color:var(--teal)!important;min-height:36px;padding:0;font-size:14px}
+#welcome{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55)}
+#welcome[hidden]{display:none}
+#wcBox{width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);color:var(--ink);border-radius:22px;padding:28px 24px 18px;text-align:center;animation:wcIn .35s ease}
+#wcIcon{font-size:56px;line-height:1.1}#wcBox h2{font-size:24px;margin:8px 0 10px}#wcText{text-align:left;font-size:16px;line-height:1.6;min-height:150px}#wcText li{margin:4px 0}#wcText ul{padding-left:20px;margin:6px 0}
+#wcDots{display:flex;justify-content:center;gap:6px;margin:14px 0}#wcDots i{width:8px;height:8px;border-radius:50%;background:var(--line)}#wcDots i.on{background:var(--acc);width:20px;border-radius:4px}
+#wcBox .row{justify-content:center;gap:8px}#wcBox .row button{flex:1}#wcSkip{margin-top:10px}
+@keyframes wcIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 #howDlg{position:fixed;inset:0;z-index:24;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.48)}
 #howDlg[hidden]{display:none!important}
 #howBox{width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);color:var(--ink);border-radius:18px;padding:22px}
@@ -546,8 +551,10 @@ button:active:not(:disabled){transform:scale(.96)}
 </section>
 
 <section class="panel card" id="p-sent" hidden>
-  <h2>하고 싶은 말을 수어로 보기</h2>
-  <div class="small">문장을 쓰면 낱말마다 국립국어원 사전의 수어 영상을 차례로 보여줘요. 사전에 없는 말(이름, 가게 이름 등)은 '내 이름'처럼 지문자로 보여줘요. '은·는·을·를' 같은 조사는 수어에서 보통 따로 하지 않아서 빼요.</div>
+  <h2>내 문장·이름을 수어로 보기</h2>
+  <div class="row" id="myName"><input type="text" id="nameIn" placeholder="내 이름 (예: 김민수)" maxlength="10" autocomplete="off" aria-label="내 이름"><button id="nameGo" class="pri" type="button">👋 이름 소개 보기</button><button id="nameMark" type="button">이름 연습 완료</button></div>
+  <div class="small">문장을 쓰면 낱말마다 국립국어원 사전의 수어 영상을 차례로 보여줘요. 사전에 없는 말(이름, 가게 이름 등)은 지문자(손가락으로 쓰는 글자)로 보여줘요. 내 이름을 쓰고 '이름 소개 보기'를 누르면 "제 이름은 ○○예요"를 바로 볼 수 있어요. '은·는·을·를' 같은 조사는 수어에서 보통 따로 하지 않아서 빼요.</div>
+  <label class="line small"><input type="checkbox" id="skipO"> 지문자에서 소리 없는 첫소리 'ㅇ'은 빼고 보기</label>
   <input type="text" id="sentIn" placeholder="하고 싶은 말을 쓰세요 (예: 만나서 반가워요)" maxlength="100" autocomplete="off" aria-label="하고 싶은 말">
   <div id="sentEx"></div>
   <div id="sentOut"></div>
@@ -558,21 +565,6 @@ button:active:not(:disabled){transform:scale(.96)}
     <button id="sentSlow">느리게 0.5배</button>
   </div>
   <div class="small" style="margin-top:8px">카드를 누르면 그 부분만 볼 수 있어요. 사진이 있는 카드는 사전 수어, 글자 카드는 지문자예요. 수어는 한국어와 말 순서나 표현이 다를 수 있어요. 앱이 낱말을 이어 붙인 것이라 실제 수어 문장과 다를 수 있으니, 농인 친구나 수어 선생님께 확인해 보세요. 영상 출처: 국립국어원 한국수어사전</div>
-</section>
-<section class="panel card" id="p-name" hidden>
-  <h2>내 이름 지문자로 연습하기</h2>
-  <div class="small">이름을 쓰면 자음·모음으로 나눠서 지문자(손가락으로 쓰는 글자) 영상을 차례로 보여줘요. 처음 만났을 때 "제 이름은 ○○예요"라고 할 때 써요.</div>
-  <input type="text" id="nameIn" placeholder="이름을 한글로 쓰세요 (예: 김민수)" maxlength="10" autocomplete="off" aria-label="내 이름">
-  <label class="line small"><input type="checkbox" id="skipO"> 소리 없는 첫소리 'ㅇ'은 빼고 보기</label>
-  <div id="nameOut"></div>
-  <div id="nameStage"><video id="nv" playsinline muted preload="auto"></video><span id="nameNow" hidden></span><span class="hint" id="nameHint">이름을 쓰고 '처음부터 이어서 보기'를 누르세요</span></div>
-  <div class="row" style="margin-top:12px">
-    <button class="pri" id="namePlay">처음부터 이어서 보기</button>
-    <button id="nameStop">멈추기</button>
-    <button id="nameSlow">느리게 0.5배</button>
-    <button id="nameMark">이름 연습 완료</button>
-  </div>
-  <div class="small" style="margin-top:8px">글자 버튼을 누르면 그 글자만 볼 수 있어요. 첫소리 'ㅇ'을 지문자로 할지는 상황마다 다를 수 있으니, 농인 친구나 수어 선생님께 한 번 확인해 보세요. 영상 출처: 국립국어원 한국수어사전</div>
 </section>
 
 <section class="panel card" id="p-tr" hidden>
@@ -684,7 +676,7 @@ button:active:not(:disabled){transform:scale(.96)}
     <a class="sigM" href="mailto:jeongwonsin89@gmail.com" aria-label="만든 사람에게 이메일로 문의하기">✉ 문의하기</a>
   </div>
   <p class="sigC">© 2026 백도현 · 디자인·구성·예문 저작권 보유<br>수어 영상 출처 · <a href="https://sldict.korean.go.kr" target="_blank" rel="noopener">국립국어원 한국수어사전</a></p>
-  <div class="row"><button id="termsBtn">이용약관</button><button id="qrBtn" class="pri">QR로 공유</button><button id="recBtn">동의 내역</button><button id="lawBtn">근거 법령</button><button id="resetBtn">기록 초기화</button></div>
+  <div class="row"><button id="wcBtn">사용법</button><button id="termsBtn">이용약관</button><button id="qrBtn" class="pri">QR로 공유</button><button id="recBtn">동의 내역</button><button id="lawBtn">근거 법령</button><button id="resetBtn">기록 초기화</button></div>
 </footer>
 </main>
 
@@ -722,7 +714,7 @@ button:active:not(:disabled){transform:scale(.96)}
         <li>'친구'(선택)를 쓰면 친구 코드와 내 별명·얼굴·칭호가 저장되어, 코드를 아는 로그인한 이용자와 친구에게 보입니다. 친구 신청·친구 관계는 친구를 삭제하거나 탈퇴할 때까지 보관하고, 탈퇴하면 친구 코드와 함께 지웁니다. 친구끼리 하는 친선 대전은 랭킹 SP와 승수에 반영되지 않습니다.</li>
         <li>코인은 앱 안에서 공부한 만큼(경험치 3마다 1개) 쌓이는 무료 점수이며, 돈으로 사거나 돈·물건으로 바꿀 수 없고 꾸미기 아이템 뽑기에만 씁니다. 뽑기 확률은 '꾸미기' 탭에 공개합니다. 기록을 초기화하거나 탈퇴하면 코인과 아이템도 사라집니다.</li>
         <li>'대전'(선택, 빠른 대전은 랭킹 참가자만)을 하면 상대에게 내 별명과 라운드별 점수(정확도·빠르기)가 보이고, 대전 결과(승·무·패와 점수)가 양쪽 기록에 남습니다. 카메라 영상은 상대에게 보내지 않습니다. 탈퇴하면 내가 참여한 대전 자료도 지워집니다.</li>
-        <li>학습 기록과 '내 이름' 탭에 쓴 이름은 계정과, 빠른 이용을 위해 로그인한 기기의 브라우저에 함께 저장됩니다. 로그아웃하면 그 기기에 남은 기록은 지워지고 계정에는 남습니다. '기록 초기화'를 누르면 계정의 학습 기록도 함께 지워집니다.</li>
+        <li>학습 기록과 '내 이름' 칸에 쓴 이름은 계정과, 빠른 이용을 위해 로그인한 기기의 브라우저에 함께 저장됩니다. 로그아웃하면 그 기기에 남은 기록은 지워지고 계정에는 남습니다. '기록 초기화'를 누르면 계정의 학습 기록도 함께 지워집니다.</li>
         <li><b>만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없습니다.</b> 카메라 영상과 '따라 하기' 녹화는 이용자 기기 안에서만 처리되고 서버나 다른 사람에게 보내지지 않으며, 만든 사람에게도 영상을 보거나 받을 수 있는 기능이 없습니다. 만든 사람은 앞으로도 이용자의 별도 동의 없이 영상을 모으거나 보는 기능을 만들지 않습니다.</li>
         <li>'카메라 켜기'를 누르면 카메라 영상이 화면에 표시되고 손 모양 인식에 쓰이지만, 저장하거나 외부로 보내지 않습니다. 카메라는 이용자가 직접 켤 때만 작동하고, '카메라 끄기'로 언제든 끌 수 있습니다.</li>
         <li>'정확도 개선 연구'(선택)에 따로 동의한 경우에만, 따라 하기·시험·대전·실시간 번역 때의 손 관절 위치 숫자와 낱말, 정확도를 모아 채점과 번역을 고치는 데 씁니다. 만든 사람은 이 숫자 자료만 볼 수 있고, 영상·사진·얼굴·목소리는 모으지 않으므로 볼 수 없습니다. 동의하지 않아도 모든 기능을 쓸 수 있고, 계정 창에서 언제든 끄거나 모은 자료를 지울 수 있으며, 탈퇴하거나 2년이 지나면 지웁니다.</li>
@@ -880,6 +872,16 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wcTitle" hidden>
+  <div id="wcBox">
+    <div id="wcIcon" aria-hidden="true">👋</div>
+    <h2 id="wcTitle"></h2>
+    <div id="wcText"></div>
+    <div id="wcDots" aria-hidden="true"></div>
+    <div class="row"><button id="wcPrev" type="button">이전</button><button id="wcNext" class="pri" type="button">다음</button></div>
+    <button id="wcSkip" class="linkbtn" type="button">건너뛰기</button>
+  </div>
+</div>
 <div id="howDlg" role="dialog" aria-modal="true" aria-labelledby="howTitle" hidden>
   <div id="howBox">
     <h2 id="howTitle">따라 하기 전에 읽어 보세요</h2>
@@ -1142,13 +1144,14 @@ function mergeEx(o){
   if(Array.isArray(o.research)&&(o.research[1]|0)>((ex.research||[])[1]|0))ex.research=[o.research[0]?1:0,o.research[1]|0,String(o.research[2]||"")];
   if(Array.isArray(o.rank)&&(o.rank[2]|0)>((ex.rank||[])[2]|0))ex.rank=[o.rank[0]?1:0,String(o.rank[1]||"").slice(0,12),o.rank[2]|0];
   if(Array.isArray(o.nick)&&(o.nick[1]|0)>((ex.nick||[])[1]|0)){const n=koNick(o.nick[0])[0];if(n)ex.nick=[n,o.nick[1]|0]}
+  if(Array.isArray(o.welcome)&&!ex.welcome)ex.welcome=[1,o.welcome[1]|0];
   if(Array.isArray(o.gacha)&&(o.gacha[0]|0)>((ex.gacha||[])[0]|0))ex.gacha=[Math.min(5000,o.gacha[0]|0),o.gacha[1]|0];
   if(o.look&&typeof o.look==="object"&&(o.look.ts|0)>((ex.look||{}).ts|0)){const L={ts:o.look.ts|0};for(const k of "tbage")if(typeof o.look[k]==="string"&&/^[tbage]\d{1,2}$/.test(o.look[k]))L[k]=o.look[k];ex.look=L}
   if(Array.isArray(o.fcode)&&/^[A-Z0-9]{6}$/.test(o.fcode[0])&&!(ex.fcode||[])[0])ex.fcode=[o.fcode[0],o.fcode[1]|0];
   if(Array.isArray(o.goal)&&(o.goal[1]|0)>(ex.goal[1]|0))ex.goal=[Math.max(1,o.goal[0]|0),o.goal[1]|0];
   keepEx()
 }
-const packEx=()=>{const fav={};for(const [k,a] of Object.entries(ex.fav))fav[k]=a;return {fav,days:ex.days,goal:ex.goal,best:ex.best,fxp:ex.fxp,rank:ex.rank||null,pvp:ex.pvp,pvpCur:ex.pvpCur,research:ex.research||null,nick:ex.nick||null,gacha:ex.gacha||null,look:ex.look||null,fcode:ex.fcode||null}};
+const packEx=()=>{const fav={};for(const [k,a] of Object.entries(ex.fav))fav[k]=a;return {fav,days:ex.days,goal:ex.goal,best:ex.best,fxp:ex.fxp,rank:ex.rank||null,pvp:ex.pvp,pvpCur:ex.pvpCur,research:ex.research||null,nick:ex.nick||null,welcome:ex.welcome||null,gacha:ex.gacha||null,look:ex.look||null,fcode:ex.fcode||null}};
 function syncFavBtn(){if(!curW)return;const on=isFav(curW.k);const b=$("pFav");b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"즐겨찾기에서 빼기":"즐겨찾기에 추가")}
 $("pFav").onclick=()=>{if(curW)toggleFav(curW.k)};
 
@@ -1851,48 +1854,7 @@ function splitName(name){
   }
   return out;
 }
-const nv=$("nv");let nSeq=[],nIdx=-1,nSlow=false,nPlaying=false;
 const NSKEY="ksl-learn-name";
-function renderName(){
-  const name=$("nameIn").value.trim();
-  try{localStorage.setItem(NSKEY,name)}catch(e){}
-  const skip=$("skipO").checked;
-  const parts=splitName(name);
-  nSeq=[];const box=$("nameOut");box.textContent="";
-  for(const p of parts){
-    const d=document.createElement("div");d.className="syl";
-    const b=document.createElement("b");b.textContent=p.ch;d.append(b);
-    const row=document.createElement("div");row.className="jm";
-    for(const j of p.j){
-      const btn=document.createElement("button");btn.textContent=j.k;
-      const skipped=skip&&j.first&&j.k==="ㅇ";
-      if(skipped)btn.classList.add("skip");
-      else{const i=nSeq.length;nSeq.push({k:j.k,btn});btn.onclick=()=>{nPlaying=false;playN(i)}}
-      row.append(btn);
-    }
-    d.append(row);box.append(d);
-  }
-  $("nameHint").textContent=parts.length?"'처음부터 이어서 보기'를 누르세요":"이름을 쓰고 '처음부터 이어서 보기'를 누르세요";
-}
-function playN(i){
-  if(i<0||i>=nSeq.length){nPlaying=false;nIdx=-1;nSeq.forEach(x=>x.btn.classList.remove("on"));$("nameNow").hidden=true;return}
-  nIdx=i;nSeq.forEach((x,j)=>x.btn.classList.toggle("on",j===i));
-  const k=nSeq[i].k;$("nameNow").textContent=k;$("nameNow").hidden=false;$("nameHint").hidden=true;
-  nv.src=VBASE+JAMO[k]+"_700X466.mp4";nv.playbackRate=nSlow?0.5:1;
-  const pr=nv.play();if(pr&&pr.catch)pr.catch(()=>{});
-}
-nv.onended=()=>{if(nPlaying)playN(nIdx+1)};
-nv.onloadeddata=()=>{nv.playbackRate=nSlow?0.5:1};
-nv.onerror=()=>{if(!nv.getAttribute("src"))return;const k=nSeq[nIdx]&&nSeq[nIdx].k;if(k&&nv.src.endsWith(".mp4")){nv.src=VBASE+JAMO[k]+"_700X466.webm";const pr=nv.play();if(pr&&pr.catch)pr.catch(()=>{})}else{$("nameHint").hidden=false;$("nameHint").textContent="영상을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."}};
-$("namePlay").onclick=()=>{if(!nSeq.length){toastName("먼저 이름을 써 주세요");return}nPlaying=true;playN(0)};
-$("nameStop").onclick=()=>{nPlaying=false;nv.pause()};
-$("nameSlow").onclick=()=>{nSlow=!nSlow;nv.playbackRate=nSlow?0.5:1;$("nameSlow").textContent=nSlow?"보통 속도":"느리게 0.5배"};
-$("nameMark").onclick=()=>{const n=$("nameIn").value.trim();if(!n){toastName("먼저 이름을 써 주세요");return}st["이름:"+n]={l:2,n:1,c:1,t:Date.now()};save();$("nameMark").textContent="완료했어요 ✓"};
-function toastName(t){$("nameHint").hidden=false;$("nameHint").textContent=t}
-$("nameIn").oninput=()=>{nPlaying=false;nv.pause();$("nameMark").textContent="이름 연습 완료";renderName()};
-$("skipO").onchange=renderName;
-try{$("nameIn").value=localStorage.getItem(NSKEY)||""}catch(e){}
-renderName();
 
 /* ---------- 이용약관 · 동의 기록 ---------- */
 const TERMS_VER="2026-12-19 (21판)";
@@ -1998,7 +1960,7 @@ function mergeIn(d){
     else if((inc.t||0)>(cur.t||0)){st[k]=inc;updated++}
   }
   save();
-  if(d.name){let mine="";try{mine=localStorage.getItem(NSKEY)||""}catch(e){}if(!mine){try{localStorage.setItem(NSKEY,d.name)}catch(e){}$("nameIn").value=d.name;renderName()}}
+  if(d.name){let mine="";try{mine=localStorage.getItem(NSKEY)||""}catch(e){}if(!mine){try{localStorage.setItem(NSKEY,d.name)}catch(e){}$("nameIn").value=d.name;nameRefresh()}}
   renderAll();
   return {added,updated};
 }
@@ -2020,7 +1982,7 @@ function clearLocal(){
   clearTimeout(pushT);
   st={};ex={};fixEx();
   for(const k of [STORE,EXKEY,NSKEY,OWNKEY])try{localStorage.removeItem(k)}catch(e){}
-  $("nameIn").value="";renderName();renderAll();
+  $("nameIn").value="";nameRefresh();renderAll();
 }
 const wipeCloud=async()=>{
   if(!FB||!fbUser)return;
@@ -2739,7 +2701,7 @@ function t2Build(text){
       if(w&&!(got&&TAIL.includes(take))){const L=q[q.length-1];if(!(L&&!L.fs&&L.src===w.v))q.push({label:take,src:w.v,word:dispName(w,take)});rest=rest.slice(take.length);got=true;continue}
       // 사전에 없으면 지문자 (끝에 붙은 조사·어미는 빼고)
       for(const e of TAIL){if(rest.length>e.length&&rest.endsWith(e)){rest=rest.slice(0,-e.length);break}}
-      for(const sp of splitName(rest))sp.j.forEach((j,n)=>{if(JAMO[j.k])q.push({label:sp.ch,src:VBASE+JAMO[j.k],fs:true,jamo:j.k,first:n===0})});
+      for(const sp of splitName(rest))sp.j.forEach((j,n)=>{if(JAMO[j.k]&&!(n===0&&j.k==="ㅇ"&&$("skipO").checked))q.push({label:sp.ch,src:VBASE+JAMO[j.k],fs:true,jamo:j.k,first:n===0})});
       rest="";
     }
   }
@@ -2813,6 +2775,13 @@ $("sentOut").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;sPlay
 $("sentEx").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("sentIn").value=b.dataset.t;sentRender()};
 $("sentIn").oninput=()=>{clearTimeout(sT);sT=setTimeout(sentRender,250)};
 $("sentIn").onkeydown=e=>{if(e.key==="Enter"){clearTimeout(sT);sentRender();$("sentPlay").click()}};
+/* 내 이름: 문장 화면 안에서 저장·소개 보기 */
+function nameRefresh(){try{localStorage.setItem(NSKEY,$("nameIn").value.trim())}catch(e){}sLast=null;sentRender()}
+$("nameIn").oninput=()=>{$("nameMark").textContent="이름 연습 완료";nameRefresh()};
+$("nameGo").onclick=()=>{const n=$("nameIn").value.trim();if(!n){$("nameIn").focus();return}$("sentIn").value=`제 이름은 ${n}예요`;sLast=null;$("sentPlay").click()};
+$("nameMark").onclick=()=>{const n=$("nameIn").value.trim();if(!n){$("nameIn").focus();return}withXP(()=>{st["이름:"+n]={l:2,n:1,c:1,t:Date.now()};save()});renderAll();$("nameMark").textContent="완료했어요 ✓"};
+$("skipO").onchange=()=>{sLast=null;sentRender()};
+try{$("nameIn").value=localStorage.getItem(NSKEY)||""}catch(e){}
 $("sentPlay").onclick=()=>{sentRender();if(!sQ.length){$("sentHint").hidden=false;$("sentHint").textContent="먼저 하고 싶은 말을 써 주세요";return}sPlaying=true;sentPlay(0)};
 $("sentStop").onclick=()=>{sPlaying=false;$("sentV").pause()};
 $("sentSlow").onclick=()=>{sSlow=!sSlow;$("sentV").playbackRate=sSlow?0.5:1;$("sentSlow").textContent=sSlow?"보통 속도":"느리게 0.5배"};
@@ -2872,6 +2841,7 @@ function koNick(n){
 $("nickSave").onclick=()=>{
   const [n,why]=koNick($("nickIn").value);if(!n){amsg(why,"err");return}
   const first=needNick();ex.nick=[n,nowS()];keepEx();
+  if(first&&!Array.isArray(ex.welcome))setTimeout(wcOpen,400);
   if(Array.isArray(ex.rank))ex.rank[1]=n;pushNow();if(rankOn())pushRank().catch(()=>{});amsg(first?`반가워요, ${n} 님! 이제 시작해요.`:`별명을 '${n}'(으)로 바꿨어요.`,"ok");renderAcct();
 };
 $("nickIn").onkeydown=e=>{if(e.key==="Enter")$("nickSave").click()};
@@ -3119,8 +3089,32 @@ $("p-study").onclick=e=>{
 };
 
 /* ---------- 탭 ---------- */
+/* ---------- 처음 오신 분 환영 + 사용법 ---------- */
+const WC=[
+  ["👋",n=>`환영해요, ${n} 님!`,()=>`<p>'한국 수어 배우기'에 오신 걸 환영해요. 농인과 인사하고 이야기할 수 있도록 수어를 하나씩 익혀 봐요.</p><p>어떻게 쓰는지 짧게 알려 드릴게요. (1분이면 돼요)</p>`],
+  ["📚",()=>"배우기",()=>`<ul><li>단원을 고르고 <b>낱말 카드</b>를 누르세요.</li><li>먼저 수어를 떠올려 해 본 뒤 <b>'정답 영상 보기'</b>로 확인해요.</li><li><b>🎯</b> 표시 낱말은 <b>'할 수 있어요 · 시험'</b>을 누르면 카메라로 따라 해서 점수를 받아요. 75% 넘으면 '익힘'이 돼요.</li><li>하루 목표를 채우면 경험치와 레벨이 올라가요.</li></ul>`],
+  ["📈",()=>"맞춤 학습",()=>`<ul><li>익힌 낱말을 <b>잊을 때쯤 다시 복습</b>하라고 알려 줘요.</li><li>헷갈리는 낱말만 모아 연습하고, 다음에 배울 낱말도 골라 줘요.</li><li>매일 '🔁 복습 시작' 한 번이면 충분해요.</li></ul>`],
+  ["💬",()=>"내 문장·이름 · 대화·예절",()=>`<ul><li>하고 싶은 말을 쓰면 <b>수어 영상으로 이어서</b> 보여 줘요.</li><li>내 이름을 쓰고 <b>'👋 이름 소개 보기'</b>를 누르면 "제 이름은 ○○예요"를 지문자로 볼 수 있어요.</li><li>'🤝 대화·예절'에서 실제 대화 예와 농인을 만날 때 지킬 예절을 볼 수 있어요.</li><li>'🗣️ 실시간 번역'은 글을 수어로 바꿔 보여 줘요.</li></ul>`],
+  ["⚔️",()=>"대전·친구 · 꾸미기",()=>`<ul><li><b>👫 친구</b>: 내 친구 코드를 알려 주고 친구를 맺어요. 친구끼리 <b>친선 대전</b>을 할 수 있어요.</li><li><b>⚔️ 대전</b>: 같은 수어를 누가 더 빠르고 정확하게 하나 겨뤄요. 랭킹에는 내 별명이 보여요(원하면 빠질 수 있어요).</li><li><b>🎨 꾸미기</b>: 공부하면 코인 🪙이 쌓여요. 코인으로 아이템을 뽑아 앱을 꾸며 보세요.</li></ul>`],
+  ["🔒",()=>"안심하세요",()=>`<ul><li>카메라 영상은 <b>내 기기 안에서만</b> 쓰이고, 누구에게도 보내지 않아요.</li><li>기록은 계정에 자동으로 저장돼서 휴대폰·컴퓨터 어디서든 이어져요.</li><li>이 안내는 맨 아래 <b>'사용법'</b> 버튼으로 언제든 다시 볼 수 있어요.</li></ul><p style="text-align:center"><b>그럼 시작해 볼까요? 🤟</b></p>`]
+];
+let wcI=0;
+function wcShow(i){
+  wcI=Math.max(0,Math.min(WC.length-1,i));const [ic,t,b]=WC[wcI],n=myNick()||"수어 친구";
+  $("wcIcon").textContent=ic;$("wcTitle").textContent=t(n);$("wcText").innerHTML=b(n);
+  $("wcDots").innerHTML=WC.map((_,k)=>`<i class="${k===wcI?"on":""}"></i>`).join("");
+  $("wcPrev").hidden=wcI===0;$("wcNext").textContent=wcI===WC.length-1?"시작하기":"다음";$("wcSkip").hidden=wcI===WC.length-1;
+}
+function wcOpen(){wcShow(0);$("welcome").hidden=false;$("wcNext").focus()}
+function wcClose(){$("welcome").hidden=true;if(!Array.isArray(ex.welcome)){ex.welcome=[1,nowS()];saveEx()}}
+$("wcPrev").onclick=()=>wcShow(wcI-1);
+$("wcNext").onclick=()=>wcI===WC.length-1?wcClose():wcShow(wcI+1);
+$("wcSkip").onclick=wcClose;
+$("wcBtn").onclick=wcOpen;
+$("welcome").addEventListener("keydown",e=>{if(e.key==="Escape")wcClose();else if(e.key==="ArrowRight")$("wcNext").click();else if(e.key==="ArrowLeft"&&wcI)wcShow(wcI-1)});
+
 /* 탭 8개: 몇 개는 패널 두 개를 함께 보여 주고, '대전·친구'는 안에서 대전/랭킹/친구로 나뉨 */
-const ARENA=["pvp","rank","friend"],GROUP={sent:["sent","name"],talk:["talk","tips"]};
+const ARENA=["pvp","rank","friend"],GROUP={talk:["talk","tips"]};
 let arenaSub="pvp";
 function goTab(t){
   const top=ARENA.includes(t)?"pvp":t;if(top==="pvp")arenaSub=t;
@@ -3129,7 +3123,6 @@ function goTab(t){
   for(const x of $("arena").children)x.setAttribute("aria-pressed",x.dataset.s===arenaSub);
   $("arena").hidden=top!=="pvp";
   for(const sec of document.querySelectorAll("section.panel[id^='p-']"))sec.hidden=!show.has(sec.id.slice(2));
-  if(!show.has("name")){nPlaying=false;nv.pause()}
   if(!show.has("sent")){sPlaying=false;$("sentV").pause()}else sentRender();
   if(show.has("rank")){renderRank();loadRank()}
   if(show.has("study"))renderStudy();
@@ -3145,7 +3138,7 @@ $("tabs").onclick=e=>{
 $("arena").onclick=e=>{const b=e.target.closest("button[data-s]");if(b)goTab(b.dataset.s)};
 $("resetBtn").onclick=e=>{
   const b=e.currentTarget;
-  if(b.dataset.sure){const keep={nick:ex.nick,fcode:ex.fcode};st={};ex={};fixEx();Object.assign(ex,keep);gCache=null;keepEx();applyLook();
+  if(b.dataset.sure){const keep={nick:ex.nick,fcode:ex.fcode,welcome:ex.welcome};st={};ex={};fixEx();Object.assign(ex,keep);gCache=null;keepEx();applyLook();
     try{localStorage.setItem(STORE,"{}")}catch(e){}
     wipeCloud();
     renderAll();b.dataset.sure="";b.textContent="기록 초기화"}
