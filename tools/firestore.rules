@@ -4,6 +4,13 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function verified() { return signedIn() && request.auth.token.email_verified == true; }
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    // 만든 사람(관리자) 계정
+    function isOwner() { return signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1'; }
+    // 정지된 계정이 아닌지: bans/{uid}가 없거나, 기간(until, 초)이 지났으면 통과. until 0 = 기간 없음
+    function notBanned() {
+      let p = /databases/$(database)/documents/bans/$(request.auth.uid);
+      return !exists(p) || (get(p).data.until > 0 && get(p).data.until * 1000 < request.time.toMillis());
+    }
 
     // 대전 점수 한 칸 확인: 점수 0~150, 정확도 0~100, 걸린 시간 -1~60000
     function okSc(l, i) {
@@ -22,8 +29,9 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
-      allow read, delete: if isMe(uid);
-      allow create, update: if isMe(uid)
+      allow read: if isMe(uid) || isOwner();
+      allow delete: if isMe(uid);
+      allow create, update: if isMe(uid) && notBanned()
         && request.resource.data.keys().hasOnly(['app', 'v', 'rec', 'ex', 'name', 'updatedAt', 'consent'])
         && request.resource.data.get('name', '') is string
         && request.resource.data.get('name', '').size() <= 30;
@@ -42,15 +50,15 @@ service cloud.firestore {
       }
       allow read: if signedIn();
       // 처음 참가: 너무 큰 점수로 시작할 수 없음
-      allow create: if isMe(uid) && verified() && shapeOk()
+      allow create: if isMe(uid) && verified() && notBanned() && shapeOk()
         && lb().xp <= 30000 && lb().w <= 20 && lb().rr <= 300;
       // 갱신: 30초에 한 번, 한 번에 경험치 +2000, 승 +1, SP +30 까지만
-      allow update: if isMe(uid) && verified() && shapeOk()
+      allow update: if isMe(uid) && verified() && notBanned() && shapeOk()
         && request.time > resource.data.updatedAt + duration.value(30, 's')
         && lb().xp <= resource.data.xp + 2000
         && lb().w <= resource.data.get('w', 0) + 1
         && lb().rr <= resource.data.get('rr', 0) + 30;
-      allow delete: if isMe(uid);
+      allow delete: if isMe(uid) || isOwner();
     }
 
     match /matches/{id} {
@@ -58,7 +66,7 @@ service cloud.firestore {
       allow get: if signedIn();
       allow list: if signedIn() && (resource.data.status == 'open'
         || resource.data.a == request.auth.uid || resource.data.b == request.auth.uid);
-      allow create: if verified()
+      allow create: if verified() && notBanned()
         && request.resource.data.a == request.auth.uid
         && request.resource.data.b == null
         && request.resource.data.status in ['open', 'private']
@@ -69,7 +77,7 @@ service cloud.firestore {
         && request.resource.data.words[2] is string && request.resource.data.words[2].size() <= 60
         && request.resource.data.aScores.size() == 0
         && request.resource.data.bScores.size() == 0;
-      allow update: if verified() && (
+      allow update: if verified() && notBanned() && (
         (resource.data.b == null && resource.data.a != request.auth.uid
           && request.resource.data.b == request.auth.uid
           && request.resource.data.bName is string && request.resource.data.bName.size() <= 12
@@ -81,12 +89,12 @@ service cloud.firestore {
         || (resource.data.b == request.auth.uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bScores'])
           && appendOnly('bScores')));
-      allow delete: if signedIn()
-        && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid);
+      allow delete: if isOwner() || (signedIn()
+        && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid));
     }
 
     match /samples/{id} {
-      allow create: if verified()
+      allow create: if verified() && notBanned()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid', 'v', 'kind', 'mov', 'word', 'acc', 'f', 'createdMs'])
         && request.resource.data.kind in ['follow', 'test', 'pvp', 'translate']
@@ -101,23 +109,35 @@ service cloud.firestore {
     // 정답 손 위치: 만든 사람(소유자) 계정만 쓰고, 로그인한 사람은 읽기만
     match /refs/{id} {
       allow read: if signedIn();
-      allow create, update: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1'
+      allow create, update: if isOwner()
         && id.matches('MOV[0-9]{1,15}')
         && request.resource.data.keys().hasOnly(['j', 'by', 'word', 'at', 'v'])
         && request.resource.data.by == request.auth.uid
         && request.resource.data.word is string && request.resource.data.word.size() <= 40
         && request.resource.data.at == request.time
         && request.resource.data.j is string && request.resource.data.j.size() < 200000;
-      allow delete: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1';
+      allow delete: if isOwner();
+    }
+
+    // 이용 정지: 관리자만 쓰고, 본인과 관리자만 읽음
+    match /bans/{uid} {
+      allow read: if isMe(uid) || isOwner();
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['reason', 'until', 'at', 'name'])
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 200
+        && request.resource.data.until is int && request.resource.data.until >= 0
+        && request.resource.data.name is string && request.resource.data.name.size() <= 30
+        && request.resource.data.at == request.time;
+      allow delete: if isOwner();
     }
 
     match /refindex/{id} {
       allow read: if signedIn();
-      allow create, update: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1'
+      allow create, update: if isOwner()
         && id == 'all'
         && request.resource.data.keys().hasOnly(['m'])
         && request.resource.data.m is list && request.resource.data.m.size() <= 3000;
-      allow delete: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1';
+      allow delete: if isOwner();
     }
   }
 }
