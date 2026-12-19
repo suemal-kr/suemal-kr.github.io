@@ -16,28 +16,41 @@ UA = "Mozilla/5.0 (compatible; suemal-kr-news/1.0; +https://suemal-kr.github.io/
 
 # 언론사: (이름, 기사 링크로 허용하는 주소 끝부분, RSS 주소 후보들)
 SOURCES = [
+    # (이름, 허용 주소, RSS 후보들, 장애 전문 매체 여부)
     ("조선일보", ("chosun.com",), [
         "https://www.chosun.com/arc/outboundfeeds/rss/category/national/?outputType=xml",
-        "https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml"]),
+        "https://www.chosun.com/arc/outboundfeeds/rss/category/culture-life/?outputType=xml",
+        "https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml"], False),
     ("중앙일보", ("joongang.co.kr", "joins.com"), [
         "https://rss.joins.com/joins_news_list.xml",
-        "https://rss.joins.com/joins_life_list.xml"]),
+        "https://rss.joins.com/joins_life_list.xml"], False),
     ("동아일보", ("donga.com",), [
-        "https://rss.donga.com/national.xml",
-        "https://rss.donga.com/total.xml"]),
+        "https://rss.donga.com/national.xml", "https://rss.donga.com/health.xml",
+        "https://rss.donga.com/lifeinfo.xml", "https://rss.donga.com/inmul.xml",
+        "https://rss.donga.com/total.xml"], False),
     ("한겨레", ("hani.co.kr",), [
-        "https://www.hani.co.kr/rss/society/",
-        "https://www.hani.co.kr/rss/"]),
+        "https://www.hani.co.kr/rss/society/", "https://www.hani.co.kr/rss/"], False),
     ("경향신문", ("khan.co.kr",), [
         "https://www.khan.co.kr/rss/rssdata/society_news.xml",
-        "https://www.khan.co.kr/rss/rssdata/total_news.xml"]),
+        "https://www.khan.co.kr/rss/rssdata/people_news.xml",
+        "https://www.khan.co.kr/rss/rssdata/total_news.xml"], False),
     ("한국경제", ("hankyung.com",), [
-        "https://www.hankyung.com/feed/society",
-        "https://www.hankyung.com/feed/all-news"]),
+        "https://www.hankyung.com/feed/society", "https://www.hankyung.com/feed/all-news"], False),
     ("매일경제", ("mk.co.kr",), [
-        "https://www.mk.co.kr/rss/40300001/",
-        "https://www.mk.co.kr/rss/30000001/"]),
+        "https://www.mk.co.kr/rss/40300001/", "https://www.mk.co.kr/rss/30000001/"], False),
+    # 장애 전문 언론과 공공기관
+    ("에이블뉴스", ("ablenews.co.kr",), [
+        "https://www.ablenews.co.kr/rss/allArticle.xml",
+        "https://www.ablenews.co.kr/rss/S1N4.xml", "https://www.ablenews.co.kr/rss/S1N8.xml",
+        "https://www.ablenews.co.kr/rss/S1N9.xml", "https://www.ablenews.co.kr/rss/S1N11.xml",
+        "https://www.ablenews.co.kr/rss/S1N1.xml"], True),
+    ("비마이너", ("beminor.com",), ["https://www.beminor.com/rss/allArticle.xml"], True),
+    ("더인디고", ("theindigo.co.kr",), ["https://www.theindigo.co.kr/rss/allArticle.xml"], True),
+    ("웰페어뉴스", ("welfarenews.net",), ["https://www.welfarenews.net/rss/allArticle.xml"], False),
+    ("서울시 복지", ("news.seoul.go.kr",), [
+        "https://news.seoul.go.kr/welfare/archives/tag/%ec%9e%a5%ec%95%a0%ec%9d%b8/feed"], True),
 ]
+
 
 # 장애 관련으로 볼 낱말 ('장애' 하나만으로는 '서버 장애' 같은 기사가 섞여서 쓰지 않음)
 INCLUDE = re.compile(
@@ -62,7 +75,7 @@ TOPICS = [
 ]
 TOPIC_RE = [(k, re.compile(p)) for k, p in TOPICS]
 
-MAX_DAYS, MAX_ITEMS = 30, 150
+MAX_DAYS, MAX_ITEMS = 60, 400
 
 
 def clean(t):
@@ -124,7 +137,7 @@ def main():
         old = {"items": []}
     items = {i["u"]: i for i in old.get("items", []) if isinstance(i, dict) and i.get("u")}
     status = {}
-    for name, hosts, urls in SOURCES:
+    for name, hosts, urls, special in SOURCES:
         got, ok = 0, False
         for url in urls:
             try:
@@ -149,9 +162,11 @@ def main():
                 # 제목에 장애 낱말이 있거나, 요약에 서로 다른 장애 낱말이 2개 이상일 때만 (곁가지 기사 빼기)
                 if not title or EXCLUDE.search(title):
                     continue
-                if not INCLUDE.search(title) and len({m.group(0).replace(" ", "") for m in INCLUDE.finditer(desc)}) < 2:
+                if not special and not INCLUDE.search(title) and len({m.group(0).replace(" ", "") for m in INCLUDE.finditer(desc)}) < 2:
                     continue
                 d = when(f) or now
+                if d > now:
+                    d = now
                 if link not in items:
                     got += 1
                 items[link] = {"t": title, "u": link, "s": name, "d": d.strftime("%Y-%m-%dT%H:%M:%SZ"), "c": topic(text)}
