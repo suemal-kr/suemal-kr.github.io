@@ -25,7 +25,7 @@ policy = "; ".join([
     "img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/",
     "media-src 'self' blob: https://sldict.korean.go.kr",
     "font-src 'self' data:",
-    "connect-src 'self' " + MP + " https://storage.googleapis.com https://sldict.korean.go.kr "
+    "connect-src 'self' " + MP + " https://storage.googleapis.com/mediapipe-models/ "
     "https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com "
     "https://www.googleapis.com https://firebaseinstallations.googleapis.com "
     "https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/",

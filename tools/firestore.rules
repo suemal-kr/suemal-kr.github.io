@@ -64,6 +64,9 @@ service cloud.firestore {
         && request.resource.data.status in ['open', 'private']
         && request.resource.data.aName is string && request.resource.data.aName.size() <= 12
         && request.resource.data.words is list && request.resource.data.words.size() == 3
+        && request.resource.data.words[0] is string && request.resource.data.words[0].size() <= 60
+        && request.resource.data.words[1] is string && request.resource.data.words[1].size() <= 60
+        && request.resource.data.words[2] is string && request.resource.data.words[2].size() <= 60
         && request.resource.data.aScores.size() == 0
         && request.resource.data.bScores.size() == 0;
       allow update: if verified() && (
@@ -86,6 +89,9 @@ service cloud.firestore {
       allow create: if verified()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid', 'v', 'kind', 'mov', 'word', 'acc', 'f', 'createdMs'])
+        && request.resource.data.kind in ['follow', 'test', 'pvp', 'translate']
+        && request.resource.data.mov is string && request.resource.data.mov.size() <= 20
+        && request.resource.data.createdMs is int
         && request.resource.data.f is string && request.resource.data.f.size() < 3000
         && request.resource.data.word is string && request.resource.data.word.size() <= 40
         && request.resource.data.acc is int && request.resource.data.acc >= 0 && request.resource.data.acc <= 100;
@@ -96,14 +102,22 @@ service cloud.firestore {
     match /refs/{id} {
       allow read: if signedIn();
       allow create, update: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1'
+        && id.matches('MOV[0-9]{1,15}')
         && request.resource.data.keys().hasOnly(['j', 'by', 'word', 'at', 'v'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.word is string && request.resource.data.word.size() <= 40
+        && request.resource.data.at == request.time
         && request.resource.data.j is string && request.resource.data.j.size() < 200000;
       allow delete: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1';
     }
 
     match /refindex/{id} {
       allow read: if signedIn();
-      allow write: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1';
+      allow create, update: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1'
+        && id == 'all'
+        && request.resource.data.keys().hasOnly(['m'])
+        && request.resource.data.m is list && request.resource.data.m.size() <= 3000;
+      allow delete: if signedIn() && request.auth.uid == 'rlzeuNuXwlUdYNqjbGmSHVUq4cz1';
     }
   }
 }
