@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PtV+TbWvgWdUi4qSQYIgxYvXStZam5FhLTsHakLC4Fo=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com https://sldict.korean.go.kr https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AempiXJJBO0GAyNUV0HCreAvmTN82jnHZBAHXZ9oSeE=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com https://sldict.korean.go.kr https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <title>한국 수어 배우기</title>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://sldict.korean.go.kr">
@@ -120,6 +120,11 @@ header{padding:6px 2px 4px}
   <div id="xpToast" role="status" aria-live="polite" hidden></div>
   <div id="follow" hidden>
     <div id="fScoreRow"><b id="fScore"></b><div><div id="fTitle"></div><div class="small" id="fTips"></div></div></div>
+    <div id="rsAsk" hidden style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)">
+      <div><b>🔬 이번 동작으로 채점을 더 정확하게 만들어 주실래요?</b></div>
+      <div class="small" style="margin:4px 0 8px">방금 동작의 <b>손 관절 위치 숫자</b>와 낱말, 점수만 보태요. 영상·사진·얼굴은 보내지 않아요. 누르면 '정확도 개선 연구'에 참여하게 되고, 계정 창에서 언제든 끄거나 지울 수 있어요. (선택)</div>
+      <div class="row"><button id="rsYes" class="pri" type="button">보태기 (참여)</button><button id="rsNo" type="button">괜찮아요</button><span class="small" id="rsAskMsg"></span></div>
+    </div>
     <div id="fSide" hidden>
       <div><div class="small">정답 영상</div><video id="fRef" playsinline muted></video></div>
       <div><div class="small">내 동작 (상대가 보는 방향)</div><video id="fMe" playsinline muted></video></div>
@@ -542,6 +547,7 @@ header{position:relative}
           <input type="password" id="aPw2" autocomplete="new-password" minlength="6">
           <label class="chk"><input type="checkbox" id="aAge"> <span>만 14세 이상입니다. (필수)<br><span class="small">만 14세 미만은 가입할 수 없어요.</span></span></label>
           <label class="chk"><input type="checkbox" id="aPriv"> <span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
+          <label class="chk"><input type="checkbox" id="aRs"> <span>🔬 정확도 개선 연구에 참여할게요. (선택)<br><span class="small">따라 하기 때의 <b>손 관절 위치 숫자</b>와 낱말, 점수만 보태요. 영상·사진·얼굴·목소리는 모으지 않고, 만든 사람도 영상을 볼 수 없어요. 채점과 번역을 고치는 데만 쓰고, 최대 2년 보관해요. 참여하지 않아도 모든 기능을 똑같이 쓸 수 있고, 계정 창에서 언제든 끄거나 자료를 지울 수 있어요.</span></span></label>
           <details><summary>수집하는 정보 자세히 보기</summary><ul>
             <li>항목: 이메일, 비밀번호(암호화 저장), 학습 기록(즐겨찾기·하루 목표·따라 하기 정확도와 경험치 포함), '내 이름'에 쓴 이름, 랭킹 참가 시 닉네임과 티어·대전 기록(다른 이용자에게 공개)</li>
             <li>목적: 로그인과 여러 기기 간 학습 기록 동기화</li>
@@ -1393,7 +1399,7 @@ function showAcc(v,final){const e=$("acc");e.hidden=false;e.className=final?"fin
 function setF(score,title,tips){$("fScore").textContent=score;$("fTitle").textContent=title;$("fTips").textContent=tips||""}
 function resetFollow(){
   if(pvpPlay&&pvpPlay.started&&!pvpPlay.done){pvpScore({p:0,a:0,t:-1})}
-  fRun++;recF=null;liveRef=null;accEMA=null;$("acc").hidden=true;
+  fRun++;recF=null;liveRef=null;accEMA=null;$("acc").hidden=true;$("rsAsk").hidden=true;
   if(mr&&mr.state!=="inactive")try{mr.stop()}catch(e){}
   mr=null;$("cd").hidden=true;$("follow").hidden=true;$("followBtn").disabled=false;$("fAgain").hidden=false;$("fNext").hidden=true;
   for(const id of ["fRef","fMe"]){const v=$(id);v.pause();v.removeAttribute("src");v.load()}
@@ -1479,6 +1485,7 @@ async function startFollow0(test){
   if(rTwo!==mTwo)score=Math.round(score*0.97);
   liveRef=null;showAcc(score,true);
   saveSample(fPvp?"pvp":fTest?"test":"follow",w,me,score);
+  rsAskShow(fPvp?"pvp":fTest?"test":"follow",w,me,score);
   if(fPvp){
     // 빠르기 점수: 정확도 50% 이상일 때만, 정확도에 비례 (아무렇게나 빨리 움직이는 것 방지)
     const t=score>=50?firstHit:null,bonus=t!=null?Math.round(50*Math.max(0,1-t/recMs)*score/100):0,pts=score+bonus;
@@ -1843,6 +1850,7 @@ $("acctForm").onsubmit=async e=>{
     if(amode==="signup"){
       const c=await FB.A.createUserWithEmailAndPassword(FB.auth,email,pw);
       try{await FB.F.setDoc(FB.F.doc(FB.db,"users",c.user.uid),{app:"sueo",v:1,consent:{privacy:true,age14:true,termsVersion:TERMS_VER,at:FB.F.serverTimestamp()}},{merge:true})}catch(err){}
+      if($("aRs").checked){ex.research=[1,nowS(),TERMS_VER];saveEx()}
       try{await FB.A.sendEmailVerification(c.user,{url:location.origin+location.pathname})}catch(err){}
       amsg("가입했어요! 이메일로 보낸 인증 링크를 누르면 랭킹·대전도 할 수 있어요.","ok");
     }else{await FB.A.signInWithEmailAndPassword(FB.auth,email,pw);amsg("로그인했어요! 기록을 맞추고 있어요.","ok")}
@@ -2532,6 +2540,24 @@ async function saveSample(kind,w,me,acc){
   }catch(e){}
 }
 function renderRs(){$("rsOn").checked=rsOn()}
+/* 따라 하기가 끝난 뒤 연구 참여를 한 번 묻기 (처음 3번까지만, 숨기지 않고 결과 바로 아래에) */
+const RSASK="sueo-rsask";let rsPend=null;
+function rsAskShow(kind,w,me,score){
+  const box=$("rsAsk");box.hidden=true;$("rsAskMsg").textContent="";
+  if(rsOn()||!FB||!fbUser||kind==="pvp")return;
+  let n=0;try{n=parseInt(localStorage.getItem(RSASK)||"0")||0}catch(e){}
+  if(n>=3)return;
+  try{localStorage.setItem(RSASK,String(n+1))}catch(e){}
+  rsPend={kind,w,me,score};box.hidden=false;
+}
+$("rsYes").onclick=async()=>{
+  if(!verified()){$("rsAskMsg").textContent="이메일 인증을 먼저 해 주세요 (계정 창의 '인증 메일 다시 보내기').";return}
+  ex.research=[1,nowS(),TERMS_VER];saveEx();renderRs();
+  if(rsPend){const p=rsPend;rsPend=null;await saveSample(p.kind,p.w,p.me,p.score)}
+  $("rsAskMsg").textContent="고마워요! 참여를 켰어요. 계정 창에서 언제든 끌 수 있어요.";
+  setTimeout(()=>{$("rsAsk").hidden=true},2500);
+};
+$("rsNo").onclick=()=>{try{localStorage.setItem(RSASK,"99")}catch(e){}rsPend=null;$("rsAsk").hidden=true};
 $("rsOn").onchange=e=>{
   if(e.target.checked&&!verified()){e.target.checked=false;$("rsMsg").textContent="이메일 인증을 먼저 해 주세요 (위의 '인증 메일 다시 보내기').";return}ex.research=[e.target.checked?1:0,nowS(),e.target.checked?TERMS_VER:""];saveEx();$("rsMsg").textContent=e.target.checked?"참여해 주셔서 고마워요! 동의 시각이 기록됐어요.":"참여를 껐어요. 이제 자료를 모으지 않아요. 이미 모은 자료는 '내 연구 자료 지우기'로 지울 수 있어요."};
 $("rsDel").onclick=async()=>{
