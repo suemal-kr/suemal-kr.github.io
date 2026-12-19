@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4qD23AlRyMcuOO+KarTz56+hTilk1tN4a/h/oDlxrz8=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2OEUOjePP9Y4h4/k5SmHC0U/xGEanoj3BO110zNoca4=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <title>한국 수어 배우기</title>
 <meta name="description" content="기초 수어부터 1000여 개 낱말까지, 카메라로 따라 하며 배우는 한국 수어">
 <meta name="theme-color" content="#0071e3">
@@ -197,6 +197,14 @@ header{position:relative}
 #acctOut .row{margin-top:16px}
 #acctOut .row button{flex:1 1 140px}
 .linkbtn{border:0!important;background:none!important;color:var(--teal)!important;min-height:36px;padding:0;font-size:14px}
+#titleBtn{all:unset;cursor:pointer;border-radius:12px;outline-offset:4px}#titleBtn:focus-visible{outline:3px solid #2563eb}
+.newsHint{white-space:nowrap;opacity:.8}
+body.news main>*:not(header):not(#newsView):not(footer):not([role=dialog]):not([role=alertdialog]){display:none!important}
+body.news header>*:not(h1):not(#acctBtn):not(#admBtn):not(#subTxt){display:none!important}
+#newsView{margin-top:14px}#newsChips{gap:6px;margin-bottom:10px}#newsChips button[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
+#newsList{list-style:none;padding:0;margin:0}#newsList li{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.08)}
+#newsList .ni{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:rgba(37,99,235,.1)}
+#newsList a{font-weight:600;color:inherit;text-decoration:none;line-height:1.4}#newsList a:hover{text-decoration:underline}
 #maint{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:var(--bg,#fff);text-align:center}#maint[hidden],#maintBadge[hidden]{display:none}#maint h2{margin:8px 0}#maint .big{font-size:56px}#maintBadge{font-size:12px;padding:2px 8px;border-radius:99px;background:#fde68a;color:#7c2d12;margin-left:6px;vertical-align:middle}
 #welcome{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55)}
 #welcome[hidden]{display:none}
@@ -456,8 +464,8 @@ body[data-fr="f3"] .wc .w,.fr-f3{border:3px solid transparent!important;backgrou
 <header>
   <button id="admBtn" type="button" hidden>🛠 관리자</button>
   <button id="acctBtn" aria-label="로그인">로그인</button>
-  <h1>한국 수어 배우기<span id="maintBadge" hidden>🛠 점검 중 · 나만 접속</span></h1>
-  <div class="small">기초 수어부터 1000여 개 낱말까지</div>
+  <h1><button id="titleBtn" type="button" aria-pressed="false" title="눌러서 장애 이슈 뉴스 보기">한국 수어 배우기</button><span id="maintBadge" hidden>🛠 점검 중 · 나만 접속</span></h1>
+  <div class="small" id="subTxt">기초 수어부터 1000여 개 낱말까지 · <span class="newsHint">📰 제목을 누르면 장애 뉴스</span></div>
   <div id="prog"><i id="progFill"></i></div>
   <div class="small" id="progTxt"></div>
   <div id="lvCard">
@@ -474,6 +482,12 @@ body[data-fr="f3"] .wc .w,.fr-f3{border:3px solid transparent!important;backgrou
   </div>
   <div class="small" id="syncState" aria-live="polite"></div>
 </header>
+
+<section id="newsView" class="card" hidden aria-live="polite">
+  <div id="newsChips" class="row" role="group" aria-label="주제 고르기"></div>
+  <ol id="newsList"></ol>
+  <p class="small" id="newsFoot"></p>
+</section>
 
 <section id="practice" hidden aria-live="polite">
   <div id="pTop">
@@ -765,6 +779,7 @@ body[data-fr="f3"] .wc .w,.fr-f3{border:3px solid transparent!important;backgrou
         <li>'실시간 번역'은 카메라 영상 속 손 위치를 기기 안에서만 번역 기준 자료('AI 가르치기'로 모인 익명 동작)와 비교하며, 영상과 손 위치를 저장하거나 보내지 않습니다. 번역 결과는 연습용 참고 자료이며 정확하지 않을 수 있습니다.</li>
         <li>'따라 하기 (정확도)'를 누르면 몇 초 동안 이용자의 동작을 녹화해 정답 영상과 나란히 다시 보여주고, 손 모양·움직임·손 개수를 정답 자료와 비교해 정확도(%)를 냅니다. 이 녹화와 손 모양 정보는 기기의 메모리 안에서만 쓰이고, 파일로 저장하거나 외부로 보내지 않으며, 결과 창을 닫거나 다른 단어로 넘어가면 지워집니다. 계정에는 정확도 숫자와 그날 받은 경험치만 저장됩니다.</li>
         <li>앱은 동작에 필요한 자료를 외부에서 불러옵니다: 수어 영상(국립국어원), 손 인식 프로그램(jsDelivr, Google), 로그인·저장(Google Firebase), QR 그리기 프로그램(jsDelivr), 사람이 아닌 프로그램의 접근을 막는 보안 확인(Google reCAPTCHA, Firebase 앱 체크). 이때 해당 서비스에 이용자의 접속 정보(IP 주소 등)가 전달될 수 있습니다. 보안 확인은 Google이 기기와 브라우저 정보를 살펴 자동으로 하며, 그 정보는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>과 <a href="https://policies.google.com/terms" target="_blank" rel="noopener">서비스 약관</a>에 따라 처리됩니다.</li>
+        <li>제목을 눌러 여는 '장애 이슈 뉴스'는 언론사가 공개한 RSS에서 모은 기사 제목·언론사·날짜·링크만 보여 주며, 기사 본문과 사진은 가져오지 않습니다. 기사를 누르면 해당 언론사 누리집으로 이동하고, 그곳의 이용약관과 개인정보 처리방침이 적용됩니다. 뉴스를 보는 것만으로는 이용자 정보를 모으지 않습니다.</li>
       </ul>
       <h3>제5조 (이용자의 의무)</h3>
       <ul>
@@ -2076,6 +2091,37 @@ function maintRender(){
 (async()=>{try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB_CONFIG.projectId}/databases/(default)/documents/cfg/site?key=${FB_CONFIG.apiKey}`,{cache:"no-store"});
   if(r.ok){const j=await r.json();MAINT=!!(j.fields&&j.fields.maint&&j.fields.maint.booleanValue);maintRender();if(MAINT&&!FB)loadFB().catch(()=>{})}}catch(e){}})();
 $("maintIn").onclick=()=>{maintPeek=true;maintRender();$("acct").hidden=false;renderAcct();if(!FB)loadFB().catch(()=>{})};
+/* 장애 이슈 뉴스: 제목을 누르면 바뀜. news.json(제목·언론사·날짜·링크만)은 GitHub Actions가 3시간마다 언론사 RSS에서 모음 */
+const NTOPIC={all:["📰","전체"],sign:["🤟","수어·청각"],move:["🦽","이동권"],see:["🦯","시각"],dev:["🧩","발달"],edu:["🏫","교육"],job:["💼","일자리"],sport:["🏅","체육"],right:["⚖️","권리·차별"],care:["🩺","복지·의료"],etc:["📰","그 밖의 소식"]};
+let NEWS=null,newsAt=0,newsF="all",newsOn=false;
+const SUB0=$("subTxt").innerHTML;
+function newsToggle(on=!newsOn){
+  newsOn=on;document.body.classList.toggle("news",on);$("newsView").hidden=!on;
+  $("titleBtn").textContent=on?"📰 장애 이슈 뉴스":"한국 수어 배우기";$("titleBtn").setAttribute("aria-pressed",on);
+  $("titleBtn").title=on?"눌러서 수어 배우기로 돌아가기":"눌러서 장애 이슈 뉴스 보기";
+  if(on){$("subTxt").textContent="제목을 다시 누르면 수어 배우기로 돌아가요";window.scrollTo(0,0);newsLoad()}else $("subTxt").innerHTML=SUB0;
+}
+async function newsLoad(){
+  if(NEWS&&Date.now()-newsAt<6e5)return newsRender();
+  $("newsList").innerHTML='<li class="small">뉴스를 불러오는 중…</li>';
+  try{const r=await fetch("news.json",{cache:"no-cache"});if(!r.ok)throw 0;NEWS=await r.json();newsAt=Date.now()}
+  catch(e){if(!NEWS){$("newsList").innerHTML='<li class="small">아직 모은 뉴스가 없거나 불러오지 못했어요. 잠시 뒤에 다시 눌러 주세요.</li>';$("newsChips").innerHTML="";return}}
+  newsRender();
+}
+const okUrl=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch(e){return ""}};
+const agoTxt=d=>{const m=(Date.now()-new Date(d))/6e4;return m<60?Math.max(1,m|0)+"분 전":m<1440?(m/60|0)+"시간 전":m<10080?(m/1440|0)+"일 전":new Date(d).toLocaleDateString("ko-KR",{month:"long",day:"numeric"})};
+function newsRender(){
+  const all=(NEWS&&Array.isArray(NEWS.items)?NEWS.items:[]).filter(i=>i&&okUrl(i.u)&&typeof i.t==="string");
+  const cnt={};for(const i of all)cnt[i.c]=(cnt[i.c]||0)+1;
+  if(newsF!=="all"&&!cnt[newsF])newsF="all";
+  $("newsChips").innerHTML=Object.keys(NTOPIC).filter(k=>k==="all"?all.length:cnt[k]).map(k=>`<button type="button" data-c="${k}" aria-pressed="${k===newsF}">${NTOPIC[k][0]} ${NTOPIC[k][1]} ${k==="all"?all.length:cnt[k]}</button>`).join("");
+  const list=all.filter(i=>newsF==="all"||i.c===newsF);
+  $("newsList").innerHTML=list.map(i=>{const t=NTOPIC[i.c]||NTOPIC.etc;return `<li><span class="ni" role="img" aria-label="${esc(t[1])}">${t[0]}</span><div><a href="${esc(okUrl(i.u))}" target="_blank" rel="noopener noreferrer">${esc(i.t)}</a><div class="small">${esc(i.s||"")} · ${esc(agoTxt(i.d))}</div></div></li>`}).join("")||'<li class="small">최근 30일 동안 모은 장애 관련 뉴스가 아직 없어요.</li>';
+  const miss=Object.entries(NEWS&&NEWS.src||{}).filter(([,v])=>v==="x").map(([k])=>k);
+  $("newsFoot").textContent=`조선일보·중앙일보·동아일보·한겨레·경향신문·한국경제·매일경제가 공개한 RSS에서 장애 관련 기사의 제목과 링크만 3시간마다 모아요. 기사와 사진의 저작권은 각 언론사에 있고, 제목을 누르면 언론사 누리집에서 열려요.${NEWS&&NEWS.at?" 마지막으로 모은 때: "+agoTxt(NEWS.at)+".":""}${miss.length?" 지금 못 가져온 곳: "+miss.join(", ")+".":""} 그림은 주제를 나타내는 기호예요.`;
+}
+$("titleBtn").onclick=()=>newsToggle();
+$("newsChips").onclick=e=>{const b=e.target.closest("button[data-c]");if(b){newsF=b.dataset.c;newsRender()}};
 const localStorageFlag=()=>{try{return localStorage.getItem("sueo-fb-in")==="1"}catch(e){return false}};
 const AUTH_ERR={
   "auth/invalid-email":"이메일 주소 형식이 맞지 않아요.",
@@ -3314,6 +3360,7 @@ $("welcome").addEventListener("keydown",e=>{if(e.key==="Escape")wcClose();else i
 const ARENA=["pvp","rank","friend"],GROUP={talk:["talk","tips"]};
 let arenaSub="pvp";
 function goTab(t){
+  if(document.body.classList.contains("news"))newsToggle(false);
   const top=ARENA.includes(t)?"pvp":t;if(top==="pvp")arenaSub=t;
   const show=new Set(top==="pvp"?[t]:GROUP[top]||[top]);
   for(const x of $("tabs").children)x.setAttribute("aria-selected",x.dataset.t===top);

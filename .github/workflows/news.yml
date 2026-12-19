@@ -1,0 +1,33 @@
+name: 장애 뉴스 모으기
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/news.py, .github/workflows/news.yml]
+permissions:
+  contents: write
+  pages: write
+concurrency: news
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 뉴스 모으기
+        run: python3 tools/news.py
+      - name: 바뀌었으면 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f news.json ] || exit 0
+          git add news.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="suemal-kr" -c user.email="suemal-kr@users.noreply.github.com" commit -qm "장애 뉴스 갱신"
+          git push -q origin HEAD:main
+          git push -q -f origin HEAD:gh-pages
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
