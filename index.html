@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LKIEBMattDuuC8IFnb7+GC5FlnvAq+T21U8gZrriNi0=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TL5TR+nX1axaX/QRUHmhpCrXh1fXgM+KdQykA1u4rC0=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <title>한국 수어 배우기</title>
 <meta name="description" content="기초 수어부터 1000여 개 낱말까지, 카메라로 따라 하며 배우는 한국 수어">
 <meta name="theme-color" content="#0071e3">
@@ -177,7 +177,8 @@ header{position:relative}
 #ownRun[hidden]{display:none}
 #banBox{margin:12px 0;padding:12px;border-radius:12px;background:rgba(255,59,48,.10)}
 #nickBox{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft,rgba(0,113,227,.08))}#nickBox.need{outline:2px solid #0071e3}#acctOut #nickSave{flex:0 0 auto;padding-inline:22px}#nickIn{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-#acctBox.lock #acctSyncNow,#acctBox.lock #rsBox,#acctBox.lock #acctSyncInfo{display:none}
+#arena{gap:6px;margin:12px 0}#arena button{min-height:38px;padding:0 14px;font-size:15px}#arena button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+#acctBox.lock #rsBox,#acctBox.lock #acctSyncInfo{display:none}
 #acctBox{width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);color:var(--ink);border-radius:18px;padding:24px}
 #acctBox h2{font-size:24px;margin:0 0 4px}
 #acctTabs{display:flex;gap:8px;margin:16px 0 8px}
@@ -515,14 +516,10 @@ button:active:not(:disabled){transform:scale(.96)}
   <button role="tab" data-t="learn" aria-selected="true">배우기</button>
   <button role="tab" data-t="study" aria-selected="false">📈 맞춤 학습</button>
   <button role="tab" data-t="quiz" aria-selected="false">퀴즈</button>
-  <button role="tab" data-t="name" aria-selected="false">내 이름</button>
-  <button role="tab" data-t="sent" aria-selected="false">💬 내 문장</button>
-  <button role="tab" data-t="talk" aria-selected="false">대화 연습</button>
-  <button role="tab" data-t="tips" aria-selected="false">만났을 때 예절</button>
+  <button role="tab" data-t="sent" aria-selected="false">💬 내 문장·이름</button>
+  <button role="tab" data-t="talk" aria-selected="false">🤝 대화·예절</button>
   <button role="tab" data-t="tr" aria-selected="false">🗣️ 실시간 번역</button>
-  <button role="tab" data-t="pvp" aria-selected="false">⚔️ 대전</button>
-  <button role="tab" data-t="rank" aria-selected="false">🏆 랭킹</button>
-  <button role="tab" data-t="friend" aria-selected="false">👫 친구</button>
+  <button role="tab" data-t="pvp" aria-selected="false">⚔️ 대전·친구</button>
   <button role="tab" data-t="shop" aria-selected="false">🎨 꾸미기</button>
 </nav>
 
@@ -599,14 +596,14 @@ button:active:not(:disabled){transform:scale(.96)}
     <div class="row" style="margin-top:8px"><button id="t2Play">처음부터</button><button id="t2Slow">느리게 0.5배</button></div>
   </div>
 </section>
+<nav id="arena" class="row" hidden><button data-s="pvp" aria-pressed="true">⚔️ 대전</button><button data-s="rank" aria-pressed="false">🏆 랭킹</button><button data-s="friend" aria-pressed="false">👫 친구</button></nav>
 <section class="panel card" id="p-pvp" hidden>
   <h2>⚔️ 1:1 대전 (PvP)</h2>
   <p class="small">같은 수어를 누가 더 <b>빨리, 정확하게</b> 하나 겨뤄요. 단어 3개(3라운드)로, 라운드마다 <b>정확도(%) + 빠르기 점수</b>(정확도 75%에 빨리 닿을수록 최대 +50)를 받아요. 합계가 높은 사람이 이겨요. 정답 자료(🎯)가 있는 낱말로만 겨뤄요. 정답 영상은 볼 수 없고 라운드마다 한 번만 할 수 있어요.<br>이기면 SP(수어 점수)가 올라 티어가 오르고, 경험치도 받아요 (승리 +60, 무승부 +30, 패배 +15).</p>
   <div id="pvRec" class="small"></div>
-  <div id="pvNeedNick" class="small" hidden>빠른 대전은 랭킹에 참가해야 할 수 있어요. '🏆 랭킹' 탭에서 '랭킹 참가'를 눌러 주세요. 친구와 하는 친선 대전은 참가하지 않아도 돼요.</div>
+  <div id="pvNeedNick" class="small" hidden>랭킹에서 빠져 있어서 빠른 대전을 할 수 없어요. '🏆 랭킹'에서 '다시 참가'를 누르면 돼요. 친구와 하는 친선 대전은 그대로 할 수 있어요.</div>
   <div id="pvLobby">
-    <div class="row" style="margin:10px 0"><button id="pvQuick" class="pri">⚡ 빠른 대전 찾기</button><button id="pvMake">👥 친구랑 대전 (코드 만들기)</button></div>
-    <div class="row" style="flex-wrap:nowrap"><input id="pvCode" maxlength="6" autocomplete="off" placeholder="친구 코드 6자리" style="flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-transform:uppercase"><button id="pvJoin">코드로 들어가기</button></div>
+    <div class="row" style="margin:10px 0"><button id="pvQuick" class="pri">⚡ 빠른 대전 찾기</button></div>
   </div>
   <div class="small" id="pvMsg" aria-live="polite"></div>
   <div id="pvMatch" hidden>
@@ -618,10 +615,10 @@ button:active:not(:disabled){transform:scale(.96)}
 </section>
 <section class="panel card" id="p-rank" hidden>
   <h2>🏆 랭킹 (경쟁전)</h2>
-  <p class="small">⚔️ 대전으로 SP(수어 점수)를 모아 티어를 올리고, 경험치로도 순위를 겨뤄요. 시험(정확도 75% 이상)을 통과하고 정확하게 따라 할수록 경험치가 많이 쌓여요. 참가는 선택이고, 별명·레벨·경험치만 다른 이용자에게 보여요.</p>
+  <p class="small">⚔️ 대전으로 SP(수어 점수)를 모아 티어를 올리고, 경험치로도 순위를 겨뤄요. 시험(정확도 75% 이상)을 통과하고 정확하게 따라 할수록 경험치가 많이 쌓여요. 별명을 정하면 자동으로 참가되고, 별명·레벨·경험치만 다른 이용자에게 보여요. 원하지 않으면 '랭킹에서 빠지기'를 누르면 돼요.</p>
   <div id="rkMe"></div>
   <div id="rkJoin">
-    <div class="row" style="flex-wrap:nowrap;align-items:center"><span class="small" id="rkAs" style="flex:1"></span><button id="rkJoinBtn" class="pri">랭킹 참가</button></div>
+    <div class="row" style="flex-wrap:nowrap;align-items:center"><span class="small" id="rkAs" style="flex:1"></span><button id="rkJoinBtn" class="pri">다시 참가</button></div>
   </div>
   <div class="small" id="rkMsg" aria-live="polite"></div>
   <div class="row" style="margin:8px 0"><button id="rkRefresh">새로고침</button><button id="rkLeave" hidden>랭킹에서 빠지기</button></div>
@@ -695,7 +692,7 @@ button:active:not(:disabled){transform:scale(.96)}
   <div id="termsBox">
     <div id="termsHead">
       <h2 id="termsTitle">이용약관</h2>
-      <div class="small">한국 수어 배우기 · 만든 사람 백도현 · 시행일 2026년 12월 19일 (20판)</div>
+      <div class="small">한국 수어 배우기 · 만든 사람 백도현 · 시행일 2026년 12월 19일 (21판)</div>
       <button id="lawOpen1" style="margin-top:10px;min-height:36px;font-size:14px">이 약관은 어떤 법에 근거했나요?</button>
     </div>
     <div id="termsBody">
@@ -721,10 +718,10 @@ button:active:not(:disabled){transform:scale(.96)}
         <li>회원가입 뒤 이메일 인증을 마쳐야 앱을 이용할 수 있습니다. 가짜 계정과 다른 사람 이메일로 가입하는 것을 막기 위해서입니다.</li>
         <li>회원은 언제든 '회원 탈퇴'로 계정과 저장된 기록을 지울 수 있습니다.</li>
         <li>만든 사람은 서비스 운영(부정 이용 확인, 신고·문의 처리)을 위해서만 관리자 화면에서 회원별 이용 현황(별명, 익힌 낱말 수, 레벨, 마지막 이용 시각, 동의한 약관 판, 연구 참여 여부, 이용 정지 여부)을 볼 수 있습니다. 이메일, 비밀번호, '내 이름'에 쓴 이름, 카메라 영상은 이 화면에 나오지 않습니다.</li>
-        <li>'랭킹'에 참가하면(선택) 내 별명과 레벨, 경험치, 수어 점수(SP)·티어, 대전 승수가 로그인한 다른 이용자에게 공개됩니다. '랭킹에서 빠지기'로 언제든 지울 수 있고, 탈퇴하면 함께 지워집니다. 별명에는 실명·연락처 같은 개인정보나 욕설을 쓸 수 없습니다.</li>
+        <li>별명을 정하면 '랭킹'에 자동으로 참가되어 내 별명과 레벨, 경험치, 수어 점수(SP)·티어, 대전 승수가 로그인한 다른 이용자에게 공개됩니다. 원하지 않으면 '랭킹에서 빠지기'로 언제든 빠지고 지울 수 있으며(빠진 뒤에는 다시 참가하기 전까지 공개되지 않음), 탈퇴하면 함께 지워집니다. 별명에는 실명·연락처 같은 개인정보나 욕설을 쓸 수 없습니다.</li>
         <li>'친구'(선택)를 쓰면 친구 코드와 내 별명·얼굴·칭호가 저장되어, 코드를 아는 로그인한 이용자와 친구에게 보입니다. 친구 신청·친구 관계는 친구를 삭제하거나 탈퇴할 때까지 보관하고, 탈퇴하면 친구 코드와 함께 지웁니다. 친구끼리 하는 친선 대전은 랭킹 SP와 승수에 반영되지 않습니다.</li>
         <li>코인은 앱 안에서 공부한 만큼(경험치 3마다 1개) 쌓이는 무료 점수이며, 돈으로 사거나 돈·물건으로 바꿀 수 없고 꾸미기 아이템 뽑기에만 씁니다. 뽑기 확률은 '꾸미기' 탭에 공개합니다. 기록을 초기화하거나 탈퇴하면 코인과 아이템도 사라집니다.</li>
-        <li>'대전'(선택, 랭킹 참가자만)을 하면 상대에게 내 별명과 라운드별 점수(정확도·빠르기)가 보이고, 대전 결과(승·무·패와 점수)가 양쪽 기록에 남습니다. 카메라 영상은 상대에게 보내지 않습니다. 탈퇴하면 내가 참여한 대전 자료도 지워집니다.</li>
+        <li>'대전'(선택, 빠른 대전은 랭킹 참가자만)을 하면 상대에게 내 별명과 라운드별 점수(정확도·빠르기)가 보이고, 대전 결과(승·무·패와 점수)가 양쪽 기록에 남습니다. 카메라 영상은 상대에게 보내지 않습니다. 탈퇴하면 내가 참여한 대전 자료도 지워집니다.</li>
         <li>학습 기록과 '내 이름' 탭에 쓴 이름은 계정과, 빠른 이용을 위해 로그인한 기기의 브라우저에 함께 저장됩니다. 로그아웃하면 그 기기에 남은 기록은 지워지고 계정에는 남습니다. '기록 초기화'를 누르면 계정의 학습 기록도 함께 지워집니다.</li>
         <li><b>만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없습니다.</b> 카메라 영상과 '따라 하기' 녹화는 이용자 기기 안에서만 처리되고 서버나 다른 사람에게 보내지지 않으며, 만든 사람에게도 영상을 보거나 받을 수 있는 기능이 없습니다. 만든 사람은 앞으로도 이용자의 별도 동의 없이 영상을 모으거나 보는 기능을 만들지 않습니다.</li>
         <li>'카메라 켜기'를 누르면 카메라 영상이 화면에 표시되고 손 모양 인식에 쓰이지만, 저장하거나 외부로 보내지 않습니다. 카메라는 이용자가 직접 켤 때만 작동하고, '카메라 끄기'로 언제든 끌 수 있습니다.</li>
@@ -760,7 +757,7 @@ button:active:not(:disabled){transform:scale(.96)}
       <h3>제10조 (문의)</h3>
       <p>앱이나 약관에 관한 문의, 저작권 관련 연락은 만든 사람의 이메일(jeongwonsin89@gmail.com)로 보내 주세요.</p>
       <h3>부칙</h3>
-      <p>이 약관은 2026년 12월 19일부터 시행합니다. (20판: 친구·친선 대전, 코인과 꾸미기 뽑기(확률 공개, 유료 아님), 맞춤 학습을 넣고, 랭킹·대전 이름을 따로 정하지 않고 가입할 때 정한 별명을 쓰도록 했습니다. 19판: 처음 시작할 때 한글 별명을 정하도록 하고, 별명을 처리하는 정보와 관리자 화면에 넣었습니다. 18판: 이메일 인증을 마쳐야 앱을 쓸 수 있도록 하고, 만든 사람이 운영 목적으로 회원별 이용 현황을 볼 수 있다는 것과 이용 정지 절차를 넣었습니다. 17판: 따라 하기 정확도를 국립국어원 영상에서 뽑은 자료 대신 만든 사람이 직접 만든 정답 자료와 비교하도록 바꾸고, 손 모양·움직임·손 개수를 나눠 보여 줍니다. 16판: 회원가입과 다시 동의하는 화면에 '모두 동의하기'를 넣고, 학습 자료(정확도 개선 연구) 수집·이용 동의를 선택 항목으로 함께 묻습니다. 15판: 사람이 아닌 프로그램의 접근을 막는 보안 확인(Google reCAPTCHA)을 추가했습니다. 14판: 만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없다는 내용을 넣었습니다. 이전 판까지: 로그인해야 이용할 수 있도록 바꾸고, 레벨·경험치, 따라 하기 정확도, '할 수 있어요' 시험, 선택 참가 랭킹과 1:1 대전·수어 별자리 티어, 실시간 번역, 선택 동의 연구 참여를 추가했으며, '다른 기기로 기록 옮기기'를 없앴습니다.)</p>
+      <p>이 약관은 2026년 12월 19일부터 시행합니다. (21판: 별명을 정하면 랭킹에 자동으로 참가하고 원하지 않으면 빠질 수 있도록 바꾸었습니다. 20판: 친구·친선 대전, 코인과 꾸미기 뽑기(확률 공개, 유료 아님), 맞춤 학습을 넣고, 랭킹·대전 이름을 따로 정하지 않고 가입할 때 정한 별명을 쓰도록 했습니다. 19판: 처음 시작할 때 한글 별명을 정하도록 하고, 별명을 처리하는 정보와 관리자 화면에 넣었습니다. 18판: 이메일 인증을 마쳐야 앱을 쓸 수 있도록 하고, 만든 사람이 운영 목적으로 회원별 이용 현황을 볼 수 있다는 것과 이용 정지 절차를 넣었습니다. 17판: 따라 하기 정확도를 국립국어원 영상에서 뽑은 자료 대신 만든 사람이 직접 만든 정답 자료와 비교하도록 바꾸고, 손 모양·움직임·손 개수를 나눠 보여 줍니다. 16판: 회원가입과 다시 동의하는 화면에 '모두 동의하기'를 넣고, 학습 자료(정확도 개선 연구) 수집·이용 동의를 선택 항목으로 함께 묻습니다. 15판: 사람이 아닌 프로그램의 접근을 막는 보안 확인(Google reCAPTCHA)을 추가했습니다. 14판: 만든 사람을 포함해 누구도 이용자의 카메라 영상을 볼 수 없다는 내용을 넣었습니다. 이전 판까지: 로그인해야 이용할 수 있도록 바꾸고, 레벨·경험치, 따라 하기 정확도, '할 수 있어요' 시험, 선택 참가 랭킹과 1:1 대전·수어 별자리 티어, 실시간 번역, 선택 동의 연구 참여를 추가했으며, '다른 기기로 기록 옮기기'를 없앴습니다.)</p>
     </div>
     <div id="termsFoot">
       <div id="tConsentMore">
@@ -843,7 +840,7 @@ button:active:not(:disabled){transform:scale(.96)}
           <label class="chk"><input type="checkbox" id="aPriv"> <span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
           <label class="chk"><input type="checkbox" id="aRs"> <span>🔬 학습 자료(정확도 개선 연구) 수집·이용에 동의합니다. (선택)<br><span class="small">따라 하기 때의 <b>손 관절 위치 숫자</b>와 낱말, 점수만 보태요. 영상·사진·얼굴·목소리는 모으지 않고, 만든 사람도 영상을 볼 수 없어요. 채점과 번역을 고치는 데만 쓰고, 최대 2년 보관해요. 참여하지 않아도 모든 기능을 똑같이 쓸 수 있고, 계정 창에서 언제든 끄거나 자료를 지울 수 있어요.</span></span></label>
           <details><summary>수집하는 정보 자세히 보기</summary><ul>
-            <li>항목: 이메일, 비밀번호(암호화 저장), 학습 기록(즐겨찾기·하루 목표·따라 하기 정확도와 경험치 포함), '내 이름'에 쓴 이름, 랭킹 참가 시 별명과 티어·대전 기록(다른 이용자에게 공개)</li>
+            <li>항목: 이메일, 비밀번호(암호화 저장), 학습 기록(즐겨찾기·하루 목표·따라 하기 정확도와 경험치 포함), '내 이름'에 쓴 이름, 별명과 랭킹 정보(레벨·티어·대전 승수, 다른 이용자에게 공개되며 '랭킹에서 빠지기'로 끌 수 있음)</li>
             <li>목적: 로그인과 여러 기기 간 학습 기록 동기화, 서비스 운영(부정 이용 확인·문의 처리)</li>
             <li>보유 기간: 회원 탈퇴 시까지 (탈퇴하면 바로 삭제)</li>
             <li>보관 장소: Google Firebase (미국 등 국외 서버를 포함할 수 있음)</li>
@@ -863,7 +860,6 @@ button:active:not(:disabled){transform:scale(.96)}
       <div id="vfBox" class="small" hidden>📧 <b>이메일 인증을 해야 앱을 쓸 수 있어요.</b> 가입할 때 보낸 메일의 링크를 누르고 '인증했어요'를 눌러 주세요. 메일이 안 보이면 스팸함을 보거나 다시 보내기를 눌러요 (가짜 계정을 막기 위해서예요).
         <div class="row" style="margin-top:6px"><button id="vfSend" type="button">인증 메일 다시 보내기</button><button id="vfDone" type="button" class="pri">인증했어요</button></div></div>
       <div class="row">
-        <button class="pri" id="acctSyncNow">지금 동기화</button>
         <button id="acctLogout">로그아웃</button>
       </div>
       <div id="rsBox">
@@ -1899,7 +1895,7 @@ try{$("nameIn").value=localStorage.getItem(NSKEY)||""}catch(e){}
 renderName();
 
 /* ---------- 이용약관 · 동의 기록 ---------- */
-const TERMS_VER="2026-12-19 (20판)";
+const TERMS_VER="2026-12-19 (21판)";
 const TKEY="ksl-learn-terms-v1",RKEY="ksl-learn-consent";
 let consent=null;try{consent=JSON.parse(localStorage.getItem(RKEY))}catch(e){}
 let agreed=!!(consent&&consent.version===TERMS_VER),gateHook=null;
@@ -2182,7 +2178,6 @@ $("acctReset").onclick=async()=>{
   try{await loadFB();await FB.A.sendPasswordResetEmail(FB.auth,email);amsg("비밀번호 재설정 메일을 보냈어요. 메일함(스팸함도)을 확인해 주세요.","ok")}
   catch(err){amsg(errMsg(err),"err")}
 };
-$("acctSyncNow").onclick=async()=>{amsg("동기화하는 중…");await pullMerge();amsg("동기화했어요.","ok")};
 $("acctLogout").onclick=async()=>{
   try{clearTimeout(pushT);await pushNow();await FB.A.signOut(FB.auth);clearLocal();setMode("login");amsg("로그아웃했어요. 기록은 계정에 저장되어 있어요.","ok")}
   catch(err){amsg(errMsg(err),"err")}};
@@ -2254,7 +2249,7 @@ $("qrSave").onclick=()=>{
 $("rkTiers").innerHTML=RANKS.map(t=>`${t[0]} ${t[1]} 1·2·3`).join(" → ")+" → ☀️ 태양<br>대전에서 이기면 SP(수어 점수) +20~28, 비기면 +3, 지면 −12~−18. 100 SP마다 한 단계 올라가요. 크게 이길수록 더 많이 오르고, 아깝게 지면 덜 떨어져요."+"<br>🏆 1~3위는 메달이 붙어요.";
 let rkSort="rr";
 const BAD=["시발","씨발","ㅅㅂ","병신","ㅂㅅ","좆","존나","개새","새끼","미친","fuck","shit","bitch","sex","섹스","admin","운영자","관리자"];
-const rankOn=()=>Array.isArray(ex.rank)&&ex.rank[0]===1&&!!myNick();
+const rankOn=()=>!!myNick()&&!(Array.isArray(ex.rank)&&ex.rank[0]===0); // 별명이 있으면 자동 참가, '빠지기'를 누른 사람만 제외
 /* 랭킹 올리기: 서버 규칙상 30초에 한 번만 → 너무 잦으면 잠시 뒤 한 번에 올림 */
 let rkLast=0,rkTimer=null;
 async function pushRank(){
@@ -2273,7 +2268,7 @@ function renderRank(){
   $("rkMe").innerHTML=`<span class="tier">${t.icon}</span><div style="flex:1"><b>${t.name}</b> · ${R.rr} SP<div class="small">${on?esc(myNick())+" · ":""}${W}승 ${D}무 ${L}패 · Lv.${i.L} · 경험치 ${i.xp.toLocaleString("en")}${on?(rkMine?` · 내 순위 ${rkMine}위`:""):" · 아직 랭킹에 참가하지 않았어요"}</div>${t.need?`<div class="rrbar"><i style="width:${t.into}%"></i></div><div class="small">다음 단계까지 ${t.need-t.into} SP</div>`:""}</div>`;
   for(const x of $("rkSortBox").children)x.setAttribute("aria-pressed",x.dataset.s===rkSort);
   $("rkJoin").hidden=on;$("rkLeave").hidden=!on;
-  $("rkAs").innerHTML=myNick()?`랭킹에는 내 별명 <b>${esc(myNick())}</b>(으)로 보여요.`:"먼저 '내 계정'에서 별명을 정해 주세요.";
+  $("rkAs").innerHTML=myNick()?`랭킹에서 빠져 있어요. 다시 참가하면 내 별명 <b>${esc(myNick())}</b>(으)로 보여요.`:"먼저 '내 계정'에서 별명을 정해 주세요.";
   const medal=["🥇","🥈","🥉"];
   $("rkList").innerHTML=rkRows.length?rkRows.map((r,k)=>{const tt=rankOf(r.rr|0);return `<li class="${fbUser&&r.id===fbUser.uid?"me":""}"><span class="no">${medal[k]||k+1}</span><span title="${tt.name}">${tt.icon}</span><span class="nm">${esc(r.name||"?")}<span class="small" style="display:block;font-weight:400">${tt.name}${r.w?` · ${r.w|0}승`:""}</span></span><span class="xp">${rkSort==="rr"?`${r.rr|0} SP`:`${(r.xp|0).toLocaleString("en")} XP`}<br>Lv.${r.lv|0}</span></li>`}).join(""):'<li class="small" style="display:block">아직 랭킹에 아무도 없어요. 첫 번째로 참가해 보세요!</li>';
 }
@@ -2328,7 +2323,7 @@ async function pickPvpWords(){
 function pvReady(fr){
   if(!FB||!fbUser){pmsg("로그인해야 대전할 수 있어요.","err");return false}
   if(needVerify(pmsg))return false;
-  if(!fr&&!rankOn()){$("pvNeedNick").hidden=false;pmsg("빠른 대전은 랭킹에 참가해야 할 수 있어요.","err");return false}
+  if(!fr&&!rankOn()){$("pvNeedNick").hidden=false;pmsg("랭킹에서 빠져 있어서 빠른 대전을 할 수 없어요.","err");return false}
   if(ex.pvpCur[0]){pmsg("진행 중인 대전을 먼저 끝내 주세요.","err");return false}
   return true;
 }
@@ -2354,12 +2349,6 @@ $("pvQuick").onclick=async()=>{
   }catch(e){pmsg("대전을 시작하지 못했어요: "+errMsg(e),"err")}
   pvBusy=false;pvLoad();
 };
-$("pvMake").onclick=async()=>{
-  if(pvBusy||!pvReady())return;pvBusy=true;pmsg("대전 방을 만드는 중…");
-  try{const id=await createMatch("private");if(id){setCur(id);pmsg(`친구에게 코드 ${id}를 알려 주세요. 먼저 시험을 봐도 돼요.`,"ok")}}
-  catch(e){pmsg("만들지 못했어요: "+errMsg(e),"err")}
-  pvBusy=false;pvLoad();
-};
 async function joinMatch(id){
   if(pvBusy||!FB||!fbUser)return;pvBusy=true;
   try{
@@ -2370,11 +2359,10 @@ async function joinMatch(id){
       else if(m.a===fbUser.uid)pmsg("내가 만든 대전이에요.","err");
       else if(m.b)pmsg("이미 다른 사람이 들어간 대전이에요.","err");
       else if(m.inv&&m.inv!==fbUser.uid)pmsg("다른 친구에게 보낸 대전이에요.","err");
-      else{await FB.F.updateDoc(mDoc(id),{b:fbUser.uid,bName:pvName(m.fr===1),status:"playing"});setCur(id);pmsg(`${m.aName} 님과의 ${m.fr===1?"친선 ":""}대전에 들어왔어요!`,"ok");pvBusy=false;frInvites=frInvites.filter(x=>x.id!==id);renderFriends();$("tabs").querySelector('[data-t="pvp"]').click();return}}
+      else{await FB.F.updateDoc(mDoc(id),{b:fbUser.uid,bName:pvName(m.fr===1),status:"playing"});setCur(id);pmsg(`${m.aName} 님과의 ${m.fr===1?"친선 ":""}대전에 들어왔어요!`,"ok");pvBusy=false;frInvites=frInvites.filter(x=>x.id!==id);renderFriends();goTab("pvp");return}}
   }catch(e){pmsg("들어가지 못했어요: "+errMsg(e),"err")}
   pvBusy=false;pvLoad();
 }
-$("pvJoin").onclick=()=>{const id=$("pvCode").value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(id)){pmsg("코드 6자리를 정확히 넣어 주세요.","err");return}joinMatch(id)};
 async function pvLoad(){
   clearTimeout(pvTimer);
   renderPvp();
@@ -2415,7 +2403,7 @@ function renderPvp(){
   }
   pvLast=null;$("pvMatch").hidden=false;
   const me=pvSide(m),op=pvOpp(me),ms=m[me+"Scores"]||[],os=m[op+"Scores"]||[],done=ms.length>=PVP_N;
-  const oppName=m[op+"Name"]||(m.status==="private"?`친구를 기다리는 중 (코드 ${m.id})`:"상대를 찾는 중…");
+  const oppName=m[op+"Name"]||(m.status==="private"?"친구가 받기를 기다리는 중…":"상대를 찾는 중…");
   const reveal=done&&os.length>=PVP_N;
   $("pvVs").innerHTML=`<div><b>${esc(m[me+"Name"]||"나")}</b><span class="tot">${pvTot(ms)}</span></div><span class="vs">VS</span><div><b>${esc(oppName)}</b><span class="tot">${reveal?pvTot(os):(m.b?`${os.length}/${PVP_N}`:"…")}</span></div>`;
   $("pvWords").innerHTML='<li class="hd"><span>단어</span><span>나</span><span>상대</span></li>'+m.words.map((k,i)=>`<li><span>${i<ms.length?esc(k):"?"}</span>${i<ms.length?pvCell(ms[i]):"<span>–</span>"}${i<os.length?(reveal?pvCell(os[i]):"<span>✓</span>"):"<span>–</span>"}</li>`).join("");
@@ -2433,7 +2421,7 @@ function pvpNext(){
   $("reveal").hidden=true;$("grade").hidden=true;$("gradeNote").hidden=true;$("followBtn").hidden=true;$("pFav").hidden=true;
   startFollow("pvp");
 }
-function pvBackToTab(){$("practice").hidden=true;sv.pause();stopMirror();$("tabs").querySelector('[data-t="pvp"]').click()}
+function pvBackToTab(){$("practice").hidden=true;sv.pause();stopMirror();goTab("pvp")}
 $("pvPlay").onclick=()=>pvpNext();
 async function pvpScore(sc){
   const p=pvpPlay,m=pvM;if(!p||p.done||!m||m.id!==p.id)return;
@@ -2963,7 +2951,7 @@ function applyLook(){
   const g=lookOf("g")[4];$("lvTitle").hidden=!g;$("lvTitle").textContent=g;
 }
 function renderCoin(){$("coinBtn").textContent="🪙 "+coins().toLocaleString("ko-KR")}
-$("coinBtn").onclick=()=>{$("tabs").querySelector('[data-t="shop"]').click();$("p-shop").scrollIntoView({block:"start",behavior:"smooth"})};
+$("coinBtn").onclick=()=>{goTab("shop");$("p-shop").scrollIntoView({block:"start",behavior:"smooth"})};
 let shKind="t";
 const smsg=(t,c)=>{$("shMsg").textContent=t||"";$("shMsg").className="small "+(c||"")};
 const itCard=(x,dup,big)=>{const r=x[3]<0?null:RAR[x[3]],v=x[4];
@@ -3031,7 +3019,7 @@ async function frLoad(){
 }
 function renderFriends(){
   const me=fbUser&&fbUser.uid,inc=frRows.filter(r=>r.st==="p"&&r.from!==me),out=frRows.filter(r=>r.st==="p"&&r.from===me),fr=frRows.filter(r=>r.st==="a");
-  const tb=$("tabs").querySelector('[data-t="friend"]');if(tb)tb.textContent="👫 친구"+(inc.length+frInvites.length?` (${inc.length+frInvites.length})`:"");
+  const nb=inc.length+frInvites.length,bd=nb?` (${nb})`:"";$("tabs").querySelector('[data-t="pvp"]').textContent="⚔️ 대전·친구"+bd;$("arena").children[2].textContent="👫 친구"+bd;
   if($("p-friend").hidden)return;
   $("frMe").innerHTML=!me?"로그인하면 친구를 맺을 수 있어요.":myCode()?`내 친구 코드 <b class="code">${myCode()}</b> <button id="frCopy" type="button" class="linkbtn">복사</button>`:"친구 코드를 만드는 중…";
   const row=(r,btns)=>{const w=frWho(r);return `<li>${frFace(frCards[w.code])}<span class="row">${btns}</span></li>`};
@@ -3081,7 +3069,7 @@ $("frCode").onkeydown=e=>{if(e.key==="Enter")addFriend()};
 async function friendFight(uid){
   if(!pvReady(true))return;
   const id=await createMatch("private",{inv:uid,fr:1});
-  if(id){setCur(id);fmsg("친구에게 대전을 신청했어요. '⚔️ 대전' 탭에서 먼저 시험을 봐도 돼요.","ok");$("tabs").querySelector('[data-t="pvp"]').click()}
+  if(id){setCur(id);fmsg("친구에게 대전을 신청했어요. '⚔️ 대전' 탭에서 먼저 시험을 봐도 돼요.","ok");goTab("pvp")}
 }
 
 /* ---------- 📈 맞춤 학습 (간격 반복 복습) ---------- */
@@ -3118,7 +3106,7 @@ function renderStudy(){
 function studyNext(){
   if(!studyQ)return;
   const {list,i,name}=studyQ;
-  if(i>=list.length){studyQ=null;$("practice").hidden=true;sv.pause();stopMirror();$("tabs").querySelector('[data-t="study"]').click();$("stMsg").textContent=`${name} ${list.length}개를 다 했어요! 🎉`;return}
+  if(i>=list.length){studyQ=null;$("practice").hidden=true;sv.pause();stopMirror();goTab("study");$("stMsg").textContent=`${name} ${list.length}개를 다 했어요! 🎉`;return}
   openPractice(list[i],`📈 ${name} ${i+1}/${list.length}`,()=>{if(studyQ){studyQ.i++;setTimeout(studyNext,350)}});
 }
 $("p-study").onclick=e=>{
@@ -3131,18 +3119,30 @@ $("p-study").onclick=e=>{
 };
 
 /* ---------- 탭 ---------- */
+/* 탭 8개: 몇 개는 패널 두 개를 함께 보여 주고, '대전·친구'는 안에서 대전/랭킹/친구로 나뉨 */
+const ARENA=["pvp","rank","friend"],GROUP={sent:["sent","name"],talk:["talk","tips"]};
+let arenaSub="pvp";
+function goTab(t){
+  const top=ARENA.includes(t)?"pvp":t;if(top==="pvp")arenaSub=t;
+  const show=new Set(top==="pvp"?[t]:GROUP[top]||[top]);
+  for(const x of $("tabs").children)x.setAttribute("aria-selected",x.dataset.t===top);
+  for(const x of $("arena").children)x.setAttribute("aria-pressed",x.dataset.s===arenaSub);
+  $("arena").hidden=top!=="pvp";
+  for(const sec of document.querySelectorAll("section.panel[id^='p-']"))sec.hidden=!show.has(sec.id.slice(2));
+  if(!show.has("name")){nPlaying=false;nv.pause()}
+  if(!show.has("sent")){sPlaying=false;$("sentV").pause()}else sentRender();
+  if(show.has("rank")){renderRank();loadRank()}
+  if(show.has("study"))renderStudy();
+  if(show.has("shop"))renderShop();
+  if(show.has("friend")){renderFriends();frLoad()}
+  if(show.has("pvp"))pvLoad();else if(!pvpPlay)clearTimeout(pvTimer);
+  if(!show.has("tr")){trStop();t2Stop()}else{$("practice").hidden=true;stopMirror()}
+}
 $("tabs").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;
-  for(const x of $("tabs").children){const on=x===b;x.setAttribute("aria-selected",on);$("p-"+x.dataset.t).hidden=!on}
-  if(b.dataset.t!=="name"){nPlaying=false;nv.pause()}
-  if(b.dataset.t!=="sent"){sPlaying=false;$("sentV").pause()}else sentRender();
-  if(b.dataset.t==="rank"){renderRank();loadRank()}
-  if(b.dataset.t==="study")renderStudy();
-  if(b.dataset.t==="shop")renderShop();
-  if(b.dataset.t==="friend"){renderFriends();frLoad()}
-  if(b.dataset.t==="pvp")pvLoad();else if(!pvpPlay)clearTimeout(pvTimer);
-  if(b.dataset.t!=="tr"){trStop();t2Stop()}else{$("practice").hidden=true;stopMirror()}
+  goTab(b.dataset.t==="pvp"?arenaSub:b.dataset.t);
 };
+$("arena").onclick=e=>{const b=e.target.closest("button[data-s]");if(b)goTab(b.dataset.s)};
 $("resetBtn").onclick=e=>{
   const b=e.currentTarget;
   if(b.dataset.sure){const keep={nick:ex.nick,fcode:ex.fcode};st={};ex={};fixEx();Object.assign(ex,keep);gCache=null;keepEx();applyLook();
