@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AkoL8/KdG2FZTI1CrVCYt1ts86xS1MeAH1fswRLuYvI=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JK1JSt01rRHTnDBXSNf1PqVt/at3XCo2awms9b+vtDs=' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/ https://www.gstatic.com/firebasejs/10.12.2/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://sldict.korean.go.kr https://www.gstatic.com/recaptcha/; media-src 'self' blob: https://sldict.korean.go.kr; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/ https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://project-number-one-a6460.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <title>한국 수어 배우기</title>
 <meta name="description" content="기초 수어부터 1000여 개 낱말까지, 카메라로 따라 하며 배우는 한국 수어">
 <meta name="theme-color" content="#0071e3">
@@ -204,12 +204,21 @@ header{position:relative}
 @media (prefers-reduced-motion:reduce){#newsHint{animation:none}}
 #newsMore{display:block;margin:12px auto 0}
 body.news main>*:not(header):not(#newsView):not(footer):not([role=dialog]):not([role=alertdialog]){display:none!important}
-body.news header>*:not(h1):not(#acctBtn):not(#admBtn):not(#subTxt){display:none!important}
-body.news #newsHint{display:none!important}
+body.news header>*:not(h1):not(#acctBtn):not(#admBtn):not(#subTxt):not(#newsHint){display:none!important}
+body.news #newsHint{background:linear-gradient(90deg,#2563eb,#7c3aed);box-shadow:0 4px 14px rgba(37,99,235,.35)}
 #newsView{margin-top:14px}#newsChips{gap:6px;margin-bottom:10px}#newsChips button[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
 #newsList{list-style:none;padding:0;margin:0}#newsList li{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid rgba(0,0,0,.08)}
 #newsList .ni{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:rgba(37,99,235,.1)}
 #newsList a{font-weight:600;color:inherit;text-decoration:none;line-height:1.4}#newsList a:hover{text-decoration:underline}
+#brTabs{gap:6px;margin:8px 0}#brTabs button[aria-pressed=true]{background:#2563eb;color:#fff;border-color:#2563eb}
+.brGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.brCard{border:1px solid rgba(128,128,128,.25);border-radius:14px;padding:10px 6px;text-align:center}
+.brCard b{display:block;font-size:20px;margin-bottom:6px}.brCard .small{display:block;margin-top:4px}
+.cell{display:inline-grid;grid-template-columns:repeat(2,12px);grid-template-rows:repeat(3,12px);grid-auto-flow:column;gap:4px;padding:5px;border-radius:8px;background:rgba(128,128,128,.1);vertical-align:middle;margin:1px}
+.cell i{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(128,128,128,.45)}.cell i.on{background:currentColor;border-color:currentColor}
+.cells{display:inline-flex;flex-wrap:wrap;gap:2px}
+#brOut{margin-top:10px;font-size:15px;line-height:1.9}#brOut .syl{display:inline-block;text-align:center;margin:0 6px 8px 0}
+#brQ{font-size:15px}#brQ .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}#brQ .opts button{font-size:20px;padding:10px 0}
 #maint{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:var(--bg,#fff);text-align:center}#maint[hidden],#maintBadge[hidden]{display:none}#maint h2{margin:8px 0}#maint .big{font-size:56px}#maintBadge{font-size:12px;padding:2px 8px;border-radius:99px;background:#fde68a;color:#7c2d12;margin-left:6px;vertical-align:middle}
 #welcome{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55)}
 #welcome[hidden]{display:none}
@@ -570,6 +579,7 @@ body[data-fr="f3"] .wc .w,.fr-f3{border:3px solid transparent!important;backgrou
   <button role="tab" data-t="talk" aria-selected="false">🤝 대화·예절</button>
   <button role="tab" data-t="tr" aria-selected="false">🗣️ 실시간 번역</button>
   <button role="tab" data-t="teach" aria-selected="false">🤖 AI 가르치기</button>
+  <button role="tab" data-t="braille" aria-selected="false">⠿ 점자</button>
   <button role="tab" data-t="pvp" aria-selected="false">⚔️ 대전·친구</button>
   <button role="tab" data-t="shop" aria-selected="false">🎨 꾸미기</button>
 </nav>
@@ -688,6 +698,17 @@ body[data-fr="f3"] .wc .w,.fr-f3{border:3px solid transparent!important;backgrou
   <h3>보낸 신청</h3><ul id="frOut" class="frl"></ul>
   <button id="frRefresh" type="button">새로고침</button>
 </section>
+<section class="panel card" id="p-braille" hidden>
+  <h2>⠿ 한글 점자 기초</h2>
+  <p class="small">점자는 손끝으로 읽는 글자예요. 한 칸(셀)은 점 6개 자리로 되어 있고, 왼쪽 위부터 아래로 ①②③, 오른쪽 위부터 아래로 ④⑤⑥ 번호를 붙여요. 어느 점이 튀어나왔는지로 글자를 나타내요.</p>
+  <div class="row" id="brTabs" role="group" aria-label="점자 배우기 고르기">
+    <button type="button" data-b="cho" aria-pressed="true">첫소리 자음</button><button type="button" data-b="jong" aria-pressed="false">받침</button><button type="button" data-b="vow" aria-pressed="false">모음</button><button type="button" data-b="num" aria-pressed="false">숫자</button><button type="button" data-b="quiz" aria-pressed="false">🎯 맞히기</button><button type="button" data-b="conv" aria-pressed="false">✍️ 바꿔 보기</button>
+  </div>
+  <p class="small" id="brNote"></p>
+  <div id="brBody"></div>
+  <p class="small">참고: 기초를 익히기 위한 연습용이에요. 실제 한글 점자에는 '가·나·억·것'처럼 줄여 쓰는 약자와 띄어쓰기·문장부호 규칙이 더 있어요. 정확한 규정은 국립국어원 '한국 점자 규정'을 따라 주세요.</p>
+</section>
+
 <section class="panel card" id="p-teach" hidden>
   <h2>🤖 AI 가르치기</h2>
   <p class="small">이 앱의 손 인식 AI(따라 하기 채점·실시간 번역)는 여러 사람의 손 동작을 볼수록 똑똑해져요. 사전 영상을 보고 그대로 따라 하면, 내 <b>손가락 관절 위치 숫자</b>만 저장돼 AI 공부에 쓰여요. 모인 동작은 <b>누가 했는지 없이</b> 수어→글 번역의 기준이 돼요. <b>영상·사진·얼굴·목소리는 저장하지 않아요.</b></p>
@@ -2106,7 +2127,8 @@ function newsToggle(on=!newsOn){
   newsOn=on;document.body.classList.toggle("news",on);$("newsView").hidden=!on;
   $("titleBtn").textContent=on?"📰 장애 이슈 뉴스":"한국 수어 배우기";$("titleBtn").setAttribute("aria-pressed",on);
   $("titleBtn").title=on?"눌러서 수어 배우기로 돌아가기":"눌러서 장애 이슈 뉴스 보기";
-  if(on){$("subTxt").textContent="제목을 다시 누르면 수어 배우기로 돌아가요";window.scrollTo(0,0);newsN=50;newsLoad()}else $("subTxt").textContent=SUB0;
+  $("newsHint").innerHTML=on?'🤟 제목을 다시 누르면 <b>수어 배우기</b>로 돌아가요 <span aria-hidden="true">👆</span>':'📰 제목을 누르면 <b>장애 이슈 뉴스</b>로 바뀌어요 <span aria-hidden="true">👆</span>';
+  if(on){$("subTxt").textContent="장애 관련 기사 제목을 모아 보여 줘요";window.scrollTo(0,0);newsN=50;newsLoad()}else $("subTxt").textContent=SUB0;
 }
 async function newsLoad(){
   if(NEWS&&Date.now()-newsAt<6e5)return newsRender();
@@ -2132,7 +2154,61 @@ function newsRender(){
 $("titleBtn").onclick=()=>newsToggle();
 $("newsChips").onclick=e=>{const b=e.target.closest("button[data-c]");if(b){newsF=b.dataset.c;newsN=50;newsRender()}};
 $("newsMore").onclick=()=>{newsN+=50;newsRender()};
-$("newsHint").onclick=()=>newsToggle(true);
+$("newsHint").onclick=()=>newsToggle();
+/* 점자 기초: 점 번호 문자열 → 6점 칸 그림. 표는 한국 점자 규정의 기본 자모(약자 제외) */
+const BR={
+  cho:[["ㄱ","4"],["ㄴ","14"],["ㄷ","24"],["ㄹ","5"],["ㅁ","15"],["ㅂ","45"],["ㅅ","6"],["ㅇ","1245"],["ㅈ","46"],["ㅊ","56"],["ㅋ","124"],["ㅌ","125"],["ㅍ","145"],["ㅎ","245"]],
+  jong:[["ㄱ","1"],["ㄴ","25"],["ㄷ","35"],["ㄹ","2"],["ㅁ","26"],["ㅂ","12"],["ㅅ","3"],["ㅇ","2356"],["ㅈ","13"],["ㅊ","23"],["ㅋ","235"],["ㅌ","236"],["ㅍ","256"],["ㅎ","356"],["ㅆ","34"]],
+  vow:[["ㅏ","126"],["ㅑ","345"],["ㅓ","234"],["ㅕ","156"],["ㅗ","136"],["ㅛ","346"],["ㅜ","134"],["ㅠ","146"],["ㅡ","246"],["ㅣ","135"],["ㅐ","1235"],["ㅔ","1345"],["ㅒ","345 1235"],["ㅖ","34"],["ㅘ","1236"],["ㅙ","1236 1235"],["ㅚ","13456"],["ㅝ","1234"],["ㅞ","1234 1235"],["ㅟ","134 1235"],["ㅢ","2456"]],
+  num:[["1","1"],["2","12"],["3","14"],["4","145"],["5","15"],["6","124"],["7","1245"],["8","125"],["9","24"],["0","245"]]
+};
+const BRNOTE={cho:"글자 맨 앞에 오는 자음이에요. 첫소리 ㅇ은 보통 쓰지 않아요(예: '아'는 ㅏ만 써요). ㄲ·ㄸ·ㅃ·ㅆ·ㅉ 같은 된소리는 앞에 된소리표(⑥점)를 붙여요.",
+  jong:"글자 아래에 오는 받침이에요. 첫소리와 점 모양이 달라요. 겹받침(ㄳ·ㄺ 등)은 두 받침을 차례로 써요.",
+  vow:"모음이에요. ㅒ·ㅙ·ㅞ·ㅟ는 두 칸으로 써요.",
+  num:"숫자 앞에는 수표(③④⑤⑥점)를 붙여요. 수표 뒤의 1~0은 위쪽 네 점(①②④⑤)만 써요.",
+  quiz:"점자 칸을 보고 어떤 글자인지 맞혀 보세요.",
+  conv:"한글을 쓰면 약자 없이 기본 자모로 풀어 쓴 점자를 보여 줘요."};
+const BCHO={ㄱ:"4",ㄲ:"6 4",ㄴ:"14",ㄷ:"24",ㄸ:"6 24",ㄹ:"5",ㅁ:"15",ㅂ:"45",ㅃ:"6 45",ㅅ:"6",ㅆ:"6 6",ㅇ:"",ㅈ:"46",ㅉ:"6 46",ㅊ:"56",ㅋ:"124",ㅌ:"125",ㅍ:"145",ㅎ:"245"};
+const BVOW=Object.fromEntries(BR.vow);
+const BJONG=Object.assign(Object.fromEntries(BR.jong),{ㄲ:"1 1",ㄳ:"1 3",ㄵ:"25 13",ㄶ:"25 356",ㄺ:"2 1",ㄻ:"2 26",ㄼ:"2 12",ㄽ:"2 3",ㄾ:"2 236",ㄿ:"2 256",ㅀ:"2 356",ㅄ:"12 3"});
+const L_="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ",V_="ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ",T_=" ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
+const cellH=d=>'<span class="cell" role="img" aria-label="'+(d?d.split("").join("·")+"점":"빈칸")+'">'+[1,2,3,4,5,6].map(n=>`<i class="${d.includes(n)?"on":""}"></i>`).join("")+"</span>";
+const cellsH=s=>'<span class="cells">'+s.split(" ").filter(x=>x!=="").map(cellH).join("")+"</span>";
+function brSyl(ch){
+  const c=ch.charCodeAt(0)-0xAC00;
+  if(c>=0&&c<11172){const l=L_[c/588|0],v=V_[(c%588)/28|0],t=T_[c%28];return [BCHO[l],BVOW[v],t===" "?"":BJONG[t]].filter(Boolean).join(" ")}
+  if(/[0-9]/.test(ch))return "3456 "+BR.num.find(x=>x[0]===ch)[1];
+  if(BVOW[ch])return BVOW[ch];if(BCHO[ch])return BCHO[ch];
+  return null;
+}
+let brMode="cho",brAns=null,brScore=[0,0];
+function brQuiz(){
+  const pool=[...BR.cho.map(x=>[x[0],x[1],"첫소리"]),...BR.vow.filter(x=>!x[1].includes(" ")).map(x=>[x[0],x[1],"모음"])];
+  const a=pool[Math.random()*pool.length|0];brAns=a[0];
+  const opts=new Set([a[0]]);while(opts.size<4){const o=pool[Math.random()*pool.length|0];if(o[2]===a[2])opts.add(o[0])}
+  $("brBody").innerHTML=`<div id="brQ"><div>이 점자는 어떤 ${a[2]}일까요? <span class="small">(${brScore[0]}/${brScore[1]})</span></div><div style="margin-top:10px;transform:scale(1.6);transform-origin:left">${cellsH(a[1])}</div><div class="opts">${[...opts].sort(()=>Math.random()-.5).map(o=>`<button type="button" data-o="${o}">${o}</button>`).join("")}</div><div class="small" id="brQMsg" aria-live="polite" style="margin-top:8px"></div></div>`;
+}
+function renderBraille(){
+  for(const b of $("brTabs").children)b.setAttribute("aria-pressed",b.dataset.b===brMode);
+  $("brNote").textContent=BRNOTE[brMode];
+  if(brMode==="quiz")return brQuiz();
+  if(brMode==="conv"){$("brBody").innerHTML='<input id="brIn" type="text" maxlength="40" placeholder="예: 안녕하세요" aria-label="점자로 바꿀 한글"><div id="brOut" aria-live="polite"></div>';$("brIn").oninput=brConv;$("brIn").value="안녕하세요";brConv();return}
+  const list=brMode==="num"?[["수표","3456"],...BR.num]:BR[brMode];
+  $("brBody").innerHTML='<div class="brGrid">'+list.map(([k,d])=>`<div class="brCard"><b>${esc(k)}</b>${cellsH(d)}<span class="small">${d.split(" ").map(x=>x.split("").join("·")).join(" / ")}</span></div>`).join("")+"</div>";
+}
+function brConv(){
+  const t=$("brIn").value.slice(0,40);let h="";
+  let prev="";
+  for(const ch of t){if(ch===" "){h+='<span class="syl">'+cellH("")+'<span class="small">띄어쓰기</span></span>';prev=ch;continue}
+    let d=brSyl(ch);if(d&&/[0-9]/.test(ch)&&/[0-9]/.test(prev))d=d.slice(5); // 이어지는 숫자는 수표를 한 번만
+    prev=ch;h+='<span class="syl">'+(d===null?'<span class="small">(바꿀 수 없음)</span>':cellsH(d))+'<span class="small">'+esc(ch)+"</span></span>"}
+  $("brOut").innerHTML=h;
+}
+$("brTabs").onclick=e=>{const b=e.target.closest("button[data-b]");if(b){brMode=b.dataset.b;renderBraille()}};
+$("brBody").onclick=e=>{const b=e.target.closest("#brQ button[data-o]");if(!b)return;
+  const ok=b.dataset.o===brAns;brScore[1]++;if(ok)brScore[0]++;
+  for(const x of $("brBody").querySelectorAll("button[data-o]")){x.disabled=true;if(x.dataset.o===brAns)x.classList.add("pri")}
+  $("brQMsg").textContent=(ok?"⭕ 맞았어요! ":"❌ 정답은 '"+brAns+"'예요. ")+"잠시 뒤 다음 문제가 나와요.";setTimeout(()=>{if(brMode==="quiz")brQuiz()},1400)};
 const localStorageFlag=()=>{try{return localStorage.getItem("sueo-fb-in")==="1"}catch(e){return false}};
 const AUTH_ERR={
   "auth/invalid-email":"이메일 주소 형식이 맞지 않아요.",
@@ -3059,13 +3135,14 @@ function migrateGacha(){
 }
 let gCache=null;
 function gState(){
-  const n=Math.min(MAXPULL,Math.max(0,(ex.gacha||[])[0]|0)),key=uidS()+":"+n+":"+(ex.own||[]).length+":"+(ex.gref|0);
+  const n=Math.min(MAXPULL,Math.max(0,(ex.gacha||[])[0]|0)),key=uidS()+":"+n+":"+(ex.own||[]).length+":"+(ex.gref|0)+":"+isOwner();
   if(gCache&&gCache.key===key)return gCache;
   const own=new Set(ITEMS.filter(x=>x[3]===-1).map(x=>x[0]));
   for(const id of ex.own||[])if(IT.has(id)&&IT.get(id)[3]>=0)own.add(id);
+  if(isOwner())for(const x of ITEMS)own.add(x[0]); // 만든 사람 계정: 꾸미기 아이템 전부 (계정 기록에는 저장 안 함)
   return gCache={key,n,own,refund:ex.gref|0,since:ex.gsince|0,free:(ex.gfree||[]).length};
 }
-const ownAny=id=>{const x=IT.get(id);return !!x&&(x[3]===-2?ACH[id]&&ACH[id][1]():gState().own.has(id))};
+const ownAny=id=>{const x=IT.get(id);return !!x&&(isOwner()||(x[3]===-2?ACH[id]&&ACH[id][1]():gState().own.has(id)))};
 function drawOne(){ // 다음 뽑기 1번: (계정, 번호)로 정해짐
   const g=gState(),i=g.n+1,r=rng(h32(uidS()+"#v2#"+i)),x=r()*100;let since=(ex.gsince|0)+1;
   let ra=3;for(let k=0,acc=0;k<4;k++){acc+=RAR[k][1];if(x<acc){ra=k;break}}
@@ -3383,6 +3460,7 @@ function goTab(t){
   if(show.has("study"))renderStudy();
   if(show.has("shop"))renderShop();
   if(show.has("teach"))renderTeach();
+  if(show.has("braille"))renderBraille();
   if(show.has("friend")){renderFriends();frLoad()}
   if(show.has("pvp"))pvLoad();else if(!pvpPlay)clearTimeout(pvTimer);
   if(!show.has("tr")){trStop();t2Stop()}else{$("practice").hidden=true;stopMirror()}
