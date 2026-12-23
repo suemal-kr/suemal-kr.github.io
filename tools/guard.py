@@ -341,6 +341,11 @@ if LH and os.path.isfile(LH) and not os.path.islink(LH) and os.path.getsize(LH) 
             dg["long"] = [[round(_num(i.get("startTime"), 0, 600000) or 0), round(_num(i.get("duration"), 0, 600000) or 0)] for i in _items("long-tasks")[:8]]
             dg["net"] = [[_txt(str(i.get("url", "")).split("?")[0][-34:], 34), round((_num(i.get("transferSize"), 0, 1e9) or 0) / 1024), round(_num(i.get("networkRequestTime"), 0, 600000) or 0), round(_num(i.get("networkEndTime"), 0, 600000) or 0)]
                          for i in sorted(_items("network-requests"), key=lambda i: -(_num(i.get("transferSize"), 0, 1e9) or 0))[:7]]
+            # 화면 뒤에서 난 오류와 브라우저 경고: 무엇인지 알아야 고치므로 짧게 적어 둠 (열쇠와 주소 뒤 물음표 부분은 지움)
+            def _clean(v, n): return _txt(re.sub(r"AIza[\w-]+", "(열쇠)", re.sub(r"\?[^\s)\"']*", "", str(v))), n)
+            dg["err"] = [[_txt(i.get("source"), 12), _clean(i.get("description"), 150),
+                          _clean(i.get("url") or ((i.get("sourceLocation") or {}).get("url") if isinstance(i.get("sourceLocation"), dict) else ""), 60)] for i in _items("errors-in-console")[:5]]
+            dg["iss"] = [_clean(i.get("issueType"), 50) for i in _items("inspector-issues")[:5]]
             perf["diag"] = dg
         except Exception:
             pass
