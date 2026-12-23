@@ -1,0 +1,43 @@
+name: 수어 사전 전체 받기
+# 국립국어원 한국수어사전 '일상생활 수어' 목록을 정부 오픈API로 받아 signs.json 에 적습니다.
+# 인증키(저장소 비밀 값 SIGN_KEY)가 없으면 아무것도 하지 않고 끝납니다.
+on:
+  schedule:
+    - cron: "41 18 * * 6"   # 매주 일요일 새벽 3시 41분(한국 시간)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/signs.py, .github/workflows/signs.yml]
+permissions:
+  contents: write
+  pages: write
+concurrency: news   # 뉴스 모으기·지킴이와 같은 줄에 서서, 동시에 올리다 부딪히지 않게
+jobs:
+  signs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: 도구를 사이트 폴더에 놓기 (올리지는 않음)
+        run: cp -r tools .github site/ && printf '/tools/\n/.github/\n' >> site/.git/info/exclude
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 사전 목록 받기
+        env:
+          SIGN_KEY: ${{ secrets.SIGN_KEY }}
+        run: python3 site/tools/signs.py
+      - name: 바뀌었으면 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f site/signs.json ] || exit 0
+          mkdir -p "$RUNNER_TEMP/out" && cp site/signs.json "$RUNNER_TEMP/out/"
+          bash tools/site.sh "$RUNNER_TEMP/out" signs.json
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true

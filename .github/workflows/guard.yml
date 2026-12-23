@@ -1,0 +1,109 @@
+name: 자동 지킴이 (보안·최적화 점검)
+# 두 작업으로 나눠 돕니다 (바깥 프로그램이 저장소를 건드리지 못하게).
+#  1) 속도 재기: 바깥에서 받은 프로그램(Lighthouse)을 쓰므로 저장소에 아무 권한이 없어요.
+#  2) 점검: 우리 코드만 돕니다. 1)이 잰 숫자만 읽어 결과를 적고, 고칠 수 있는 것은 고쳐요.
+on:
+  schedule:
+    - cron: "17 18 * * *"   # 매일 새벽 3시 17분(한국 시간)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/guard.py, tools/csp.py, tools/site.sh, .github/workflows/guard.yml]
+permissions: {}
+concurrency: news   # 뉴스 모으기와 같은 줄에 서서, 동시에 올리다 부딪히지 않게
+jobs:
+  measure:
+    name: 속도 재기 (권한 없음)
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    continue-on-error: true   # 못 재도 점검은 그대로 함
+    permissions: {}
+    steps:
+      # 한 번만 재면 같은 판도 그때 기계가 얼마나 바쁜지에 따라 37~90점으로 들쭉날쭉해서, 3번 재서 가운데 점수의 결과를 씀
+      # (Lighthouse 가 권하는 방법. 가장 좋은 값이 아니라 가운데 값)
+      - name: 실제 속도 재기 (3번, 가운데 값)
+        timeout-minutes: 11
+        run: |
+          for i in 1 2 3; do
+            npx -y lighthouse@12 https://suemal-kr.github.io/ --quiet \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --form-factor=mobile --output=json --output-path="$RUNNER_TEMP/lh$i.json" \
+              --chrome-flags="--headless=new --no-sandbox" || true
+          done
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import json, os, shutil, sys
+          d, runs = sys.argv[1], []
+          for i in (1, 2, 3):
+              p = os.path.join(d, "lh%d.json" % i)
+              try:
+                  s = json.load(open(p))["categories"]["performance"]["score"]
+                  if s is not None:
+                      runs.append((s, p))
+              except Exception:
+                  pass
+          if not runs:
+              sys.exit(1)
+          runs.sort()
+          s, p = runs[(len(runs) - 1) // 2]
+          print("속도 점수:", [round(x * 100) for x, _ in runs], "→ 가운데", round(s * 100))
+          shutil.copy(p, os.path.join(d, "lh.json"))
+          PY
+      - name: 잰 결과 넘기기
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: ${{ runner.temp }}/lh.json
+          retention-days: 1
+          if-no-files-found: error
+  guard:
+    name: 점검하고 고치기
+    needs: measure
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pages: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: 도구를 사이트 폴더에 놓기 (올리지는 않음)
+        run: cp -r tools .github site/ && printf '/tools/\n/.github/\n' >> site/.git/info/exclude
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 잰 결과 받기 (못 쟀으면 건너뜀)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: lighthouse
+          path: ${{ runner.temp }}/lh
+      - name: 점검하고, 고칠 수 있는 것은 고치기
+        id: g
+        env:
+          LH_JSON: ${{ runner.temp }}/lh/lh.json
+          GH_TOKEN: ${{ github.token }}   # 베낀 저장소 찾기(GitHub 코드 검색)에만 씀
+        run: python3 site/tools/guard.py
+      - name: 결과 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out/.well-known"
+          for f in guard.json index.html wf.json .well-known/security.txt; do cp "site/$f" "$RUNNER_TEMP/out/$f"; done
+          bash tools/site.sh "$RUNNER_TEMP/out" guard.json index.html wf.json .well-known/security.txt
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true
+      - name: 문제가 있으면 알리기
+        if: steps.g.outputs.fail != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ steps.g.outputs.summary }}
+        run: |
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "자동 지킴이 in:title" --json number --jq 'length' || echo 0)
+          [ "$n" = "0" ] && gh issue create --repo "$GITHUB_REPOSITORY" --title "자동 지킴이: 확인이 필요해요" --body "$SUMMARY" || true
+          exit 1
