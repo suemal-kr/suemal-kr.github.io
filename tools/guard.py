@@ -175,6 +175,30 @@ try:
 except FileNotFoundError:
     add("ai", "AI 수집 로봇 막기", "fail", "robots.txt 가 없어요")
 
+# ── 7-4. 나눈 웹들: 웹마다 잠금, 보안 정책, 무게, 처리방침이 그대로인지 (webs.json 은 웹 명부가 적은 목록) ─────
+try:
+    W, bad = json.loads(rd("webs.json"))["webs"], []
+    for w in W:
+        d, n = os.path.join(ROOT, w["id"]), w["n"]
+        have = lambda f: os.path.exists(os.path.join(d, f))
+        if not have("index.html"): bad.append(n + ": 첫 쪽이 없음"); continue
+        page = rd(w["id"] + "/index.html"); p = csp_of(page)
+        if "default-src 'none'" not in p or "'unsafe-eval'" in p or re.search(r"(^|[\s;])(\*|https:|http:)([\s;]|$)", p): bad.append(n + ": 보안 정책이 느슨함")
+        if [h for h in want_hashes(page) if h not in p]: bad.append(n + ": 스크립트 지문이 안 맞음")
+        if "<title>%s</title>" % n not in page: bad.append(n + ": 이름이 다름")
+        if w["state"] == "lock":
+            b = open(os.path.join(d, "app.bin"), "rb").read() if have("app.bin") else b""
+            if have("app.js") or len(b) < 2000 or len(set(b[:4096])) < 200: bad.append(n + ": 잠겨 있지 않음")   # 잘 잠근 파일은 온갖 바이트가 고르게 섞여 있음
+        elif w["state"] == "open" and not have("app.js"): bad.append(n + ": 프로그램이 없음")
+        k = sum(os.path.getsize(os.path.join(d, f)) for f in ("app.bin", "app.js") if have(f)) / 1024
+        if k > w["max"][0]: bad.append("%s: %dKB, 한도 %dKB" % (n, k, w["max"][0]))
+        if not have("privacy.html") or not have("rights.html"): bad.append(n + ": 처리방침이나 권리 쪽이 없음")
+        if not re.search(r"""["'`]%s/["'`]""" % w["id"], sw): bad.append(n + ": 인터넷이 끊기면 열리지 않음")   # 사이트에 올라간 것은 줄인 판이라, 이름이 아니라 주소로 찾음
+    lock = sum(w["state"] == "lock" for w in W)
+    add("webs", "나눈 웹", "fail" if bad else "ok", ", ".join(bad[:4]) or "웹 %d개 모두 정한 대로예요 (잠긴 것 %d개)" % (len(W), lock))
+except FileNotFoundError:
+    add("webs", "나눈 웹", "skip", "웹 목록이 없어요")
+
 # ── 7-3. 자동 작업: 바깥에서 받은 프로그램은 '쓰기 권한이 없는 작업'에서만 돌리는지 ─────
 # (pip·npx 로 받은 프로그램이 나쁜 것으로 바뀌어도, 저장소와 사이트를 고칠 열쇠를 쥘 수 없게)
 OUTSIDE = re.compile(r"\b(?:pip3?|python3? -m pip) install\b|\bnpx\b|\bnpm (?:i|install|ci|exec)\b|\b(?:curl|wget)\b[^\n|]*\|\s*(?:ba)?sh\b")
