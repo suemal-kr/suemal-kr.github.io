@@ -190,7 +190,8 @@ try:
             b = open(os.path.join(d, "app.bin"), "rb").read() if have("app.bin") else b""
             if have("app.js") or len(b) < 2000 or len(set(b[:4096])) < 200: bad.append(n + ": 잠겨 있지 않음")   # 잘 잠근 파일은 온갖 바이트가 고르게 섞여 있음
         elif w["state"] == "open" and not have("app.js"): bad.append(n + ": 프로그램이 없음")
-        k = sum(os.path.getsize(os.path.join(d, f)) for f in ("app.bin", "app.js") if have(f)) / 1024
+        k = (os.path.getsize(os.path.join(d, "app.bin")) if have("app.bin") else 0) / 1024   # 받는 양: 잠근 파일은 이미 압축되어 있고, 열린 판은 압축해 봄
+        if have("app.js"): k += len(gzip.compress((page + rd(w["id"] + "/app.js")).encode("utf-8"), 9)) / 1024
         if k > w["max"][0]: bad.append("%s: %dKB, 한도 %dKB" % (n, k, w["max"][0]))
         if not have("privacy.html") or not have("rights.html"): bad.append(n + ": 처리방침이나 권리 쪽이 없음")
         if not re.search(r"""["'`]%s/["'`]""" % w["id"], sw): bad.append(n + ": 인터넷이 끊기면 열리지 않음")   # 사이트에 올라간 것은 줄인 판이라, 이름이 아니라 주소로 찾음
