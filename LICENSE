@@ -1,0 +1,26 @@
+모두의 소리 (https://suemal-kr.github.io)
+Copyright © 2026 백도현. All rights reserved. (모든 권리 보유)
+
+이 저장소와 누리집의 코드, 디자인, 화면 구성, 학습 구성, 문장 예시, 시작 화면, 점자기 설계의
+저작권은 백도현에게 있습니다. 만든 사람의 글로 된 허락 없이는 다음을 할 수 없습니다.
+
+  1. 전부 또는 일부를 복제·수정·배포하거나 다른 서비스에 넣어 쓰는 것
+  2. 인공지능(AI)·기계학습 모델의 학습, 미세조정, 평가에 쓰거나, 그런 목적의 자료 묶음(데이터세트)에 넣는 것
+  3. 자동 수집 프로그램으로 긁어 모으는 것 (일반 검색 엔진의 검색용 수집은 제외)
+
+이 저장소가 GitHub에 공개되어 있다는 사실이 위 이용을 허락한다는 뜻은 아닙니다.
+(GitHub 이용약관에 따른 '보기'와 GitHub 안에서의 '포크' 기능은 그 약관이 정한 범위에서만 해당합니다.)
+
+다른 권리자의 자료
+  · 수어 영상과 수어 낱말 정보: 국립국어원(한국수어사전). 이 앱은 출처를 밝히고 연결해 보여 줄 뿐입니다.
+  · 신문 탭의 기사 제목·링크: 각 언론사. 언론사가 스스로 공개한 RSS에서 제목과 링크만 가져옵니다.
+  · 입체 그림(img 폴더): AI 도구 ForgeGUI로 만들었습니다. AI가 만든 그림은 저작권이 인정되지 않을 수 있습니다.
+  · 글꼴 Modu Sans: Pretendard(길형진)를 줄여 이름을 바꾼 것. SIL Open Font License 1.1 (fonts/OFL-Pretendard.txt).
+  · 바깥 프로그램(Firebase, MediaPipe, qrcode-generator): 각 프로그램의 라이선스를 따릅니다.
+
+문의: 누리집 맨 아래 '문의하기'
+
+---
+English summary: All rights reserved. No copying, modification, redistribution, scraping, or use for
+AI/ML training, fine-tuning, evaluation or dataset building without the author's prior written permission.
+Text-and-data-mining rights are expressly reserved (see /robots.txt and /.well-known/tdmrep.json).
