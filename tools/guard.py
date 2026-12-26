@@ -196,6 +196,12 @@ try:
         if not re.search(r"""["'`]%s/["'`]""" % w["id"], sw): bad.append(n + ": 인터넷이 끊기면 열리지 않음")   # 사이트에 올라간 것은 줄인 판이라, 이름이 아니라 주소로 찾음
     lock = sum(w["state"] == "lock" for w in W)
     add("webs", "나눈 웹", "fail" if bad else "ok", ", ".join(bad[:4]) or "웹 %d개 모두 정한 대로예요 (잠긴 것 %d개)" % (len(W), lock))
+    # 사람이 다시 확인해야 하는 자료: 때가 되면 알리고, 한 달이 넘게 지나면 문제로 봄 (그때부터는 새 판도 올라가지 않음)
+    F = [(n, (NOW.date() - datetime.date.fromisoformat(d)).days, d) for w in W for n, d in w.get("fresh", [])]
+    old = ["%s: 다시 확인할 때가 %s" % (n, "됐어요" if k < 1 else "%d일 지났어요" % k) for n, k, d in F if k >= 0]
+    if F:
+        n, k, d = max(F, key=lambda x: x[1])
+        add("fresh", "다시 확인할 자료", "fail" if k > 30 else "warn" if old else "ok", ", ".join(old) or "다음은 %d월 %d일에 '%s'" % (int(d[5:7]), int(d[8:]), n))
 except FileNotFoundError:
     add("webs", "나눈 웹", "skip", "웹 목록이 없어요")
 
