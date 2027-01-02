@@ -1,0 +1,5 @@
+# 모두의 소리 — 보안 문제를 찾으셨다면 알려 주세요. (Found a security issue? Please tell us.)
+Contact: https://github.com/suemal-kr/suemal-kr.github.io/issues
+Preferred-Languages: ko, en
+Canonical: https://suemal-kr.github.io/.well-known/security.txt
+Expires: 2027-12-20T00:00:00Z

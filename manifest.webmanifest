@@ -1,0 +1,67 @@
+{
+  "name": "모두의 소리",
+  "short_name": "모두의 소리",
+  "description": "소통, 가족, 배우기, 혜택·소식. 필요한 곳만 골라 써요",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#29266b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "소통",
+      "url": "./#talk",
+      "icons": [
+        {
+          "src": "talk/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "가족",
+      "url": "./#family",
+      "icons": [
+        {
+          "src": "family/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "배우기",
+      "url": "./#learn",
+      "icons": [
+        {
+          "src": "learn/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "혜택·소식",
+      "url": "./#info",
+      "icons": [
+        {
+          "src": "info/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

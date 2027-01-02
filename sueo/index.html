@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yS4MeiTpQlO2DYmHMjLvbDsyIqfeA95atGjCFpOPIjw=' blob:; style-src 'unsafe-inline'; img-src 'self' data: https://sldict.korean.go.kr; font-src 'self'; media-src 'self' https://sldict.korean.go.kr; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noai,noimageai"><meta name="referrer" content="no-referrer"><title>모두의 수어</title><meta name="theme-color" content="#566a78" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#2b3c52" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../icon-192.png"><style id="s0">:root{color-scheme:light dark;--b:#566a78;--i:#fff}@media (prefers-color-scheme:dark){:root{--b:#2b3c52;--i:#f5f2fb}}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--b);color:var(--i);font:400 18px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}div{max-width:420px;padding:28px}h1{margin:0 0 10px;font-size:32px;letter-spacing:-.04em;line-height:1.25}p{margin:0}[hidden]{display:none}</style></head>
+<body><div id="x" hidden><h1>앱으로 다시 만나요</h1><p id="t"></p></div><noscript><div><h1>앱으로 다시 만나요</h1></div></noscript><script>(async()=>{const S="mj-key",m=/[#&]k=([\w-]{43})/.exec(location.hash);let k=null;try{if(m)localStorage.setItem(S,m[1]);k=m?m[1]:localStorage.getItem(S)}catch(e){k=m&&m[1]}
+if(m)history.replaceState(null,"",location.pathname);const shut=t=>{document.getElementById("t").textContent=t;document.getElementById("x").hidden=false};
+if(self!==top)return shut("다른 누리집 안에 끼워 넣은 화면에서는 열리지 않아요."); // 남의 화면 속에 숨겨 놓고 누르게 하는 수법을 막음
+if(!k)return shut("앱을 만드는 동안에는 만든 사람만 들어올 수 있어요.");
+/* 영상 서버와는 바로 손을 잡아 두고, 글꼴과 낱말 자료는 화면 파일이 다 온 뒤에 미리 받기 시작함 (화면이 늦어지지 않게) */
+const P=[["https://sldict.korean.go.kr"],["../fonts/sori-0.woff2?v=c7c2eda5","font"]],hint=x=>{for(const [h,a] of P)if(!a===x){const l=document.createElement("link");l.rel=a?"preload":"preconnect";if(a){l.as=a;l.crossOrigin=""}l.href=h;document.head.append(l)}};hint(true);
+try{const b=new Uint8Array(await (await fetch("app.bin?v=6cb6b0de")).arrayBuffer());hint(false);const K=await crypto.subtle.importKey("raw",Uint8Array.from(atob(k.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);
+const z=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},K,b.slice(12)),d=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+const s=document.createElement("style");s.textContent=d.c;document.getElementById("s0").replaceWith(s);document.body.innerHTML=d.b;const j=document.createElement("script");j.src=URL.createObjectURL(new Blob([d.j],{type:"text/javascript"}));document.body.append(j)}
+catch(e){shut("이 열쇠로는 열리지 않아요. 새 주소로 다시 들어와 주세요.")}})();</script></body></html>
